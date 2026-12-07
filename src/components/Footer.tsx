@@ -25,17 +25,16 @@ const social = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-navy/10 bg-haze pt-20 md:pt-24">
+    <footer className="border-t border-line bg-canvas pt-20 md:pt-24">
       <div className="shell">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
-            <div className="flex items-center gap-3">
+            {/* AM logo only — matching navbar */}
+            <a href="#top" aria-label="Asad Masood, back to top" className="inline-block">
               <img src={logo} alt="" className="h-11 w-auto" />
-              <span aria-hidden className="h-7 w-px bg-navy/15" />
-              <span className="text-lg font-semibold tracking-[-0.02em] text-navy">Asad Masood</span>
-            </div>
-            <p className="mt-7 max-w-[24rem] text-navy/80">
-              Software engineer and full-stack developer, designing and building products people actually use.
+            </a>
+            <p className="mt-6 max-w-[24rem] text-slate">
+              Software &amp; Product Engineer — designing and building digital products people actually use.
             </p>
             <div className="mt-7 flex gap-2.5">
               {social.map(({ href, label, Icon }) => (
@@ -45,7 +44,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className="grid size-11 place-items-center rounded-full border border-navy/15 bg-white text-navy transition-colors hover:border-navy hover:bg-navy hover:text-white"
+                  className="grid size-10 place-items-center rounded-full bg-surface text-navy shadow-[0_0_0_1px_oklch(0_0_0/0.08)] transition-[background-color,color,transform] duration-150 ease-out hover:bg-navy hover:text-white active:scale-[0.96]"
                 >
                   <Icon />
                 </a>
@@ -53,19 +52,19 @@ export default function Footer() {
               <a
                 href={`mailto:${EMAIL}`}
                 aria-label="Email"
-                className="grid size-11 place-items-center rounded-full border border-navy/15 bg-white text-navy transition-colors hover:border-navy hover:bg-navy hover:text-white"
+                className="grid size-10 place-items-center rounded-full bg-surface text-navy shadow-[0_0_0_1px_oklch(0_0_0/0.08)] transition-[background-color,color,transform] duration-150 ease-out hover:bg-navy hover:text-white active:scale-[0.96]"
               >
-                <Mail size={18} strokeWidth={1.8} aria-hidden />
+                <Mail size={17} strokeWidth={1.85} aria-hidden />
               </a>
             </div>
           </div>
 
           <nav aria-label="Work" className="md:col-span-2 md:col-start-7">
-            <h3 className="t-small text-muted">Work</h3>
+            <h3 className="text-xs font-bold uppercase tracking-[0.09em] text-muted">Work</h3>
             <ul className="mt-4 space-y-2.5">
               {projects.map((p) => (
                 <li key={p.id}>
-                  <a href={`#${p.id}`} className="font-medium text-navy hover:text-steel">
+                  <a href={`#${p.id}`} className="font-medium text-navy transition-colors hover:text-accent">
                     {p.name}
                   </a>
                 </li>
@@ -74,7 +73,7 @@ export default function Footer() {
           </nav>
 
           <nav aria-label="Site" className="md:col-span-2">
-            <h3 className="t-small text-muted">Explore</h3>
+            <h3 className="text-xs font-bold uppercase tracking-[0.09em] text-muted">Explore</h3>
             <ul className="mt-4 space-y-2.5">
               {[
                 ['#process', 'Process'],
@@ -83,7 +82,7 @@ export default function Footer() {
                 ['#faq', 'FAQ'],
               ].map(([href, label]) => (
                 <li key={href}>
-                  <a href={href} className="font-medium text-navy hover:text-steel">
+                  <a href={href} className="font-medium text-navy transition-colors hover:text-accent">
                     {label}
                   </a>
                 </li>
@@ -92,30 +91,29 @@ export default function Footer() {
           </nav>
 
           <div className="md:col-span-2">
-            <h3 className="t-small text-muted">Contact</h3>
-            <a href={`mailto:${EMAIL}`} className="mt-4 block font-medium text-navy hover:text-steel">
-              Email Asad
+            <h3 className="text-xs font-bold uppercase tracking-[0.09em] text-muted">Contact</h3>
+            <a href={`mailto:${EMAIL}`} className="mt-4 block font-medium text-navy transition-colors hover:text-accent">
+              Email Me
             </a>
             <a
               href="https://asadmasood.com/resume"
               target="_blank"
               rel="noreferrer"
-              className="mt-2.5 block font-medium text-navy hover:text-steel"
+              className="mt-2.5 block font-medium text-navy transition-colors hover:text-accent"
             >
               Resume
             </a>
-            <p className="t-small mt-2.5">Gujranwala, Pakistan</p>
+            <p className="t-small mt-2.5 text-muted">Gujranwala, Pakistan</p>
           </div>
         </div>
       </div>
 
-      <div className="shell mt-20 flex flex-col gap-4 border-t border-navy/10 py-8 t-small text-muted sm:flex-row sm:items-center sm:justify-between">
+      <div className="shell mt-16 flex flex-col gap-4 border-t border-line py-8 t-small text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>© 2026 Asad Masood</p>
-        <p>Designed and built by Asad</p>
-        <a href="#top" className="inline-flex items-center gap-2 font-medium text-navy">
-          Back to top
-          <span className="grid size-8 place-items-center rounded-full border border-navy/15">
-            <ArrowUp size={15} aria-hidden />
+        <a href="#top" className="inline-flex items-center gap-2 font-medium text-navy transition-colors hover:text-accent">
+          <span>Back to top</span>
+          <span className="grid size-8 place-items-center rounded-full bg-surface shadow-[0_0_0_1px_oklch(0_0_0/0.08)]">
+            <ArrowUp size={15} strokeWidth={1.85} aria-hidden />
           </span>
         </a>
       </div>

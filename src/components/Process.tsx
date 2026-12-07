@@ -1,128 +1,134 @@
-import { Code2, Lightbulb, PenTool, Rocket } from 'lucide-react'
+import { Code2, Compass, Layers, Rocket } from 'lucide-react'
 import { process } from '@/data'
 import { useInViewOnce } from '@/hooks'
 
-const icons = [Lightbulb, PenTool, Code2, Rocket]
+const icons = [Compass, Layers, Code2, Rocket]
 
-// Desktop: four semicircles (radius 150) alternate up, down, up, down across a 1200 x 300 box.
-// Each step sits on the crest of its own semicircle.
-const D_PATH = 'M 0 150 A 150 150 0 0 1 300 150 A 150 150 0 0 0 600 150 A 150 150 0 0 1 900 150 A 150 150 0 0 0 1200 150'
-const D_NODES = [
-  { x: 150, y: 0 },
-  { x: 450, y: 300 },
-  { x: 750, y: 0 },
-  { x: 1050, y: 300 },
-]
+// Desktop: smooth C1-continuous wave alternating UP -> DOWN -> UP,
+// starting strictly at checkpoint 01 (150, 110) and ending strictly at checkpoint 04 (1050, 110).
+const D_PATH = 'M 150 110 C 225 14, 375 14, 450 110 S 675 206, 750 110 S 975 14, 1050 110'
+const D_NODES = [150, 450, 750, 1050]
 
-// Mobile: a slim vertical version. Semicircles (r 36) bulge right, left, right, left,
-// joined by short straight runs so each step has room for its text.
-const M_STEP = 150
-const M_PATH = [0, 1, 2, 3]
-  .map((i) => {
-    const y = i * M_STEP
-    return `${i === 0 ? 'M 36 0 ' : ''}L 36 ${y + 39} A 36 36 0 0 ${i % 2 === 0 ? 1 : 0} 36 ${y + 111} L 36 ${y + M_STEP}`
-  })
-  .join(' ')
-const M_NODES = [0, 1, 2, 3].map((i) => ({ x: i % 2 === 0 ? 72 : 0, y: i * M_STEP + 75 }))
-
-function Curve({ d, viewBox, width }: { d: string; viewBox: string; width: number }) {
-  return (
-    <svg viewBox={viewBox} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
-      <path d={d} fill="none" stroke="var(--color-line)" strokeWidth={width} />
-      <path
-        d={d}
-        pathLength={1}
-        className="wave-path"
-        fill="none"
-        stroke="var(--color-navy)"
-        strokeWidth={width}
-        strokeLinecap="round"
-      />
-    </svg>
-  )
-}
+// Mobile: smooth vertical wave alternating RIGHT -> LEFT -> RIGHT,
+// starting strictly at checkpoint 01 (36, 44) and ending strictly at checkpoint 04 (36, 464).
+const M_PATH = 'M 36 44 C 76 74, 76 154, 36 184 S -4 294, 36 324 S 76 434, 36 464'
+const M_NODES = [44, 184, 324, 464]
 
 export default function Process() {
-  const [ref, drawn] = useInViewOnce<HTMLDivElement>(0.3)
+  const [ref, drawn] = useInViewOnce<HTMLDivElement>(0.25)
 
   return (
-    <section id="process" aria-labelledby="process-title" className="relative bg-porcelain py-28 md:py-40">
+    <section id="process" aria-labelledby="process-title" className="bg-canvas py-24 md:py-36">
       <div className="shell">
-        <div className="max-w-[40rem]">
-          <h2 id="process-title" className="t-h2">
-            My process
+        <div className="max-w-[38rem]">
+          <p className="t-eyebrow">My Process</p>
+          <h2 id="process-title" className="t-h2 mt-4">
+            From idea to a product people can use.
           </h2>
-          <p className="t-lead mt-6">
-            Four steps, one owner. The person who listens to the problem is the same person who ships the fix.
+          <p className="t-lead mt-5 text-slate">
+            Four deliberate stages with single-person accountability — from framing the workflow to shipping reliably in
+            production.
           </p>
         </div>
 
         <div ref={ref} className={drawn ? 'is-drawn' : ''}>
-          {/* desktop */}
-          <div className="hidden py-[11rem] md:block">
-            <div className="relative mx-auto aspect-[4/1] w-full max-w-[1100px]">
-              <Curve d={D_PATH} viewBox="0 0 1200 300" width={1.5} />
-              {process.map((s, i) => {
-                const n = D_NODES[i]
+          {/* Desktop continuous alternating curve */}
+          <div className="mt-16 hidden md:block">
+            <div className="relative mx-auto aspect-[1200/220] w-full">
+              <svg viewBox="0 0 1200 220" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+                <path d={D_PATH} fill="none" stroke="var(--color-line)" strokeWidth="1.75" strokeLinecap="round" />
+                <path
+                  d={D_PATH}
+                  pathLength={1}
+                  className="wave-path"
+                  fill="none"
+                  stroke="var(--color-navy)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
+
+              {D_NODES.map((x, i) => {
                 const Icon = icons[i]
-                const up = n.y === 0
+                const step = process[i]
                 return (
-                  <div key={s.title} className="absolute" style={{ left: `${(n.x / 1200) * 100}%`, top: `${(n.y / 300) * 100}%` }}>
-                    {/* numeral inside the semicircle */}
-                    <span
-                      aria-hidden
-                      className="absolute left-0 -translate-x-1/2 font-serif text-[clamp(3rem,5vw,4.75rem)] italic leading-none text-sky"
-                      style={{ top: up ? '3.75rem' : '-7.5rem' }}
-                    >
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    {/* checkpoint */}
-                    <span
-                      className="wave-node absolute left-0 top-0 grid size-16 place-items-center rounded-full border border-navy/10 bg-white text-navy shadow-[0_12px_30px_-12px_rgba(20,29,49,0.35)]"
-                      style={{ transitionDelay: `${350 + i * 480}ms` }}
-                    >
-                      <Icon size={22} strokeWidth={1.6} aria-hidden />
-                    </span>
-                    {/* label outside the crest */}
-                    <div
-                      className={`absolute left-0 w-[15.5rem] -translate-x-1/2 text-center ${up ? 'bottom-12' : 'top-12'}`}
-                    >
-                      <h3 className="text-[1.5rem] font-semibold tracking-[-0.03em] text-navy">{s.title}</h3>
-                      <p className="t-small mt-2">{s.body}</p>
+                  <div
+                    key={step.title}
+                    className="wave-node absolute"
+                    style={{
+                      left: `${(x / 1200) * 100}%`,
+                      top: '50%',
+                      transitionDelay: `${220 + i * 380}ms`,
+                    }}
+                  >
+                    <div className="relative grid size-16 place-items-center rounded-full bg-surface text-navy shadow-[0_0_0_1px_oklch(0_0_0/0.07),0_10px_24px_-12px_rgb(22_34_56/0.3)]">
+                      <Icon size={22} strokeWidth={1.75} aria-hidden />
+                      <span className="absolute -right-1 -top-1 grid size-6 place-items-center rounded-full bg-navy text-[0.6875rem] font-bold text-white tabular-nums">
+                        {step.step}
+                      </span>
                     </div>
                   </div>
                 )
               })}
             </div>
+
+            <ol className="mt-8 grid grid-cols-4 gap-6">
+              {process.map((s) => (
+                <li key={s.title} className="px-2 text-center">
+                  <h3 className="text-[1.25rem] font-bold tracking-[-0.024em] text-navy">{s.title}</h3>
+                  <p className="t-small mx-auto mt-2.5 max-w-[16rem] text-slate">{s.body}</p>
+                </li>
+              ))}
+            </ol>
           </div>
 
-          {/* mobile */}
-          <div className="relative mt-14 h-[600px] md:hidden">
-            <div className="absolute inset-y-0 left-6 w-[72px]">
-              <Curve d={M_PATH} viewBox="0 0 72 600" width={1.5} />
-              {M_NODES.map((n, i) => {
+          {/* Mobile continuous vertical curve */}
+          <div className="relative mt-12 h-[510px] md:hidden">
+            <div className="absolute inset-y-0 left-3 w-[72px]">
+              <svg viewBox="0 0 72 510" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+                <path d={M_PATH} fill="none" stroke="var(--color-line)" strokeWidth="1.75" strokeLinecap="round" />
+                <path
+                  d={M_PATH}
+                  pathLength={1}
+                  className="wave-path"
+                  fill="none"
+                  stroke="var(--color-navy)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
+              {M_NODES.map((y, i) => {
                 const Icon = icons[i]
+                const step = process[i]
                 return (
-                  <span
-                    key={i}
-                    className="wave-node absolute grid size-11 place-items-center rounded-full border border-navy/10 bg-white text-navy shadow-[0_10px_24px_-12px_rgba(20,29,49,0.35)]"
-                    style={{ left: `${(n.x / 72) * 100}%`, top: `${(n.y / 600) * 100}%`, transitionDelay: `${300 + i * 400}ms` }}
+                  <div
+                    key={step.title}
+                    className="wave-node absolute"
+                    style={{ left: '50%', top: `${(y / 510) * 100}%`, transitionDelay: `${200 + i * 320}ms` }}
                   >
-                    <Icon size={18} strokeWidth={1.6} aria-hidden />
-                  </span>
+                    <div className="relative grid size-12 place-items-center rounded-full bg-surface text-navy shadow-[0_0_0_1px_oklch(0_0_0/0.07),0_8px_18px_-10px_rgb(22_34_56/0.3)]">
+                      <Icon size={18} strokeWidth={1.75} aria-hidden />
+                      <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-navy text-[0.625rem] font-bold text-white tabular-nums">
+                        {step.step}
+                      </span>
+                    </div>
+                  </div>
                 )
               })}
             </div>
-            {process.map((s, i) => (
-              <div
-                key={s.title}
-                className="absolute left-[8.5rem] right-0 -translate-y-1/2"
-                style={{ top: `${(M_NODES[i].y / 600) * 100}%` }}
-              >
-                <h3 className="text-lg font-semibold tracking-[-0.02em] text-navy">{s.title}</h3>
-                <p className="t-small mt-1">{s.body}</p>
-              </div>
-            ))}
+
+            <ol className="relative h-full">
+              {process.map((s, i) => (
+                <li
+                  key={s.title}
+                  className="absolute left-[6.75rem] right-0 -translate-y-1/2"
+                  style={{ top: `${(M_NODES[i] / 510) * 100}%` }}
+                >
+                  <h3 className="text-lg font-bold tracking-[-0.02em] text-navy">{s.title}</h3>
+                  <p className="t-small mt-1 text-slate">{s.body}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </div>

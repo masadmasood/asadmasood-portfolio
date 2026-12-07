@@ -1,83 +1,68 @@
-import { Accessibility, Layers, Route } from 'lucide-react'
+import { Compass, Layers, Zap } from 'lucide-react'
 import portrait from '@/assets/portrait.webp'
 
-const principles = [
-  { icon: Route, title: 'One owner, Figma to production', body: 'Fewer handoffs, so nothing gets lost between design, code and release.' },
-  { icon: Layers, title: 'States before screens', body: 'If a record can be draft, submitted, approved or sent back, the interface reads from that one truth.' },
-  { icon: Accessibility, title: 'Accessible by default', body: 'Keyboard paths, contrast and plain language are part of the build, not a later pass.' },
+const strengths = [
+  { icon: Compass, label: 'Product Thinking' },
+  { icon: Layers, label: 'End-to-End Engineering' },
+  { icon: Zap, label: 'Ownership & Delivery' },
 ]
 
-const tools = 'React, Next.js, TypeScript, Node.js, Express, FastAPI, MongoDB, MySQL, Tailwind CSS, TanStack, Vercel, Figma'
+const tools = 'React · Next.js · TypeScript · Node.js · Express · FastAPI · MongoDB · MySQL · Tailwind CSS · Vercel · Figma'
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative overflow-hidden bg-haze py-28 md:py-40">
-      <div className="shell grid gap-16 md:grid-cols-12 md:gap-8 lg:gap-12">
-        {/* editorial portrait */}
+    <section id="about" aria-labelledby="about-title" className="border-y border-line bg-surface py-24 md:py-36">
+      <div className="shell grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-16">
+        {/* Editorial portrait inspired by the reference: light elliptical backdrop + top-left corner frame line */}
         <div className="md:col-span-5">
-          <figure className="relative mx-auto max-w-[28rem] md:sticky md:top-28">
-            <span aria-hidden className="absolute -left-4 -top-4 h-2/5 w-3/5 rounded-tl-[2.25rem] border-l border-t border-brass/70 md:-left-5 md:-top-5" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-navy">
-              <svg viewBox="0 0 400 500" className="absolute inset-0 h-full w-full" aria-hidden>
-                <ellipse cx="250" cy="210" rx="230" ry="190" transform="rotate(-20 250 210)" fill="#27375a" />
-                <ellipse cx="200" cy="250" rx="168" ry="210" transform="rotate(-20 200 250)" fill="none" stroke="#9db4d6" strokeOpacity="0.35" />
-                <circle cx="356" cy="132" r="3.5" fill="#d9b679" />
+          <figure className="relative mx-auto max-w-[26rem]">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -left-3.5 -top-3.5 h-2/5 w-2/5 rounded-tl-[2rem] border-l border-t border-bronze/60"
+            />
+            <div className="relative aspect-[5/4] overflow-hidden rounded-[1.5rem] bg-stone outline outline-1 -outline-offset-1 outline-black/10">
+              <svg viewBox="0 0 500 400" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
+                <ellipse cx="270" cy="210" rx="220" ry="165" transform="rotate(-16 270 210)" fill="#e8e4dc" />
+                <ellipse cx="365" cy="255" rx="150" ry="96" transform="rotate(-18 365 255)" fill="#dfd9cd" fillOpacity="0.85" />
+                <path d="M 48 162 C 110 86, 224 58, 336 74" fill="none" stroke="#8e7f6b" strokeOpacity="0.55" strokeWidth="1.2" />
+                <circle cx="48" cy="162" r="3.5" fill="#8e7f6b" />
               </svg>
-              <img src={portrait} alt="Portrait of Asad Masood" loading="lazy" className="absolute bottom-0 left-1/2 w-[96%] -translate-x-1/2" />
+              <img
+                src={portrait}
+                alt="Portrait of Asad Masood"
+                loading="lazy"
+                className="relative z-10 mx-auto h-full w-[76%] object-contain object-bottom"
+              />
             </div>
-            <figcaption className="mt-5 flex items-baseline justify-between gap-4 t-small">
-              <span className="font-semibold text-navy">Asad Masood</span>
-              <span className="text-muted">Gujranwala, Pakistan</span>
-            </figcaption>
           </figure>
         </div>
 
+        {/* Clean single-voice editorial copy */}
         <div className="md:col-span-7">
-          <h2 id="about-title" className="t-h2">
-            About me
+          <p className="t-eyebrow">About Me</p>
+          <h2 id="about-title" className="t-h2 mt-4">
+            A product-focused engineer who enjoys design and engineering.
           </h2>
-          <p className="mt-8 text-[clamp(1.5rem,2.3vw,2.1rem)] font-medium leading-[1.25] tracking-[-0.028em] text-navy">
-            A product-focused engineer who likes the unglamorous parts of software: approval chains, permissions, and
-            tables with ten thousand rows.
+          <p className="t-lead mt-6 max-w-[38rem] text-slate">
+            I&apos;m Asad Masood, a software and product engineer who turns complex workflows into clear interfaces and
+            dependable systems. Whether launching an AI guidance platform solo, engineering multi-role ERP approval
+            queues, or modernizing a live New York City workforce system in React, I care most about how software holds
+            up on its hundredth use.
           </p>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 sm:gap-10">
-            <p>
-              Most of my work lives inside tools people use all day to get their jobs done. That taught me to care less
-              about how a screen looks in a demo and more about how it behaves on the hundredth use.
-            </p>
-            <p>
-              When I join an existing codebase, I read it before I rewrite it. At NYC OTI that meant learning legacy
-              patterns quickly, so my modules shipped from the first sprint.
-            </p>
-          </div>
 
-          <ul className="mt-14 divide-y divide-navy/10 border-y border-navy/10">
-            {principles.map(({ icon: Icon, title, body }) => (
-              <li key={title} className="flex gap-5 py-6">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-navy shadow-[0_8px_20px_-12px_rgba(20,29,49,0.35)]">
-                  <Icon size={19} strokeWidth={1.6} aria-hidden />
-                </span>
-                <div>
-                  <h3 className="font-semibold tracking-[-0.01em] text-navy">{title}</h3>
-                  <p className="t-small mt-1">{body}</p>
-                </div>
+          <ul className="mt-9 flex flex-wrap gap-3">
+            {strengths.map(({ icon: Icon, label }) => (
+              <li
+                key={label}
+                className="inline-flex items-center gap-2.5 rounded-full bg-canvas px-4 py-2.5 text-[0.9375rem] font-medium text-navy shadow-[0_0_0_1px_oklch(0_0_0/0.07),0_1px_2px_oklch(0_0_0/0.04)]"
+              >
+                <Icon size={17} strokeWidth={1.8} aria-hidden className="text-accent" />
+                <span>{label}</span>
               </li>
             ))}
           </ul>
 
-          <div className="mt-12 grid gap-10 sm:grid-cols-2">
-            <div>
-              <h3 className="font-semibold text-navy">Tools I reach for</h3>
-              <p className="t-small mt-3">{tools}</p>
-            </div>
-            <div className="border-l-2 border-dashed border-brass/60 pl-5">
-              <h3 className="font-semibold text-navy">Outside of code</h3>
-              <p className="t-small mt-3 text-muted">
-                Placeholder: add two or three real interests, such as what Asad reads, makes or plays when he is not
-                building.
-              </p>
-            </div>
-          </div>
+          <p className="t-small mt-8 border-t border-line pt-6 text-muted">{tools}</p>
         </div>
       </div>
     </section>

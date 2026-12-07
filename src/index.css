@@ -1,28 +1,25 @@
-@import url('https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'General Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  /* 70: cool porcelain neutrals */
-  --color-porcelain: #f7f8fa;
-  --color-haze: #eef2f7;
-  --color-mist: #e2eaf3;
-  --color-sky: #c9d7ea;
-  --color-line: #d6dee9;
-  /* 20: navy from the logo */
-  --color-navy: #1e2b47;
+  /* 70: clean architectural alabaster neutrals (zero baby blue, zero yellow cream) */
+  --color-canvas: #faf9f7;
+  --color-surface: #ffffff;
+  --color-stone: #f1efea;
+  --color-stone-deep: #e6e2d9;
+  --color-line: #e4e1da;
+  /* 20: signature deep midnight navy from the AM logo */
+  --color-navy: #162238;
   --color-navy-deep: #1b2d4b;
-  --color-ink: #141d31;
-  --color-slate: #46516a;
-  --color-muted: #5f6b80;
-  /* 10: steel blue and a touch of brass */
-  --color-steel: #4f6f9f;
-  --color-steel-light: #9db4d6;
-  --color-brass: #b48a45;
-  --color-brass-light: #d9b679;
+  --color-ink: #10192b;
+  --color-slate: #474f5e;
+  --color-muted: #68707f;
+  /* 10: refined deep royal-slate & muted stone-bronze for hairlines */
+  --color-accent: #274472;
+  --color-accent-soft: #9bb1d1;
+  --color-bronze: #8e7f6b;
 }
 
 @layer base {
@@ -30,10 +27,10 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5.5rem;
   }
   body {
-    background: var(--color-porcelain);
+    background: var(--color-canvas);
     color: var(--color-slate);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
@@ -44,8 +41,8 @@
     color: #fff;
   }
   :focus-visible {
-    outline: 2px solid var(--color-steel);
-    outline-offset: 4px;
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
     border-radius: 6px;
   }
 }
@@ -53,89 +50,167 @@
 @layer components {
   .shell {
     width: 100%;
-    max-width: 1360px;
+    max-width: 1320px;
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+    padding-inline: clamp(1.25rem, 4.5vw, 4rem);
   }
   .t-display {
-    font-weight: 600;
-    font-size: clamp(2.75rem, 5.3vw, 5.1rem);
-    line-height: 1;
-    letter-spacing: -0.042em;
+    font-weight: 700;
+    font-size: clamp(2.5rem, 4.3vw, 4.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.038em;
+    text-wrap: balance;
     color: var(--color-navy);
   }
   .t-h2 {
-    font-weight: 600;
-    font-size: clamp(2.25rem, 4.2vw, 3.9rem);
-    line-height: 1.02;
-    letter-spacing: -0.038em;
+    font-weight: 700;
+    font-size: clamp(2rem, 3.5vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.034em;
+    text-wrap: balance;
     color: var(--color-navy);
   }
   .t-h3 {
-    font-weight: 600;
-    font-size: clamp(1.75rem, 2.7vw, 2.6rem);
+    font-weight: 700;
+    font-size: clamp(1.85rem, 3vw, 2.85rem);
     line-height: 1.08;
     letter-spacing: -0.032em;
+    text-wrap: balance;
   }
   .t-lead {
-    font-size: clamp(1.08rem, 1.3vw, 1.22rem);
-    line-height: 1.6;
-    letter-spacing: -0.005em;
+    font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+    line-height: 1.65;
+    text-wrap: pretty;
   }
   .t-small {
     font-size: 0.9375rem;
     line-height: 1.55;
   }
-  .t-kicker {
+  .t-eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.875rem;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--color-steel);
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-bronze);
   }
-  .t-kicker::before {
+  .t-eyebrow::before {
     content: '';
-    width: 2rem;
+    width: 1.75rem;
     height: 1px;
     background: currentColor;
   }
 
-  /* faint column grid used as background texture */
-  .bg-columns {
-    background-image: linear-gradient(to right, rgb(30 43 71 / 0.055) 1px, transparent 1px);
-    background-size: calc(100% / 6) 100%;
-  }
-
-  .link-arrow {
+  /* Shared tactile button system */
+  .btn-primary {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.625rem;
+    height: 3.125rem;
+    padding-inline-start: 1.5rem;
+    padding-inline-end: 1.25rem;
+    border-radius: 9999px;
+    background: var(--color-navy);
+    color: #fff;
+    font-size: 0.9375rem;
     font-weight: 500;
+    box-shadow:
+      0 1px 2px oklch(0 0 0 / 0.12),
+      0 8px 20px -10px rgb(22 34 56 / 0.45);
+    transition-property: background-color, transform, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
   }
-  .link-arrow .arrow-dot {
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 999px;
-    border: 1px solid currentColor;
-    transition:
-      background-color 0.25s ease,
-      color 0.25s ease,
-      transform 0.25s ease;
+  .btn-primary:hover {
+    background: var(--color-ink);
   }
-  .link-arrow:hover .arrow-dot {
-    transform: rotate(45deg);
+  .btn-primary:active {
+    transform: scale(0.96);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 3.125rem;
+    padding-inline-start: 1.5rem;
+    padding-inline-end: 1.25rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(22 34 56 / 0.22);
+    background: transparent;
+    color: var(--color-navy);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition-property: border-color, background-color, transform;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+  }
+  .btn-outline:hover {
+    border-color: var(--color-navy);
+    background: rgb(22 34 56 / 0.04);
+  }
+  .btn-outline:active {
+    transform: scale(0.96);
+  }
+
+  .btn-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    height: 3.125rem;
+    padding-inline-start: 1.5rem;
+    padding-inline-end: 1.25rem;
+    border-radius: 9999px;
+    background: #fff;
+    color: var(--color-navy);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    box-shadow: 0 8px 24px -10px oklch(0 0 0 / 0.35);
+    transition-property: background-color, transform;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+  }
+  .btn-light:hover {
+    background: var(--color-stone);
+  }
+  .btn-light:active {
+    transform: scale(0.96);
+  }
+
+  .btn-outline-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 3.125rem;
+    padding-inline-start: 1.5rem;
+    padding-inline-end: 1.25rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.28);
+    background: transparent;
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition-property: border-color, background-color, transform;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+  }
+  .btn-outline-light:hover {
+    border-color: rgb(255 255 255 / 0.7);
+    background: rgb(255 255 255 / 0.08);
+  }
+  .btn-outline-light:active {
+    transform: scale(0.96);
   }
 
   .rise {
-    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+    animation: rise 0.75s cubic-bezier(0.2, 0.7, 0.1, 1) both;
   }
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(24px);
+      transform: translateY(18px);
     }
   }
 
@@ -143,7 +218,9 @@
   .wave-path {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    transition: stroke-dashoffset 2.4s cubic-bezier(0.6, 0, 0.2, 1);
+    transition-property: stroke-dashoffset;
+    transition-duration: 1.9s;
+    transition-timing-function: cubic-bezier(0.55, 0, 0.2, 1);
   }
   .is-drawn .wave-path {
     stroke-dashoffset: 0;
@@ -151,9 +228,9 @@
   .wave-node {
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.6);
-    transition:
-      transform 0.55s cubic-bezier(0.3, 1.4, 0.5, 1),
-      opacity 0.35s ease;
+    transition-property: transform, opacity;
+    transition-duration: 0.5s, 0.35s;
+    transition-timing-function: cubic-bezier(0.25, 1.25, 0.5, 1), ease-out;
   }
   .is-drawn .wave-node {
     opacity: 1;
