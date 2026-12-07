@@ -7,6 +7,7 @@ import Experience from '@/components/Experience'
 import Education from '@/components/Education'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
+import Faq from '@/components/Faq'
 import { projects } from '@/data'
 
 export default function App() {
@@ -17,25 +18,26 @@ export default function App() {
       <main>
         <Hero />
 
-        <section id="work" aria-labelledby="work-title" className="bg-cream pb-20 pt-28 md:pb-28 md:pt-40">
-          <div className="shell grid gap-6 md:grid-cols-12 md:gap-8">
-            <h2 id="work-title" className="t-h2 text-navy md:col-span-6">
+        <section id="work" aria-labelledby="work-title" className="bg-porcelain pb-20 pt-20 md:pb-28 md:pt-28">
+          <div className="shell">
+            <h2 id="work-title" className="t-h2">
               Selected work
             </h2>
-            <p className="t-lead max-w-[30rem] md:col-span-5 md:col-start-8 md:self-end">
+            <p className="t-lead mt-6 max-w-[36rem]">
               Three products, three kinds of ownership: one built alone, one led end to end, one rebuilt while it stayed live.
             </p>
           </div>
         </section>
 
-        <ProjectSection project={vccs} layout="right" bg="#e3daca" />
-        <ProjectSection project={timesheet} layout="full" bg="#1b2d4b" dark />
-        <ProjectSection project={worker} layout="left" bg="#dbd6ce" />
+        <ProjectSection project={vccs} side="left" bg="#e1e9f4" />
+        <ProjectSection project={timesheet} side="right" bg="#1b2d4b" dark />
+        <ProjectSection project={worker} side="left" bg="#e3ebf3" />
 
         <Process />
         <About />
         <Experience />
         <Education />
+        <Faq />
         <Contact />
       </main>
       <Footer />

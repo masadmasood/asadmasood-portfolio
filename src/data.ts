@@ -12,7 +12,8 @@ export type Project = {
   fullName: string
   statement: string
   summary: string
-  details: { label: string; value: string }[]
+  meta: string
+  note: string
   image: string
   imageAlt: string
   liveUrl?: string
@@ -25,12 +26,9 @@ export const projects: Project[] = [
     fullName: 'Virtual Career Counselling System',
     statement: 'A career counselling platform I built alone, from first idea to public launch.',
     summary:
-      'Students take an aptitude test and get degree and career recommendations they can act on. I owned all of it: the Next.js frontend, the FastAPI backend, a Phi-4 model fine-tuned on O*NET data, and an accessible interface for first-time users.',
-    details: [
-      { label: 'Role', value: 'Sole engineer and designer' },
-      { label: 'Stack', value: 'Next.js, FastAPI, MongoDB, Phi-4' },
-      { label: 'Year', value: '2024–2025' },
-    ],
+      'Students take an aptitude test and get degree and career recommendations they can act on. Frontend, backend, a fine-tuned Phi-4 model and an accessible interface, all owned end to end.',
+    meta: 'Sole engineer, 2024–2025',
+    note: 'Live at vccs.com.pk',
     image: vccsImg,
     imageAlt: 'VCCS student dashboard showing a career report with ranked degree matches',
     liveUrl: 'https://vccs.com.pk',
@@ -41,12 +39,9 @@ export const projects: Project[] = [
     fullName: 'Timesheet ERP',
     statement: 'Turning spreadsheet approvals into one clear queue.',
     summary:
-      'A multi-role ERP for timesheets, approvals, contracts and reporting. I led delivery end to end, modelled every approval as a single status, and made tables with thousands of rows feel instant through virtualization and a move to TanStack Table.',
-    details: [
-      { label: 'Role', value: 'Full Stack Engineer' },
-      { label: 'Stack', value: 'React, Node.js, Express, MySQL' },
-      { label: 'Year', value: '2025–2026' },
-    ],
+      'A multi-role ERP for timesheets, approvals and reporting. I led delivery end to end and made tables with thousands of rows feel instant.',
+    meta: 'Full Stack Engineer, 2025–2026',
+    note: 'One approval status drives every screen',
     image: timesheetImg,
     imageAlt: 'Timesheet approval table with an approval drawer open on the right',
   },
@@ -56,12 +51,9 @@ export const projects: Project[] = [
     fullName: 'NYC government workforce platform',
     statement: 'Rebuilding a live New York City platform in React, without stopping it.',
     summary:
-      "Part of the team migrating NYC's WorkerConnect from Java to React. I rebuilt assigned modules, connected them to existing APIs, and shipped to production with zero disruption to the people running the city's workforce programs.",
-    details: [
-      { label: 'Role', value: 'Frontend Engineer, contract' },
-      { label: 'Client', value: 'NYC Office of Technology & Innovation' },
-      { label: 'Year', value: '2026' },
-    ],
+      "Part of the team migrating NYC's WorkerConnect from Java to React. I rebuilt assigned modules on existing APIs and shipped them to production.",
+    meta: 'Frontend Engineer for NYC OTI, 2026',
+    note: 'Zero disruption to live operations',
     image: workerImg,
     imageAlt: 'WorkerConnect case management screen with a worker profile and status stepper',
   },
@@ -134,5 +126,28 @@ export const education = [
     degree: 'BS Computer Science',
     school: 'GIFT University, Gujranwala',
     period: 'Completed 2025',
+  },
+]
+
+export const faqs = [
+  {
+    q: 'Do you work remotely with international teams?',
+    a: "Yes. I'm based in Gujranwala, Pakistan and work fully remotely. I've shipped production work for teams in New York and Vancouver.",
+  },
+  {
+    q: 'What kind of products do you build best?',
+    a: 'Workflow-driven business software: SaaS platforms, ERP-style internal tools, multi-role approval dashboards, reporting systems and workforce platforms.',
+  },
+  {
+    q: 'Which technologies do you use?',
+    a: 'React and Next.js on the frontend, Node.js and Express on the backend, with MongoDB or MySQL, TypeScript and Tailwind CSS. I deploy on Vercel.',
+  },
+  {
+    q: 'Do you take freelance or contract projects?',
+    a: "Yes. I'm open to freelance projects, short-term contracts and full-time roles. A short email about the product and timeline is the best way to start.",
+  },
+  {
+    q: 'Can you join a project that already exists?',
+    a: 'Yes. At NYC OTI I joined a live legacy codebase, learned its patterns and shipped modules from the first sprint without disrupting users.',
   },
 ]

@@ -1,95 +1,105 @@
+import { ArrowUpRight, Globe, ShieldCheck, Workflow } from 'lucide-react'
 import type { Project } from '@/data'
-
-type Layout = 'right' | 'full' | 'left'
 
 type Props = {
   project: Project
-  layout: Layout
+  side: 'left' | 'right'
   bg: string
   dark?: boolean
 }
 
-export default function ProjectSection({ project, layout, bg, dark = false }: Props) {
+const noteIcons = { vccs: Globe, timesheet: Workflow, 'worker-connect': ShieldCheck } as const
+
+/** 5:7 split: copy on five columns, product visual bleeding through the other seven. */
+export default function ProjectSection({ project, side, bg, dark = false }: Props) {
+  const imageRight = side === 'right'
+  const NoteIcon = noteIcons[project.id as keyof typeof noteIcons] ?? Globe
   const tone = dark
-    ? { title: 'text-cream', body: 'text-cream/75', meta: 'text-cream/60', rule: 'border-cream/15', link: 'text-brass-light' }
-    : { title: 'text-navy', body: 'text-slate', meta: 'text-muted', rule: 'border-navy/15', link: 'text-navy' }
-
-  const text = (
-    <>
-      <p className={`font-medium ${tone.title}`}>
-        {project.name}
-        <span className={`font-normal ${tone.meta}`}>, {project.fullName}</span>
-      </p>
-      <h3 className={`t-h3 mt-5 ${tone.title}`}>{project.statement}</h3>
-      <p className={`mt-6 max-w-[36rem] ${tone.body}`}>{project.summary}</p>
-    </>
-  )
-
-  const meta = (
-    <>
-      <dl className={`grid grid-cols-[6rem_1fr] gap-y-3 border-t pt-6 t-small ${tone.rule}`}>
-        {project.details.map((d) => (
-          <div key={d.label} className="contents">
-            <dt className={tone.meta}>{d.label}</dt>
-            <dd className={tone.title}>{d.value}</dd>
-          </div>
-        ))}
-      </dl>
-      <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-medium">
-        <a href={`#case-${project.id}`} className={`link-underline ${tone.link}`}>
-          Read the case study
-        </a>
-        {project.liveUrl && (
-          <a href={project.liveUrl} target="_blank" rel="noreferrer" className={`link-underline ${tone.link}`}>
-            Visit vccs.com.pk
-          </a>
-        )}
-      </div>
-    </>
-  )
-
-  if (layout === 'full') {
-    return (
-      <section id={project.id} className="relative overflow-hidden" style={{ background: bg }}>
-        <div className="shell grid gap-12 pt-24 md:grid-cols-12 md:gap-8 md:pt-36">
-          <div className="md:col-span-7">{text}</div>
-          <div className="md:col-span-4 md:col-start-9 md:self-end">{meta}</div>
-        </div>
-        <div className="relative left-1/2 -mb-[5%] mt-8 w-[160%] max-w-[1560px] -translate-x-1/2 md:mt-4 md:w-[106%]">
-          <img src={project.image} alt={project.imageAlt} loading="lazy" className="w-full" />
-        </div>
-      </section>
-    )
-  }
-
-  const isRight = layout === 'right'
-  const fade = isRight
-    ? 'linear-gradient(to right, transparent 0%, #000 22%)'
-    : 'linear-gradient(to left, transparent 0%, #000 22%)'
+    ? { title: 'text-white', body: 'text-white/70', meta: 'text-steel-light', link: 'text-white' }
+    : { title: 'text-navy', body: 'text-slate', meta: 'text-steel', link: 'text-navy' }
+  const fade = `linear-gradient(to ${imageRight ? 'right' : 'left'}, transparent 0%, #000 20%)`
 
   return (
     <section id={project.id} className="relative overflow-hidden" style={{ background: bg }}>
-      {/* visual sits in the section background, bleeding off one edge */}
+      {/* desktop visual: part of the section background */}
       <div
-        className={`pointer-events-none absolute top-1/2 hidden w-[68vw] max-w-[1200px] -translate-y-1/2 md:block ${
-          isRight ? 'right-[-10vw]' : 'left-[-10vw]'
+        className={`pointer-events-none absolute inset-y-0 hidden w-[64%] items-center md:flex ${
+          imageRight ? 'right-[-6%]' : 'left-[-6%]'
         }`}
-        style={{ maskImage: fade, WebkitMaskImage: fade }}
       >
-        <img src={project.image} alt={project.imageAlt} loading="lazy" className="w-full" />
-      </div>
-
-      <div className="shell relative grid py-24 md:min-h-[54rem] md:grid-cols-12 md:items-center md:gap-8 md:py-36">
-        <div className={`md:col-span-5 ${isRight ? '' : 'md:col-start-8'}`}>
-          {text}
-          <div className="mt-10">{meta}</div>
+        <div className="relative w-full">
+          <img
+            src={project.image}
+            alt={project.imageAlt}
+            loading="lazy"
+            className="w-full"
+            style={{ maskImage: fade, WebkitMaskImage: fade }}
+          />
+          <Note icon={NoteIcon} text={project.note} dark={dark} className={imageRight ? 'left-[22%] bottom-[12%]' : 'right-[18%] bottom-[12%]'} />
         </div>
       </div>
 
-      {/* mobile: visual bleeds below the text */}
-      <div className="-mt-6 mb-0 w-[150%] md:hidden" style={{ marginLeft: isRight ? '-6%' : '-44%' }}>
-        <img src={project.image} alt="" aria-hidden loading="lazy" className="w-full" />
+      <div className="shell relative grid py-24 md:min-h-[46rem] md:grid-cols-12 md:items-center md:gap-8 md:py-32 lg:min-h-[50rem]">
+        <div className={`md:col-span-5 ${imageRight ? '' : 'md:col-start-8'}`}>
+          <p className={`font-medium ${tone.meta}`}>{project.name}</p>
+          <h3 className={`t-h3 mt-4 ${tone.title}`}>{project.statement}</h3>
+          <p className={`mt-6 max-w-[30rem] ${tone.body}`}>{project.summary}</p>
+          <p className={`t-small mt-6 ${tone.body}`}>{project.meta}</p>
+
+          <div className={`mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 ${tone.link}`}>
+            <a href={`#case-${project.id}`} className="link-arrow">
+              View case study
+              <span className="arrow-dot">
+                <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden />
+              </span>
+            </a>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className={`inline-flex items-center gap-1.5 font-medium ${tone.body} hover:opacity-100`}
+              >
+                Visit live site
+                <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* mobile visual */}
+      <div className="relative -mt-4 pb-6 md:hidden">
+        <img src={project.image} alt="" aria-hidden loading="lazy" className="ml-[-8%] w-[125%] max-w-none" />
+        <Note icon={NoteIcon} text={project.note} dark={dark} className="bottom-[10%] left-5" />
       </div>
     </section>
+  )
+}
+
+function Note({
+  icon: Icon,
+  text,
+  dark,
+  className,
+}: {
+  icon: typeof Globe
+  text: string
+  dark: boolean
+  className: string
+}) {
+  return (
+    <p
+      className={`absolute flex items-center gap-2.5 rounded-full py-2 pl-2 pr-4 text-[0.875rem] font-medium backdrop-blur-md ${
+        dark
+          ? 'border border-white/15 bg-white/10 text-white'
+          : 'border border-white bg-white/70 text-navy shadow-[0_12px_30px_-14px_rgba(20,29,49,0.35)]'
+      } ${className}`}
+    >
+      <span className={`grid size-7 place-items-center rounded-full ${dark ? 'bg-white/15' : 'bg-navy text-white'}`}>
+        <Icon size={14} strokeWidth={2} aria-hidden />
+      </span>
+      {text}
+    </p>
   )
 }

@@ -1,72 +1,122 @@
+import { ArrowDownRight, Mail } from 'lucide-react'
 import portrait from '@/assets/portrait.webp'
 import { EMAIL } from '@/data'
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-32 md:pt-40">
-      <div className="shell grid items-end gap-y-16 pb-16 md:grid-cols-12 md:gap-x-8 md:pb-24">
-        <div className="md:col-span-7 lg:col-span-7">
-          <h1 className="t-display rise">
-            I design and build digital products people actually use<span className="text-brass">.</span>
+    <section id="top" className="relative overflow-hidden bg-haze">
+      {/* background texture: column lines and a soft light field */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="bg-columns absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_40%,transparent)]" />
+        <div className="absolute -left-48 top-10 size-[40rem] rounded-full bg-white/60 blur-3xl" />
+        <div className="absolute right-[8%] top-[18%] hidden size-2 rounded-full bg-steel/40 md:block" />
+        <div className="absolute right-[38%] top-[14%] hidden h-px w-24 bg-navy/15 md:block" />
+      </div>
+
+      <div className="shell relative grid items-center gap-y-6 pt-32 md:grid-cols-12 md:gap-x-8 md:pt-36 lg:min-h-[48rem]">
+        <div className="relative z-10 pb-8 md:col-span-6 md:pb-36">
+          <p className="t-kicker rise">Software engineer and full-stack developer</p>
+          <h1 className="t-display rise mt-7 [animation-delay:60ms]">
+            I design and build digital products people actually use.
           </h1>
-          <p className="t-lead rise mt-10 max-w-[34rem] text-slate [animation-delay:120ms]">
-            I'm Asad Masood, a software engineer and full-stack developer. I take products from a rough idea to
-            production, and I care as much about the hundredth use as the first impression.
+          <p className="t-lead rise mt-8 max-w-[31rem] [animation-delay:140ms]">
+            From a rough idea to a reliable product in production. I own the full build: interface, engineering and
+            delivery.
           </p>
-          <div className="rise mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 [animation-delay:200ms]">
+          <div className="rise mt-10 flex flex-wrap items-center gap-x-7 gap-y-4 [animation-delay:220ms]">
             <a
-              href={`mailto:${EMAIL}`}
-              className="inline-flex h-14 items-center rounded-full bg-navy px-8 font-medium text-cream transition-colors hover:bg-navy-deep"
+              href="#work"
+              className="group inline-flex h-14 items-center gap-3 rounded-full bg-navy pl-7 pr-2 font-medium text-white transition-colors hover:bg-ink"
             >
-              Email Asad
-            </a>
-            <a href="#work" className="link-underline font-medium text-navy">
               See selected work
+              <span className="grid size-10 place-items-center rounded-full bg-white/12 transition-transform group-hover:rotate-45">
+                <ArrowDownRight size={18} strokeWidth={2} aria-hidden />
+              </span>
+            </a>
+            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-3 font-medium text-navy">
+              <span className="grid size-10 place-items-center rounded-full border border-navy/20 bg-white/60">
+                <Mail size={17} strokeWidth={1.8} aria-hidden />
+              </span>
+              Start a project
             </a>
           </div>
         </div>
 
-        <div className="rise relative mx-auto w-full max-w-[22rem] md:col-span-5 md:max-w-none md:pl-6 lg:col-span-4 lg:col-start-9 lg:pl-0 [animation-delay:80ms]">
-          <PortraitPill />
+        <div className="rise relative md:col-span-6 md:self-end [animation-delay:100ms]">
+          <PortraitOrbit />
         </div>
       </div>
 
-      <div className="shell">
-        <dl className="grid gap-6 border-t border-line py-8 sm:grid-cols-3">
-          {[
-            ['Focus', 'Software engineering and full-stack development'],
-            ['Based in', 'Gujranwala, Pakistan, working remotely'],
-            ['Currently', 'Full Stack Engineer at Telzyx'],
-          ].map(([k, v]) => (
-            <div key={k}>
-              <dt className="t-small text-muted">{k}</dt>
-              <dd className="mt-1 font-medium text-navy">{v}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+      <HeroWave />
     </section>
   )
 }
 
-/** Navy capsule; the portrait sinks into its rounded base and rises past its top edge. */
-function PortraitPill() {
+/**
+ * Two overlapping ellipses behind the cut-out portrait, with a thin orbital arc
+ * that passes behind the head and in front of the shoulders.
+ */
+function PortraitOrbit() {
   return (
-    <figure className="relative mx-auto aspect-[10/16] w-full max-w-[25rem]">
-      {/* capsule */}
-      <div className="absolute inset-x-0 bottom-0 top-[30%] rounded-full bg-navy" />
-      {/* fine brass outline, offset like a registration mark */}
-      <div className="absolute inset-x-[-5%] bottom-[-3%] top-[27%] rounded-full border border-brass/50" />
-      {/* portrait: clipped only at the rounded base */}
-      <div className="absolute inset-x-0 bottom-0 top-0 overflow-hidden rounded-b-[999px]">
-        <img
-          src={portrait}
-          alt="Asad Masood in a white shirt and black tie, arms crossed"
-          className="absolute bottom-[-6%] left-[52%] w-[138%] max-w-none -translate-x-1/2"
+    <figure className="relative mx-auto aspect-[1/1.02] w-full max-w-[38rem] md:-mr-6 lg:-mr-10">
+      <svg viewBox="0 0 600 612" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+        <ellipse cx="300" cy="330" rx="210" ry="268" transform="rotate(-24 300 330)" fill="#d4dfee" />
+        <ellipse cx="420" cy="360" rx="165" ry="120" transform="rotate(-18 420 360)" fill="#bfd0e7" fillOpacity="0.8" />
+        <ellipse
+          cx="300"
+          cy="330"
+          rx="232"
+          ry="290"
+          transform="rotate(-24 300 330)"
+          fill="none"
+          stroke="#ffffff"
+          strokeOpacity="0.9"
+          strokeWidth="1.5"
         />
-      </div>
-      {/* the logo's full stop */}
-      <span aria-hidden className="absolute bottom-[9%] right-[-7%] aspect-square w-[14%] rounded-full bg-brass" />
+        {/* back half of the orbit */}
+        <path d="M 58 238 C 120 120, 260 70, 382 96" fill="none" stroke="#1e2b47" strokeOpacity="0.35" strokeWidth="1.25" />
+        <circle cx="58" cy="238" r="4.5" fill="#b48a45" />
+      </svg>
+
+      <img
+        src={portrait}
+        alt="Asad Masood in a white shirt and black tie, arms crossed"
+        className="absolute bottom-0 left-[49%] w-[80%] -translate-x-1/2"
+      />
+
+      <svg viewBox="0 0 600 612" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+        {/* front half of the orbit */}
+        <path
+          d="M 382 96 C 520 124, 600 196, 566 300 C 530 410, 380 520, 150 590"
+          fill="none"
+          stroke="#1e2b47"
+          strokeOpacity="0.45"
+          strokeWidth="1.25"
+        />
+        <circle cx="566" cy="300" r="3" fill="#1e2b47" fillOpacity="0.5" />
+      </svg>
     </figure>
+  )
+}
+
+/** Curved edge that closes the hero and crops the portrait, with a fine line along it. */
+function HeroWave() {
+  return (
+    <svg
+      viewBox="0 0 1440 140"
+      preserveAspectRatio="none"
+      className="relative -mt-[9vw] block h-[9vw] min-h-14 w-full md:-mt-[7vw] md:h-[7vw]"
+      aria-hidden
+    >
+      <path d="M0 96 C 360 10, 760 10, 1060 70 C 1240 106, 1360 86, 1440 58 L1440 140 L0 140 Z" fill="var(--color-porcelain)" />
+      <path
+        d="M0 96 C 360 10, 760 10, 1060 70 C 1240 106, 1360 86, 1440 58"
+        fill="none"
+        stroke="var(--color-brass)"
+        strokeOpacity="0.7"
+        strokeWidth="1.25"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
   )
 }

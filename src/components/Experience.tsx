@@ -36,7 +36,7 @@ export default function Experience() {
   }, [])
 
   return (
-    <section aria-labelledby="exp-title" className="bg-cream py-28 md:py-44">
+    <section id="experience" aria-labelledby="exp-title" className="bg-porcelain py-28 md:py-40">
       <div className="shell grid gap-16 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-4">
           <div className="md:sticky md:top-32">
@@ -65,11 +65,11 @@ export default function Experience() {
                   data-dot
                   aria-hidden
                   className={`absolute left-0 top-2 size-[15px] rounded-full border-2 transition-all duration-500 ${
-                    on ? 'scale-110 border-brass bg-brass' : 'border-line bg-cream'
+                    on ? 'scale-110 border-brass bg-brass' : 'border-line bg-porcelain'
                   }`}
                 />
                 <p className={`t-small transition-colors duration-500 ${on ? 'text-brass' : 'text-muted'}`}>{job.period}</p>
-                <h3 className="mt-2 text-[1.6rem] font-semibold leading-tight tracking-[-0.025em] text-navy">{job.role}</h3>
+                <h3 className="mt-2 text-[1.5rem] font-semibold leading-tight tracking-[-0.025em] text-navy">{job.role}</h3>
                 <p className="mt-1 font-medium text-navy/80">
                   {job.org}
                   <span className="font-normal text-muted">, {job.place}</span>
