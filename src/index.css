@@ -1,8 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap');
 @import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+
+  /* 70: warm neutrals */
+  --color-cream: #f3ede2;
+  --color-paper: #f8f4ec;
+  --color-sand: #e3daca;
+  --color-stone: #dbd6ce;
+  --color-line: #d4cab8;
+  /* 20: brand navy (from the logo) */
+  --color-navy: #1e2b47;
+  --color-navy-deep: #1b2d4b;
+  --color-slate: #434b5e;
+  --color-muted: #5e5a51;
+  /* 10: brass, the logo's full stop */
+  --color-brass: #b98532;
+  --color-brass-light: #dcae5f;
+}
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-slate);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  ::selection {
+    background: var(--color-navy);
+    color: var(--color-cream);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(1.5rem, 5vw, 5rem);
+  }
+  .t-display {
+    font-weight: 620;
+    font-stretch: 86%;
+    font-size: clamp(3.1rem, 7.4vw, 7.75rem);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    color: var(--color-navy);
+  }
+  .t-h2 {
+    font-weight: 600;
+    font-stretch: 88%;
+    font-size: clamp(2.5rem, 5.2vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+  .t-h3 {
+    font-weight: 560;
+    font-stretch: 90%;
+    font-size: clamp(1.9rem, 3.4vw, 3.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.032em;
+  }
+  .t-lead {
+    font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+  }
+  .t-small {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.3s ease;
+  }
+  .link-underline:hover {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+
+  /* hero load: one orchestrated entrance */
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+  }
+
+  /* process wave */
+  .wave-path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 2.2s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  .is-drawn .wave-path {
+    stroke-dashoffset: 0;
+  }
+  .wave-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.4);
+    opacity: 0;
+    transition:
+      transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1),
+      opacity 0.3s ease;
+  }
+  .is-drawn .wave-node {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }

@@ -1,0 +1,85 @@
+import { useEffect, useRef, useState } from 'react'
+import { experience } from '@/data'
+
+export default function Experience() {
+  const listRef = useRef<HTMLOListElement>(null)
+  const [progress, setProgress] = useState(0)
+  const [active, setActive] = useState(-1)
+
+  useEffect(() => {
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const list = listRef.current
+      if (!list) return
+      const mark = window.innerHeight * 0.55
+      const rect = list.getBoundingClientRect()
+      setProgress(Math.min(1, Math.max(0, (mark - rect.top) / rect.height)))
+      const dots = list.querySelectorAll<HTMLElement>('[data-dot]')
+      let a = -1
+      dots.forEach((d, i) => {
+        if (d.getBoundingClientRect().top < mark) a = i
+      })
+      setActive(a)
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  return (
+    <section aria-labelledby="exp-title" className="bg-cream py-28 md:py-44">
+      <div className="shell grid gap-16 md:grid-cols-12 md:gap-8">
+        <div className="md:col-span-4">
+          <div className="md:sticky md:top-32">
+            <h2 id="exp-title" className="t-h2 text-navy">
+              Experience
+            </h2>
+            <p className="mt-6 max-w-[22rem]">
+              From an on-site frontend role to owning products end to end for teams in New York and Vancouver.
+            </p>
+          </div>
+        </div>
+
+        <ol ref={listRef} className="relative md:col-span-7 md:col-start-6">
+          {/* rail */}
+          <span aria-hidden className="absolute bottom-2 left-[7px] top-2 w-px bg-line" />
+          <span
+            aria-hidden
+            className="absolute left-[7px] top-2 w-px origin-top bg-brass transition-[height] duration-150"
+            style={{ height: `calc(${progress * 100}% - 1rem)` }}
+          />
+          {experience.map((job, i) => {
+            const on = i <= active
+            return (
+              <li key={job.org} className="relative pb-16 pl-12 last:pb-0">
+                <span
+                  data-dot
+                  aria-hidden
+                  className={`absolute left-0 top-2 size-[15px] rounded-full border-2 transition-all duration-500 ${
+                    on ? 'scale-110 border-brass bg-brass' : 'border-line bg-cream'
+                  }`}
+                />
+                <p className={`t-small transition-colors duration-500 ${on ? 'text-brass' : 'text-muted'}`}>{job.period}</p>
+                <h3 className="mt-2 text-[1.6rem] font-semibold leading-tight tracking-[-0.025em] text-navy">{job.role}</h3>
+                <p className="mt-1 font-medium text-navy/80">
+                  {job.org}
+                  <span className="font-normal text-muted">, {job.place}</span>
+                </p>
+                <p className="mt-4 max-w-[36rem]">{job.body}</p>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+    </section>
+  )
+}
