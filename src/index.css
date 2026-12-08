@@ -98,14 +98,12 @@
     background: currentColor;
   }
 
-  /* ---------- Buttons: liquid wave fill on hover + water ripple on press ---------- */
+  /* ---------- Buttons: calm, tactile, no fill effects ---------- */
   .btn-primary,
   .btn-outline,
   .btn-light,
   .btn-outline-light {
     position: relative;
-    isolation: isolate;
-    overflow: hidden;
     display: inline-flex;
     align-items: center;
     gap: 0.625rem;
@@ -118,38 +116,9 @@
     white-space: nowrap;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition-property: color, border-color, box-shadow, transform;
-    transition-duration: 0.5s, 0.5s, 0.35s, 0.18s;
+    transition-property: background-color, color, border-color, box-shadow, transform;
+    transition-duration: 0.45s;
     transition-timing-function: var(--ease-expo);
-  }
-  /* water filling a bucket: a flat level rising from the bottom with a rippling surface */
-  .btn-primary::before,
-  .btn-outline::before,
-  .btn-light::before,
-  .btn-outline-light::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    left: 0;
-    right: 0;
-    top: 100%;
-    height: calc(100% + 14px);
-    background: var(--liquid);
-    -webkit-mask:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 14'%3E%3Cpath d='M0 7 Q12 0 24 7 T48 7 V14 H0 Z'/%3E%3C/svg%3E") repeat-x 0 0 / 2.5rem 14px,
-      linear-gradient(#000 0 0) no-repeat 0 13px / 100% 100%;
-    mask:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 14'%3E%3Cpath d='M0 7 Q12 0 24 7 T48 7 V14 H0 Z'/%3E%3C/svg%3E") repeat-x 0 0 / 2.5rem 14px,
-      linear-gradient(#000 0 0) no-repeat 0 13px / 100% 100%;
-    pointer-events: none;
-    transition: top 0.85s var(--ease-expo);
-    animation: wave-drift 1.6s linear infinite;
-  }
-  .btn-primary:hover::before,
-  .btn-outline:hover::before,
-  .btn-light:hover::before,
-  .btn-outline-light:hover::before {
-    top: -14px;
   }
   .btn-primary:active,
   .btn-outline:active,
@@ -157,46 +126,74 @@
   .btn-outline-light:active {
     transform: scale(0.97);
   }
-
   .btn-primary {
-    --liquid: #0a1220;
     background: var(--color-navy);
     color: #fff;
     box-shadow:
-      0 1px 2px oklch(0 0 0 / 0.12),
-      0 10px 24px -12px rgb(22 34 56 / 0.5);
+      0 1px 2px rgb(16 25 43 / 0.16),
+      0 10px 24px -12px rgb(22 34 56 / 0.55);
   }
   .btn-primary:hover {
+    background: var(--color-ink);
     box-shadow:
-      0 1px 2px oklch(0 0 0 / 0.12),
-      0 16px 32px -14px rgb(22 34 56 / 0.6);
+      0 1px 2px rgb(16 25 43 / 0.18),
+      0 18px 36px -14px rgb(22 34 56 / 0.6);
   }
   .btn-outline {
-    --liquid: var(--color-navy);
-    border: 1px solid rgb(22 34 56 / 0.22);
-    background: transparent;
+    border: 1px solid rgb(22 34 56 / 0.2);
+    background: rgb(255 255 255 / 0.6);
     color: var(--color-navy);
+    box-shadow: 0 1px 2px rgb(16 25 43 / 0.04);
   }
   .btn-outline:hover {
-    color: #fff;
     border-color: var(--color-navy);
+    background: #fff;
+    box-shadow: 0 14px 30px -16px rgb(22 34 56 / 0.35);
   }
   .btn-light {
-    --liquid: #e9e4da;
     background: #fff;
     color: var(--color-navy);
     font-weight: 600;
-    box-shadow: 0 10px 28px -12px oklch(0 0 0 / 0.4);
+    box-shadow: 0 10px 28px -12px rgb(0 0 0 / 0.45);
+  }
+  .btn-light:hover {
+    background: var(--color-stone);
   }
   .btn-outline-light {
-    --liquid: #fff;
-    border: 1px solid rgb(255 255 255 / 0.3);
+    border: 1px solid rgb(255 255 255 / 0.28);
     background: transparent;
     color: #fff;
   }
   .btn-outline-light:hover {
-    color: var(--color-navy);
-    border-color: #fff;
+    border-color: rgb(255 255 255 / 0.75);
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  /* water surface used by the scroll-progress arrow */
+  .water-wave {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 14'%3E%3Cpath d='M0 7 Q12 0 24 7 T48 7 V14 H0 Z'/%3E%3C/svg%3E") repeat-x 0 0 / 1.75rem 100%;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 14'%3E%3Cpath d='M0 7 Q12 0 24 7 T48 7 V14 H0 Z'/%3E%3C/svg%3E") repeat-x 0 0 / 1.75rem 100%;
+    animation: water-drift 1.4s linear infinite;
+  }
+
+  /* page intro curtain */
+  .intro-mark {
+    animation: intro-mark 0.9s var(--ease-expo) both;
+  }
+  .intro-line {
+    transform-origin: left;
+    animation: intro-line 1s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both;
+  }
+  .hero-wait .rise {
+    animation-play-state: paused;
+  }
+
+  /* hero shapes */
+  .tri-sway {
+    animation: tri-sway 16s ease-in-out infinite alternate;
+  }
+  .tri-sway-rev {
+    animation: tri-sway 19s ease-in-out -6s infinite alternate-reverse;
   }
 
   .ripple {
@@ -273,14 +270,30 @@
   }
 }
 
-@keyframes wave-drift {
+@keyframes water-drift {
   to {
-    -webkit-mask-position:
-      2.5rem 0,
-      0 13px;
-    mask-position:
-      2.5rem 0,
-      0 13px;
+    -webkit-mask-position: 1.75rem 0;
+    mask-position: 1.75rem 0;
+  }
+}
+@keyframes intro-mark {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+    filter: blur(8px);
+  }
+}
+@keyframes intro-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes tri-sway {
+  from {
+    rotate: -5deg;
+  }
+  to {
+    rotate: 5deg;
   }
 }
 @keyframes orbit {
@@ -330,6 +343,9 @@
   .float-a,
   .float-b,
   .orbit,
+  .tri-sway,
+  .tri-sway-rev,
+  .water-wave,
   .ripple {
     animation: none !important;
   }

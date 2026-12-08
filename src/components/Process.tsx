@@ -1,5 +1,6 @@
 import { Code2, Compass, Layers, Rocket } from 'lucide-react'
 import { process } from '@/data'
+import { useState } from 'react'
 import { useInViewOnce } from '@/hooks'
 import Reveal from './Reveal'
 
@@ -18,6 +19,17 @@ const M_NODES = [44, 184, 324, 464]
 
 export default function Process() {
   const [ref, drawn] = useInViewOnce<HTMLDivElement>(0.25)
+  const [hovered, setHovered] = useState<number | null>(null)
+  const hoverProps = (i: number) => ({
+    onMouseEnter: () => setHovered(i),
+    onMouseLeave: () => setHovered(null),
+  })
+  const iconClass = (i: number) =>
+    `grid place-items-center rounded-full transition-[background-color,color,transform,box-shadow] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${
+      hovered === i
+        ? '-translate-y-1 bg-navy text-white shadow-[0_18px_34px_-14px_rgb(22_34_56/0.6)]'
+        : 'bg-surface text-navy shadow-[0_14px_30px_-14px_rgb(22_34_56/0.45),0_0_0_1px_rgb(22_34_56/0.06)]'
+    }`
 
   return (
     <section id="process" aria-labelledby="process-title" className="bg-canvas py-24 md:py-36">
@@ -64,8 +76,8 @@ export default function Process() {
                     className="wave-node absolute"
                     style={{ left: `${(x / 1200) * 100}%`, top: '50%', transitionDelay: `${220 + i * 380}ms` }}
                   >
-                    <span className="group grid size-[4.25rem] place-items-center rounded-full bg-canvas">
-                      <span className="grid size-14 place-items-center rounded-full bg-surface text-navy shadow-[0_14px_30px_-14px_rgb(22_34_56/0.45),0_0_0_1px_rgb(22_34_56/0.06)] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-1">
+                    <span {...hoverProps(i)} className="grid size-[4.25rem] cursor-default place-items-center rounded-full bg-canvas">
+                      <span className={`size-14 ${iconClass(i)}`}>
                         <Icon size={22} strokeWidth={1.75} aria-hidden />
                       </span>
                     </span>
@@ -75,8 +87,14 @@ export default function Process() {
             </div>
 
             <ol className="mt-8 grid grid-cols-4 gap-6">
-              {process.map((s) => (
-                <li key={s.title} className="px-2 text-center">
+              {process.map((s, i) => (
+                <li
+                  key={s.title}
+                  {...hoverProps(i)}
+                  className={`cursor-default rounded-3xl px-4 py-5 text-center transition-[background-color,box-shadow] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${
+                    hovered === i ? 'bg-navy/[0.04] shadow-[0_0_0_1px_rgb(22_34_56/0.05)]' : ''
+                  }`}
+                >
                   <h3 className="text-[1.25rem] font-bold tracking-[-0.024em] text-navy">{s.title}</h3>
                   <p className="t-small mx-auto mt-2.5 max-w-[16rem] text-slate">{s.body}</p>
                 </li>
@@ -107,8 +125,8 @@ export default function Process() {
                     className="wave-node absolute"
                     style={{ left: '50%', top: `${(y / 510) * 100}%`, transitionDelay: `${200 + i * 320}ms` }}
                   >
-                    <span className="grid size-12 place-items-center rounded-full bg-canvas">
-                      <span className="grid size-10 place-items-center rounded-full bg-surface text-navy shadow-[0_10px_22px_-12px_rgb(22_34_56/0.45),0_0_0_1px_rgb(22_34_56/0.06)]">
+                    <span {...hoverProps(i)} className="grid size-12 place-items-center rounded-full bg-canvas">
+                      <span className={`size-10 ${iconClass(i)}`}>
                         <Icon size={17} strokeWidth={1.75} aria-hidden />
                       </span>
                     </span>
@@ -121,6 +139,7 @@ export default function Process() {
               {process.map((s, i) => (
                 <li
                   key={s.title}
+                  {...hoverProps(i)}
                   className="absolute left-[6.75rem] right-0 -translate-y-1/2"
                   style={{ top: `${(M_NODES[i] / 510) * 100}%` }}
                 >

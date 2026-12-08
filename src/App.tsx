@@ -3,6 +3,7 @@ import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import WorkShowcase from '@/components/WorkShowcase'
 import BackToTop from '@/components/BackToTop'
+import Intro from '@/components/Intro'
 import CaseStudyPage from '@/components/CaseStudyPage'
 import Process from '@/components/Process'
 import About from '@/components/About'
@@ -30,27 +31,15 @@ export default function App() {
 
   useEffect(() => startSmoothScroll(), [])
 
-  // Water ripple on every button press, originating from the pointer.
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const onDown = (e: PointerEvent) => {
-      const el = (e.target as HTMLElement | null)?.closest<HTMLElement>(
-        '.btn-primary, .btn-outline, .btn-light, .btn-outline-light',
-      )
-      if (!el) return
-      const r = el.getBoundingClientRect()
-      const size = Math.max(r.width, r.height) * 2.2
-      const dot = document.createElement('span')
-      dot.className = 'ripple'
-      dot.style.width = dot.style.height = `${size}px`
-      dot.style.left = `${e.clientX - r.left - size / 2}px`
-      dot.style.top = `${e.clientY - r.top - size / 2}px`
-      el.appendChild(dot)
-      dot.addEventListener('animationend', () => dot.remove(), { once: true })
+  // First-visit intro curtain (skipped for reduced motion and repeat visits in a session).
+  const [showIntro, setShowIntro] = useState(() => {
+    try {
+      return !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('am-intro')
+    } catch {
+      return false
     }
-    document.addEventListener('pointerdown', onDown)
-    return () => document.removeEventListener('pointerdown', onDown)
-  }, [])
+  })
+  const [heroReady, setHeroReady] = useState(!showIntro)
 
   const openCaseStudy = useCallback((slug: string) => {
     window.history.pushState(null, '', `/work/${slug}`)
@@ -78,7 +67,16 @@ export default function App() {
   return (
     <>
       <Header onNavigateHome={navigateHome} isCaseStudy={!!activeProject} />
-      <main>
+      {showIntro && (
+        <Intro
+          onReveal={() => setHeroReady(true)}
+          onDone={() => {
+            sessionStorage.setItem('am-intro', '1')
+            setShowIntro(false)
+          }}
+        />
+      )}
+      <main className="relative z-10 bg-canvas shadow-[0_60px_120px_-40px_rgb(10_17_31/0.5)]">
         {activeProject ? (
           <CaseStudyPage
             project={activeProject}
@@ -87,7 +85,7 @@ export default function App() {
           />
         ) : (
           <>
-            <Hero />
+            <Hero ready={heroReady} />
 
             <WorkShowcase onOpenCaseStudy={openCaseStudy} />
 

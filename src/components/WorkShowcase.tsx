@@ -17,27 +17,39 @@ export default function WorkShowcase({ onOpenCaseStudy }: Props) {
   const sheetRefs = useRef<(HTMLElement | null)[]>([])
 
   useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 1024px)')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const clamp = (v: number) => Math.min(1, Math.max(0, v))
     let raf = 0
     const update = () => {
       raf = 0
+      const vh = window.innerHeight
       const sheets = sheetRefs.current
+      // pinned position per sheet: tall sheets pin by their bottom edge so nothing is hidden
+      const pins = sheets.map((sheet) => (sheet ? Math.min(0, vh - sheet.offsetHeight) : 0))
       sheets.forEach((sheet, i) => {
-        const inner = sheet?.querySelector<HTMLElement>('[data-sheet-inner]')
-        if (!sheet || !inner) return
-        const h = sheet.offsetHeight
-        // Pin tall sheets by their bottom edge so nothing (like the buttons) is ever hidden.
-        sheet.style.top = desktop.matches ? `${Math.min(0, window.innerHeight - h)}px` : ''
-        const next = sheets[i + 1]
-        if (!desktop.matches || reduce.matches || !next) {
+        if (!sheet) return
+        sheet.style.top = `${pins[i]}px`
+        const surface = sheet.firstElementChild as HTMLElement | null
+        const inner = sheet.querySelector<HTMLElement>('[data-sheet-inner]')
+        if (!surface || !inner) return
+        if (reduce.matches) {
           inner.style.transform = ''
           inner.style.opacity = ''
+          surface.style.backgroundColor = ''
           return
         }
-        const covered = Math.min(1, Math.max(0, 1 - next.getBoundingClientRect().top / h))
-        inner.style.transform = `scale(${(1 - covered * 0.07).toFixed(4)}) translate3d(0, ${(-covered * 40).toFixed(1)}px, 0)`
-        inner.style.opacity = String(1 - covered * 0.55)
+        const top = sheet.getBoundingClientRect().top
+        // 0 → 1 while this sheet rises from the bottom of the screen into place
+        const enter = i === 0 ? 1 : clamp((vh - top) / (vh - pins[i]))
+        // 0 → 1 while the next sheet rises over this one
+        const next = sheets[i + 1]
+        const covered = next ? clamp((vh - next.getBoundingClientRect().top) / (vh - pins[i + 1])) : 0
+
+        const y = (1 - enter) * 80 - covered * 36
+        inner.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${(1 - covered * 0.06).toFixed(4)})`
+        inner.style.opacity = ((0.2 + 0.8 * enter) * (1 - covered * 0.65)).toFixed(3)
+        // the arriving sheet starts see-through and settles into solid white
+        surface.style.backgroundColor = i === 0 ? '' : `rgb(255 255 255 / ${(0.5 + 0.5 * enter).toFixed(3)})`
       })
     }
     const onScroll = () => {
@@ -54,7 +66,7 @@ export default function WorkShowcase({ onOpenCaseStudy }: Props) {
   }, [])
 
   return (
-    <section id="work" aria-labelledby="work-title" className="relative bg-surface pb-16 pt-24 md:pt-32 lg:pb-0">
+    <section id="work" aria-labelledby="work-title" className="relative bg-surface pt-24 md:pt-32">
       <div className="shell">
         <Reveal>
           <p className="t-eyebrow">Selected Work</p>
@@ -75,15 +87,15 @@ export default function WorkShowcase({ onOpenCaseStudy }: Props) {
             ref={(el) => {
               sheetRefs.current[i] = el
             }}
-            className="relative lg:sticky lg:top-0"
+            className="sticky top-0"
             style={{ zIndex: i + 1 }}
           >
             <div
-              className={`relative overflow-hidden bg-surface lg:flex lg:min-h-screen lg:items-center ${
-                i > 0 ? 'lg:rounded-t-[2.75rem] lg:shadow-[0_-30px_60px_-34px_rgb(22_34_56/0.28)]' : ''
+              className={`relative flex min-h-screen items-center overflow-hidden bg-surface ${
+                i > 0 ? 'shadow-[0_-40px_80px_-40px_rgb(22_34_56/0.3)]' : ''
               }`}
             >
-              <div data-sheet-inner className="w-full origin-top py-14 will-change-transform lg:py-24">
+              <div data-sheet-inner className="w-full origin-top pb-16 pt-24 will-change-transform lg:pb-24 lg:pt-28">
                 <Scene project={project} imageLeft={i % 2 === 1} onOpenCaseStudy={onOpenCaseStudy} />
               </div>
             </div>
@@ -108,22 +120,20 @@ function Scene({
 
   return (
     <div className="shell relative grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
-      {/* background index, aligned to the visual's top edge */}
-      <span
-        aria-hidden
-        className={`pointer-events-none absolute -top-10 hidden select-none text-[clamp(8rem,14vw,13rem)] font-bold leading-none tracking-[-0.07em] text-navy/[0.04] lg:block ${
-          imageLeft ? 'left-[clamp(1.25rem,4.5vw,4rem)]' : 'right-[clamp(1.25rem,4.5vw,4rem)]'
-        }`}
-      >
-        {project.index}
-      </span>
-
       {/* 7 columns of content */}
-      <div className={`relative z-10 lg:col-span-7 ${imageLeft ? 'lg:order-2 lg:pl-14' : 'lg:pr-12'}`}>
+      <div className={`relative z-10 isolate lg:col-span-7 ${imageLeft ? 'lg:order-2 lg:pl-14' : 'lg:pr-12'}`}>
+        {/* oversized index, always above the text */}
+        <span
+          aria-hidden
+          className={`pointer-events-none absolute -top-[0.62em] -z-10 select-none text-[clamp(6.5rem,11vw,10.5rem)] font-bold leading-none tracking-[-0.07em] text-navy/[0.05] tabular-nums left-0 ${
+            imageLeft ? 'lg:left-14' : ''
+          }`}
+        >
+          {project.index}
+        </span>
         <Reveal>
           <p className="flex items-center gap-3 text-[0.8125rem] font-bold uppercase tracking-[0.1em]">
-            <span className="text-navy tabular-nums">{project.index}</span>
-            <span aria-hidden className="h-px w-8 bg-accent/40" />
+            <span aria-hidden className="h-px w-8 bg-accent/50" />
             <span className="text-accent">{project.sector}</span>
           </p>
         </Reveal>

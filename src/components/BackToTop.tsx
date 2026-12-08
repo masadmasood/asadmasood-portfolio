@@ -2,10 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { scrollToTarget } from '@/lib/smoothScroll'
 
-const R = 21
-const C = 2 * Math.PI * R
-
-/** Floating bottom-right back-to-top control with a scroll-progress ring. */
+/** Floating back-to-top arrow that fills with water as the page is scrolled. */
 export default function BackToTop() {
   const [progress, setProgress] = useState(0)
   const [visible, setVisible] = useState(false)
@@ -16,7 +13,7 @@ export default function BackToTop() {
       raf = 0
       const max = document.documentElement.scrollHeight - window.innerHeight
       setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0)
-      setVisible(window.scrollY > 700)
+      setVisible(window.scrollY > 600)
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
@@ -31,43 +28,41 @@ export default function BackToTop() {
     }
   }, [])
 
+  const level = `${(progress * 100).toFixed(2)}%`
+
   return (
     <button
       type="button"
       onClick={() => scrollToTarget(0)}
-      aria-label="Back to top"
+      aria-label={`Back to top (${Math.round(progress * 100)}% scrolled)`}
       tabIndex={visible ? 0 : -1}
-      className={`group fixed bottom-6 right-6 z-40 grid size-[3.25rem] cursor-pointer place-items-center rounded-full bg-white/80 text-navy shadow-[0_14px_34px_-14px_rgb(22_34_56/0.45)] backdrop-blur-md transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-1 md:bottom-8 md:right-8 ${
-        visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
+      className={`group fixed bottom-5 right-5 z-40 size-14 cursor-pointer overflow-hidden rounded-full bg-white/85 shadow-[0_18px_40px_-16px_rgb(22_34_56/0.5),0_0_0_1px_rgb(22_34_56/0.08)] backdrop-blur-md transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-1 md:bottom-8 md:right-8 ${
+        visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0'
       }`}
     >
-      <svg viewBox="0 0 52 52" className="absolute inset-0 size-full -rotate-90" aria-hidden>
-        <circle cx="26" cy="26" r={R} fill="none" stroke="rgb(22 34 56 / 0.1)" strokeWidth="2" />
-        <circle
-          cx="26"
-          cy="26"
-          r={R}
-          fill="none"
-          stroke="var(--color-navy)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeDasharray={C}
-          strokeDashoffset={C * (1 - progress)}
+      {/* water level */}
+      <span
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 bg-navy transition-[height] duration-300 ease-out"
+        style={{ height: level }}
+      >
+        <span
+          className={`water-wave absolute inset-x-0 -top-[9px] h-[10px] bg-navy transition-opacity duration-300 ${
+            progress > 0.01 && progress < 0.995 ? 'opacity-100' : 'opacity-0'
+          }`}
         />
-      </svg>
-      <span className="relative block overflow-hidden">
-        <ArrowUp
-          size={18}
-          strokeWidth={2}
-          aria-hidden
-          className="block transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-6"
-        />
-        <ArrowUp
-          size={18}
-          strokeWidth={2}
-          aria-hidden
-          className="absolute left-0 top-0 block translate-y-6 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-0"
-        />
+      </span>
+
+      {/* arrow: navy above the water, white where submerged */}
+      <span aria-hidden className="absolute inset-0 grid place-items-center text-navy">
+        <ArrowUp size={19} strokeWidth={2} className="transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-0.5" />
+      </span>
+      <span
+        aria-hidden
+        className="absolute inset-0 grid place-items-center text-white transition-[clip-path] duration-300 ease-out"
+        style={{ clipPath: `inset(calc(100% - ${level} - 4px) 0 0 0)` }}
+      >
+        <ArrowUp size={19} strokeWidth={2} className="transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-0.5" />
       </span>
     </button>
   )

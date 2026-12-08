@@ -5,8 +5,8 @@ import Reveal from './Reveal'
 
 type Tab = 'experience' | 'education'
 
-const ACTIVE_DOT = 'border-navy bg-navy text-white shadow-[0_0_0_5px_rgb(22_34_56/0.1)]'
-const IDLE_DOT = 'border-line bg-surface text-muted'
+const ACTIVE_DOT = 'border-navy bg-navy text-white shadow-[0_0_0_6px_rgb(22_34_56/0.09),0_10px_22px_-8px_rgb(22_34_56/0.55)]'
+const IDLE_DOT = 'border-line bg-surface text-muted shadow-[0_6px_14px_-8px_rgb(22_34_56/0.25)]'
 
 /**
  * Experience & Education behind one tab control (Experience active by default).
@@ -64,11 +64,11 @@ export default function Experience() {
 
   const Rail = () => (
     <>
-      <span aria-hidden className="absolute bottom-3 left-[15px] top-3 w-px bg-line" />
+      <span aria-hidden className="absolute bottom-4 left-[21.5px] top-4 w-px bg-line" />
       <span
         aria-hidden
-        className="absolute left-[15px] top-3 w-px origin-top bg-navy transition-[height] duration-200"
-        style={{ height: `calc(${progress * 100}% - 1.5rem)` }}
+        className="absolute left-[21.5px] top-4 w-px origin-top bg-navy transition-[height] duration-200"
+        style={{ height: `calc(${progress * 100}% - 2rem)` }}
       />
     </>
   )
@@ -133,7 +133,7 @@ export default function Experience() {
         </div>
 
         {/* Both panels occupy the same cell; the cell keeps the taller height so nothing jumps */}
-        <div className="grid min-h-[28rem] md:col-span-7 md:col-start-6">
+        <div className="grid min-h-[30rem] md:col-span-7 md:col-start-6">
           <ol
             id="panel-experience"
             role="tabpanel"
@@ -146,15 +146,15 @@ export default function Experience() {
             {experience.map((job, i) => {
               const on = tab === 'experience' && i <= active
               return (
-                <li key={job.org} className="relative pb-12 pl-12 last:pb-0">
+                <li key={job.org} className="relative pb-14 pl-[4.25rem] last:pb-0">
                   <span
                     data-dot
                     aria-hidden
-                    className={`absolute left-0 top-0 grid size-8 place-items-center rounded-full border transition-[background-color,border-color,box-shadow,color] duration-500 ${
+                    className={`absolute left-0 top-0 grid size-11 place-items-center rounded-full border transition-[background-color,border-color,box-shadow,color] duration-500 ${
                       on ? ACTIVE_DOT : IDLE_DOT
                     }`}
                   >
-                    <BriefcaseBusiness size={15} strokeWidth={1.85} />
+                    <BriefcaseBusiness size={19} strokeWidth={1.75} />
                   </span>
                   <p
                     className={`text-[0.875rem] font-bold tabular-nums transition-colors duration-500 ${
@@ -163,12 +163,12 @@ export default function Experience() {
                   >
                     {job.period}
                   </p>
-                  <h3 className="mt-1 text-[1.35rem] font-bold leading-tight tracking-[-0.024em] text-navy">{job.role}</h3>
+                  <h3 className="mt-1 text-[1.5rem] font-bold leading-tight tracking-[-0.024em] text-navy">{job.role}</h3>
                   <p className="mt-0.5 font-medium text-navy/80">
                     {job.org}
                     <span className="font-normal text-muted"> · {job.place}</span>
                   </p>
-                  <p className="mt-2 max-w-[36rem] t-small text-slate">{job.body}</p>
+                  <p className="mt-3 max-w-[36rem] text-[1rem] leading-relaxed text-slate">{job.body}</p>
                 </li>
               )
             })}
@@ -186,15 +186,15 @@ export default function Experience() {
             {education.map((item, j) => {
               const on = tab === 'education' && j <= active
               return (
-                <li key={item.degree} className="relative pb-12 pl-12 last:pb-0">
+                <li key={item.degree} className="relative pb-14 pl-[4.25rem] last:pb-0">
                   <span
                     data-dot
                     aria-hidden
-                    className={`absolute left-0 top-0 grid size-8 place-items-center rounded-full border transition-[background-color,border-color,box-shadow,color] duration-500 ${
+                    className={`absolute left-0 top-0 grid size-11 place-items-center rounded-full border transition-[background-color,border-color,box-shadow,color] duration-500 ${
                       on ? ACTIVE_DOT : IDLE_DOT
                     }`}
                   >
-                    <GraduationCap size={15} strokeWidth={1.85} />
+                    <GraduationCap size={19} strokeWidth={1.75} />
                   </span>
                   <p
                     className={`text-[0.875rem] font-bold tabular-nums transition-colors duration-500 ${
@@ -204,11 +204,11 @@ export default function Experience() {
                     {item.period}
                     <span className="font-medium text-muted"> · {item.status}</span>
                   </p>
-                  <h3 className="mt-1 text-[1.35rem] font-bold leading-tight tracking-[-0.024em] text-navy">
+                  <h3 className="mt-1 text-[1.5rem] font-bold leading-tight tracking-[-0.024em] text-navy">
                     {item.degree}
                   </h3>
                   <p className="mt-0.5 font-medium text-navy/80">{item.school}</p>
-                  <p className="mt-2 max-w-[36rem] t-small text-slate">{item.detail}</p>
+                  <p className="mt-3 max-w-[36rem] text-[1rem] leading-relaxed text-slate">{item.detail}</p>
                 </li>
               )
             })}

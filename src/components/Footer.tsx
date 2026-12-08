@@ -1,27 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react'
 import logoLight from '@/assets/logo-light.png'
 import { EMAIL, GITHUB, LINKEDIN, projects } from '@/data'
 import { useLocalTime } from '@/hooks'
-import Reveal from './Reveal'
-import RollLabel from './RollLabel'
 import { scrollToTarget } from '@/lib/smoothScroll'
-
-function GithubIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden>
-      <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
-    </svg>
-  )
-}
-
-function LinkedinIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden>
-      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
-    </svg>
-  )
-}
+import RollLabel from './RollLabel'
 
 type Props = {
   onNavigateHome: (sectionId?: string) => void
@@ -29,18 +12,61 @@ type Props = {
 }
 
 const navLinks = [
+  { id: 'top', label: 'Home' },
   { id: 'work', label: 'Work' },
   { id: 'process', label: 'Process' },
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
 ]
 
-const linkClass =
-  'group inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-white/85 transition-colors duration-300 hover:text-white'
+const external = [
+  { href: LINKEDIN, label: 'LinkedIn' },
+  { href: GITHUB, label: 'GitHub' },
+  { href: 'https://asadmasood.com/resume', label: 'Resume' },
+]
 
+const labelClass = 'text-[0.75rem] font-bold uppercase tracking-[0.14em] text-white/40'
+const linkClass =
+  'group inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-white/80 transition-colors duration-300 hover:text-white'
+
+/**
+ * On large screens the footer sits underneath the page and is revealed as the content
+ * scrolls away (sticky curtain), with its inner content drifting up for extra parallax.
+ */
 export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
   const [copied, setCopied] = useState(false)
-  const clock = useLocalTime('Asia/Karachi', true)
+  const time = useLocalTime('Asia/Karachi', true)
+  const footerRef = useRef<HTMLElement>(null)
+  const innerRef = useRef<HTMLDivElement>(null)
+  const markRef = useRef<HTMLImageElement>(null)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const footer = footerRef.current
+      const main = document.querySelector('main')
+      if (!footer || !main || !innerRef.current || !markRef.current) return
+      const vh = window.innerHeight
+      // how much of the footer is uncovered (0 → 1)
+      const reveal = Math.min(1, Math.max(0, (vh - main.getBoundingClientRect().bottom) / footer.offsetHeight))
+      innerRef.current.style.transform = `translate3d(0, ${((1 - reveal) * 70).toFixed(1)}px, 0)`
+      innerRef.current.style.opacity = (0.35 + reveal * 0.65).toFixed(3)
+      markRef.current.style.transform = `translate3d(0, ${((1 - reveal) * 140).toFixed(1)}px, 0) rotate(${((1 - reveal) * -6).toFixed(2)}deg)`
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
 
   const copyEmail = async () => {
     try {
@@ -58,16 +84,25 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
   }
 
   return (
-    <footer id="contact" className="relative overflow-hidden bg-navy text-white">
+    <footer
+      id="contact"
+      ref={footerRef}
+      className="relative z-0 overflow-hidden bg-navy text-white [@media(min-width:1024px)_and_(min-height:720px)]:sticky [@media(min-width:1024px)_and_(min-height:720px)]:bottom-0"
+    >
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-[10%] -top-[30%] size-[46rem] rounded-full bg-[radial-gradient(closest-side,rgb(155_177_209/0.14),transparent)]" />
-        <img src={logoLight} alt="" className="absolute -bottom-[6%] -right-[4%] w-[min(38rem,60vw)] opacity-[0.045]" />
+        <div className="absolute -left-[10%] -top-[35%] size-[48rem] rounded-full bg-[radial-gradient(closest-side,rgb(155_177_209/0.16),transparent)]" />
+        <div className="absolute -bottom-[40%] right-[10%] size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(142_127_107/0.12),transparent)]" />
+        <img
+          ref={markRef}
+          src={logoLight}
+          alt=""
+          className="absolute -bottom-[6%] -right-[4%] w-[min(38rem,62vw)] opacity-[0.05] will-change-transform"
+        />
       </div>
 
-      <div className="shell relative pt-24 md:pt-32">
+      <div ref={innerRef} className="shell relative pt-24 will-change-transform md:pt-28">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-8">
-          {/* closing statement + contact */}
-          <Reveal className="lg:col-span-6">
+          <div className="lg:col-span-6">
             <a
               href="/"
               onClick={(e) => go(e, 'top')}
@@ -79,8 +114,12 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
             <p className="mt-8 max-w-[18ch] text-[clamp(1.9rem,3.2vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.035em]">
               Designing and Building Products People Actually Use.
             </p>
+            <p className="mt-5 max-w-[30rem] t-small text-white/60">
+              Software &amp; Product Engineer based in Gujranwala, Pakistan, building with teams across the US, Canada, and
+              beyond.
+            </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="mt-9 flex flex-wrap items-center gap-3">
               <a href={`mailto:${EMAIL}?subject=Let%27s%20Connect`} className="btn-light group">
                 <RollLabel>Let&apos;s Connect</RollLabel>
                 <ArrowUpRight
@@ -90,57 +129,35 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
                   className="transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:rotate-45"
                 />
               </a>
-
-              <div className="flex items-center gap-2.5">
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="break-all text-[0.9375rem] font-medium text-white/80 underline decoration-white/25 underline-offset-[6px] transition-[color,text-decoration-color] duration-300 hover:text-white hover:decoration-white"
-                >
-                  {EMAIL}
-                </a>
-                <button
-                  type="button"
-                  onClick={copyEmail}
-                  aria-label={copied ? 'Email copied' : 'Copy email address'}
-                  className="relative grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-white/[0.08] text-white/85 transition-[background-color,transform] duration-300 hover:bg-white/[0.16] active:scale-[0.94]"
-                >
+              <button type="button" onClick={copyEmail} className="btn-outline-light group">
+                <span className="relative inline-flex size-[17px] items-center justify-center" aria-hidden>
                   <Check
-                    size={15}
-                    strokeWidth={2.2}
-                    aria-hidden
+                    size={17}
+                    strokeWidth={2}
                     className={`absolute transition-[opacity,filter,scale] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
                       copied ? 'scale-100 opacity-100 blur-0' : 'scale-[0.25] opacity-0 blur-[4px]'
                     }`}
                   />
                   <Copy
-                    size={15}
+                    size={16}
                     strokeWidth={1.85}
-                    aria-hidden
                     className={`transition-[opacity,filter,scale] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
                       copied ? 'scale-[0.25] opacity-0 blur-[4px]' : 'scale-100 opacity-100 blur-0'
                     }`}
                   />
-                </button>
-                <span
-                  aria-live="polite"
-                  className={`text-[0.8125rem] font-medium text-emerald-300 transition-[opacity,transform] duration-300 ${
-                    copied ? 'translate-x-0 opacity-100' : '-translate-x-1 opacity-0'
-                  }`}
-                >
-                  {copied ? 'Copied' : ''}
                 </span>
-              </div>
+                <span aria-live="polite">{copied ? 'Email Copied' : 'Copy Email'}</span>
+              </button>
             </div>
-          </Reveal>
+          </div>
 
-          {/* link columns */}
-          <Reveal delay={120} className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-6 lg:pt-3">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-6 lg:pt-3">
             <nav aria-label="Navigate">
-              <p className="text-[0.8125rem] font-medium text-white/45">Navigate</p>
+              <p className={labelClass}>Navigate</p>
               <ul className="mt-5 space-y-3">
                 {navLinks.map((l) => (
                   <li key={l.id}>
-                    <a href={`/#${l.id}`} onClick={(e) => go(e, l.id)} className={linkClass}>
+                    <a href={l.id === 'top' ? '/' : `/#${l.id}`} onClick={(e) => go(e, l.id)} className={linkClass}>
                       <RollLabel>{l.label}</RollLabel>
                     </a>
                   </li>
@@ -149,7 +166,7 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
             </nav>
 
             <nav aria-label="Case studies">
-              <p className="text-[0.8125rem] font-medium text-white/45">Case Studies</p>
+              <p className={labelClass}>Case Studies</p>
               <ul className="mt-5 space-y-3">
                 {projects.map((p) => (
                   <li key={p.id}>
@@ -169,61 +186,40 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
             </nav>
 
             <nav aria-label="Connect">
-              <p className="text-[0.8125rem] font-medium text-white/45">Connect</p>
+              <p className={labelClass}>Connect</p>
               <ul className="mt-5 space-y-3">
-                {[
-                  { href: LINKEDIN, label: 'LinkedIn', Icon: LinkedinIcon },
-                  { href: GITHUB, label: 'GitHub', Icon: GithubIcon },
-                ].map(({ href, label, Icon }) => (
+                {external.map(({ href, label }) => (
                   <li key={label}>
                     <a href={href} target="_blank" rel="noreferrer" className={linkClass}>
-                      <span className="text-white/60">
-                        <Icon />
-                      </span>
                       <RollLabel>{label}</RollLabel>
+                      <ArrowUpRight
+                        size={15}
+                        strokeWidth={2}
+                        aria-hidden
+                        className="text-white/50 transition-[transform,color] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                      />
                     </a>
                   </li>
                 ))}
-                <li>
-                  <a href="https://asadmasood.com/resume" target="_blank" rel="noreferrer" className={linkClass}>
-                    <RollLabel>Resume</RollLabel>
-                    <ArrowUpRight size={14} strokeWidth={2} aria-hidden className="text-white/60" />
-                  </a>
-                </li>
               </ul>
             </nav>
-          </Reveal>
+          </div>
         </div>
 
-        {/* live clock + current status */}
-        <Reveal className="mt-20 grid gap-10 sm:grid-cols-2 sm:items-end md:mt-28">
-          <div>
-            <p className="inline-flex items-center gap-2.5 text-[0.8125rem] font-medium text-white/45">
-              <span className="relative flex size-2" aria-hidden>
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-              </span>
-              Local Time in Gujranwala
-            </p>
-            <p className="mt-3 text-[clamp(2.5rem,5.5vw,4.5rem)] font-bold leading-none tracking-[-0.04em] tabular-nums">
-              {clock}
-            </p>
-            <p className="mt-3 t-small text-white/55">Punjab, Pakistan · PKT (UTC+5)</p>
-          </div>
-          <div className="sm:text-right">
-            <p className="text-[0.8125rem] font-medium text-white/45">Currently</p>
-            <p className="mt-2 text-[1.125rem] font-bold">Full Stack Engineer at Telzyx</p>
-            <p className="mt-1 t-small text-white/55">Open to select projects &amp; roles</p>
-          </div>
-        </Reveal>
-
         {/* divider + bottom bar */}
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 py-8 text-[0.875rem] text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Asad Masood. All Rights Reserved.</p>
+        <div className="mt-20 flex flex-col gap-4 border-t border-white/10 py-7 text-[0.875rem] text-white/50 md:mt-24 md:flex-row md:items-center md:justify-between">
+          <p>© 2026 Asad Masood. All rights reserved.</p>
+          <p className="inline-flex items-center gap-2.5 tabular-nums">
+            <span className="relative flex size-2" aria-hidden>
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+              <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+            </span>
+            Gujranwala, Pakistan · {time} PKT
+          </p>
           <button
             type="button"
             onClick={() => scrollToTarget(0)}
-            className="group inline-flex cursor-pointer items-center gap-2 font-medium text-white/75 transition-colors duration-300 hover:text-white"
+            className="group inline-flex cursor-pointer items-center gap-2 self-start font-medium text-white/75 transition-colors duration-300 hover:text-white md:self-auto"
           >
             <RollLabel>Back to Top</RollLabel>
             <ArrowUp size={15} strokeWidth={2} aria-hidden className="transition-transform duration-500 group-hover:-translate-y-0.5" />

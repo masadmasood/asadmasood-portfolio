@@ -7,16 +7,27 @@ type Props = {
   delay?: number
   /** Animate on mount instead of when scrolled into view. */
   onMount?: boolean
+  /** When animating on mount, wait until this is true. */
+  play?: boolean
   id?: string
 }
 
 /** Headline whose words rise into place from behind a mask, one after another. */
-export default function SplitText({ text, as: Tag = 'h2', className = '', delay = 0, onMount = false, id }: Props) {
+export default function SplitText({
+  text,
+  as: Tag = 'h2',
+  className = '',
+  delay = 0,
+  onMount = false,
+  play = true,
+  id,
+}: Props) {
   const ref = useRef<HTMLHeadingElement>(null)
   const [shown, setShown] = useState(false)
 
   useEffect(() => {
     if (onMount) {
+      if (!play) return
       const t = window.setTimeout(() => setShown(true), 30)
       return () => window.clearTimeout(t)
     }
@@ -33,7 +44,7 @@ export default function SplitText({ text, as: Tag = 'h2', className = '', delay 
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [onMount])
+  }, [onMount, play])
 
   const words = text.split(' ')
   return (
