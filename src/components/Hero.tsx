@@ -4,35 +4,23 @@ import portrait from '@/assets/portrait.webp'
 import RollLabel from './RollLabel'
 import SplitText from './SplitText'
 
-/** Equilateral triangle with rounded corners, as an SVG path. */
-function roundedTriangle(cx: number, cy: number, R: number, r: number, rotation = -90) {
-  const pts = [0, 1, 2].map((i) => {
-    const a = ((rotation + i * 120) * Math.PI) / 180
-    return [cx + R * Math.cos(a), cy + R * Math.sin(a)] as const
-  })
-  const d = r * Math.sqrt(3) // tangent length for a 60° corner
-  const unit = (from: readonly number[], to: readonly number[]) => {
-    const dx = to[0] - from[0]
-    const dy = to[1] - from[1]
-    const len = Math.hypot(dx, dy)
-    return [dx / len, dy / len]
-  }
-  let path = ''
-  pts.forEach((p, i) => {
-    const prev = pts[(i + 2) % 3]
-    const next = pts[(i + 1) % 3]
-    const up = unit(p, prev)
-    const un = unit(p, next)
-    const a = `${(p[0] + up[0] * d).toFixed(2)} ${(p[1] + up[1] * d).toFixed(2)}`
-    const b = `${(p[0] + un[0] * d).toFixed(2)} ${(p[1] + un[1] * d).toFixed(2)}`
-    path += `${i === 0 ? 'M' : 'L'} ${a} A ${r} ${r} 0 0 1 ${b} `
-  })
-  return `${path}Z`
+/** Point on an ellipse centred at (cx, cy), rotated by `rot` degrees, at parametric angle t (degrees). */
+function ellipsePoint(cx: number, cy: number, rx: number, ry: number, rot: number, t: number) {
+  const r = (rot * Math.PI) / 180
+  const a = (t * Math.PI) / 180
+  const x = rx * Math.cos(a)
+  const y = ry * Math.sin(a)
+  return [cx + x * Math.cos(r) - y * Math.sin(r), cy + x * Math.sin(r) + y * Math.cos(r)] as const
 }
 
-const TRI_BACK = roundedTriangle(300, 340, 262, 74)
-const TRI_FRONT = roundedTriangle(372, 392, 178, 52, -30)
-const TRI_ORBIT = roundedTriangle(300, 330, 312, 92)
+// Orbit: a fine tilted ellipse. It starts at a dot on the upper-left, sweeps over the top and
+// around the right tip, then runs down under the portrait; a second dot rides on the right side.
+const ORBIT = { cx: 300, cy: 350, rx: 320, ry: 170, rot: -32 }
+const pt = (t: number) => ellipsePoint(ORBIT.cx, ORBIT.cy, ORBIT.rx, ORBIT.ry, ORBIT.rot, t)
+const [O1x, O1y] = pt(232) // start dot
+const [O2x, O2y] = pt(118) // end, tucked behind the portrait
+const [O3x, O3y] = pt(16) // dot riding the orbit
+const ORBIT_PATH = `M ${O1x.toFixed(1)} ${O1y.toFixed(1)} A ${ORBIT.rx} ${ORBIT.ry} ${ORBIT.rot} 1 1 ${O2x.toFixed(1)} ${O2y.toFixed(1)}`
 
 export default function Hero({ ready = true }: { ready?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null)
@@ -120,43 +108,63 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
   )
 }
 
-/** Portrait framed by two overlapping rounded triangles and a fine triangular outline — all static. */
+/** Portrait framed by two soft, overlapping tilted ellipses and a fine open orbit — all static. */
 function PortraitStage() {
   return (
     <figure className="relative mx-auto aspect-[1/1.04] w-full max-w-[34rem] lg:max-w-[42rem]">
       <svg viewBox="0 0 600 624" className="pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden>
         <defs>
-          <linearGradient id="triBack" x1="20%" y1="0%" x2="80%" y2="100%">
-            <stop offset="0%" stopColor="#f3f0ea" />
-            <stop offset="100%" stopColor="#e4ded3" />
+          <linearGradient id="ellBack" x1="10%" y1="0%" x2="90%" y2="100%">
+            <stop offset="0%" stopColor="#ece8e1" />
+            <stop offset="100%" stopColor="#e2dccf" />
           </linearGradient>
-          <linearGradient id="triFront" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#e9e4da" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#d9d2c4" stopOpacity="0.85" />
+          <linearGradient id="ellFront" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#f1ede6" stopOpacity="0.96" />
+            <stop offset="100%" stopColor="#e5dfd3" stopOpacity="0.92" />
           </linearGradient>
-          <filter id="triShadow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="24" stdDeviation="22" floodColor="#162238" floodOpacity="0.1" />
+          <linearGradient id="orbitStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#8e7f6b" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#5f523f" stopOpacity="0.9" />
+          </linearGradient>
+          <filter id="ellShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="22" stdDeviation="24" floodColor="#162238" floodOpacity="0.08" />
           </filter>
         </defs>
 
-        <g>
-          <path d={TRI_BACK} fill="url(#triBack)" filter="url(#triShadow)" />
-        </g>
-        <g>
-          <path d={TRI_FRONT} fill="url(#triFront)" />
-        </g>
-        <g>
-          <path d={TRI_ORBIT} fill="none" stroke="#162238" strokeOpacity="0.16" strokeWidth="1.1" />
-          <circle cx="300" cy="110" r="4.5" fill="#162238" />
-          <circle cx="435.1" cy="252" r="3.5" fill="#8e7f6b" />
-        </g>
+        {/* large ellipse, tilted from lower-left to upper-right behind the portrait */}
+        <ellipse
+          cx="292"
+          cy="330"
+          rx="292"
+          ry="196"
+          transform="rotate(-40 292 330)"
+          fill="url(#ellBack)"
+          filter="url(#ellShadow)"
+        />
+        {/* smaller ellipse overlapping on the right, with a soft light rim */}
+        <ellipse
+          cx="452"
+          cy="352"
+          rx="178"
+          ry="112"
+          transform="rotate(-22 452 352)"
+          fill="url(#ellFront)"
+          stroke="#fff"
+          strokeOpacity="0.8"
+          strokeWidth="1.5"
+          filter="url(#ellShadow)"
+        />
+        {/* open orbit with end dots */}
+        <path d={ORBIT_PATH} fill="none" stroke="url(#orbitStroke)" strokeWidth="1.4" strokeLinecap="round" />
+        <circle cx={O1x} cy={O1y} r="4" fill="#8e7f6b" />
+        <circle cx={O3x} cy={O3y} r="4.5" fill="#5f523f" />
       </svg>
 
       <div aria-hidden className="absolute left-1/2 top-[18%] size-[44%] -translate-x-1/2 rounded-full bg-white/70 blur-3xl" />
 
       <img
         src={portrait}
-        alt="Asad Masood in a white shirt and black tie, arms crossed"
+        alt="Portrait of Asad Masood"
         fetchPriority="high"
         className="relative z-10 block h-full w-full object-contain object-bottom drop-shadow-[0_30px_40px_rgb(22_34_56/0.12)]"
       />
