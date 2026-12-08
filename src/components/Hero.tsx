@@ -1,16 +1,15 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import portrait from '@/assets/portrait.webp'
 
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden bg-canvas">
-      {/* subtle editorial atmosphere — no bars, no heavy gradients */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-24 top-12 size-[34rem] rounded-full bg-stone/70 blur-3xl" />
+        <div className="absolute -right-24 top-10 size-[36rem] rounded-full bg-stone/75 blur-3xl" />
       </div>
 
-      <div className="shell relative grid items-center gap-y-12 pt-28 pb-12 md:pt-32 lg:min-h-[44rem] lg:grid-cols-12 lg:gap-x-10 lg:pb-0">
-        <div className="relative z-10 lg:col-span-7 lg:pb-20">
+      <div className="shell relative grid items-center gap-y-12 pb-12 pt-28 md:pt-32 lg:min-h-[45rem] lg:grid-cols-12 lg:gap-x-8 lg:pb-0">
+        <div className="relative z-10 lg:col-span-7 lg:pb-16">
           <p className="t-eyebrow rise">Software &amp; Product Engineer</p>
 
           <h1 className="t-display rise mt-6 max-w-[16ch] [animation-delay:70ms]">
@@ -25,11 +24,11 @@ export default function Hero() {
           <div className="rise mt-9 flex flex-wrap items-center gap-4 [animation-delay:210ms]">
             <a href="#work" className="btn-primary group">
               <span>See Selected Work</span>
-              <ArrowUpRight
+              <ArrowDown
                 size={18}
                 strokeWidth={2}
                 aria-hidden
-                className="transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="transition-transform duration-200 ease-out group-hover:translate-y-0.5"
               />
             </a>
             <a href="#process" className="btn-outline group">
@@ -44,7 +43,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="rise relative lg:col-span-5 lg:self-end lg:-mt-4 [animation-delay:110ms]">
+        <div className="rise relative lg:col-span-5 lg:-mt-6 lg:self-end [animation-delay:110ms]">
           <PortraitOrbit />
         </div>
       </div>
@@ -55,74 +54,68 @@ export default function Hero() {
 }
 
 /**
- * Overlapping warm-stone ellipses behind Asad's genuine portrait, with a thin
- * orbital arc and subtle endpoints sweeping behind the head and across the foreground.
+ * Two overlapping organic rounded-triangle shapes behind Asad's centered genuine portrait,
+ * encircled by a thin circular orbital line with subtle endpoint dots.
  */
 function PortraitOrbit() {
   return (
-    <figure className="relative mx-auto aspect-[1/1.02] w-full max-w-[34rem] lg:-ml-10 lg:max-w-[38rem]">
-      {/* Back layer: overlapping organic ellipses + upper-left orbital segment */}
-      <svg viewBox="0 0 600 612" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
-        <ellipse
-          cx="288"
-          cy="322"
-          rx="206"
-          ry="272"
-          transform="rotate(-28 288 322)"
+    <figure className="relative mx-auto aspect-[1/1.04] w-full max-w-[35rem] lg:-ml-8 lg:max-w-[39rem]">
+      {/* Back layer: two overlapping rounded-triangle shapes + back half of circular orbit */}
+      <svg viewBox="0 0 600 624" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+        {/* Primary soft rounded triangle */}
+        <path
+          d="M 332 76 C 398 70, 502 224, 514 334 C 526 444, 424 552, 294 558 C 164 564, 72 478, 86 362 C 100 246, 266 82, 332 76 Z"
           fill="#efece5"
         />
-        <ellipse
-          cx="412"
-          cy="374"
-          rx="184"
-          ry="122"
-          transform="rotate(-24 412 374)"
-          fill="#e6e1d7"
-          fillOpacity="0.82"
-        />
-        {/* Back orbital arc + left endpoint dot */}
+        {/* Secondary overlapping rounded triangle */}
         <path
-          d="M 54 246 C 118 142, 230 94, 342 108"
+          d="M 468 206 C 530 226, 566 334, 530 420 C 494 506, 366 566, 272 544 C 178 522, 160 420, 224 342 C 288 264, 406 186, 468 206 Z"
+          fill="#e5e0d6"
+          fillOpacity="0.78"
+        />
+        {/* Back circular orbital arc sweeping behind head + left endpoint dot */}
+        <path
+          d="M 60 282 A 244 244 0 0 1 428 112"
           fill="none"
           stroke="#8e7f6b"
           strokeOpacity="0.72"
           strokeWidth="1.25"
         />
-        <circle cx="54" cy="246" r="4.25" fill="#8e7f6b" />
+        <circle cx="60" cy="282" r="4.25" fill="#8e7f6b" />
       </svg>
 
-      {/* Genuine portrait — large, balanced alongside headline */}
+      {/* Centered genuine portrait, generous full-height fill */}
       <img
         src={portrait}
         alt="Asad Masood in a white shirt and black tie, arms crossed"
-        className="relative z-10 mx-auto block h-full w-[92%] object-contain object-bottom"
+        className="relative z-10 mx-auto block h-full w-[94%] object-contain object-bottom"
       />
 
-      {/* Front layer: sleek orbital line sweeping across lower-right foreground + endpoint dot */}
-      <svg viewBox="0 0 600 612" className="pointer-events-none absolute inset-0 z-20 h-full w-full overflow-visible" aria-hidden>
+      {/* Front layer: circular orbital line wrapping smoothly across lower foreground + endpoint dot */}
+      <svg viewBox="0 0 600 624" className="pointer-events-none absolute inset-0 z-20 h-full w-full overflow-visible" aria-hidden>
         <path
-          d="M 556 266 C 570 364, 456 498, 176 592"
+          d="M 526 244 A 244 244 0 0 1 168 552"
           fill="none"
           stroke="#162238"
           strokeOpacity="0.58"
           strokeWidth="1.25"
         />
-        <circle cx="556" cy="308" r="3.5" fill="#8e7f6b" />
+        <circle cx="526" cy="244" r="3.75" fill="#8e7f6b" />
       </svg>
     </figure>
   )
 }
 
-/** Clean architectural horizon separating Hero and Selected Work without yellow cream tint. */
+/** Smooth horizon bridging Hero directly into the unified Selected Work canvas. */
 function HeroHorizon() {
   return (
     <div className="relative z-20 -mt-10 md:-mt-14" aria-hidden>
-      <svg viewBox="0 0 1440 88" preserveAspectRatio="none" className="block h-12 w-full md:h-[4.5rem]">
-        <path d="M 0 64 C 360 14, 780 14, 1120 46 C 1270 60, 1370 50, 1440 36 L 1440 88 L 0 88 Z" fill="var(--color-surface)" />
+      <svg viewBox="0 0 1440 84" preserveAspectRatio="none" className="block h-12 w-full md:h-[4.25rem]">
+        <path d="M 0 60 C 360 14, 780 14, 1120 44 C 1270 58, 1370 48, 1440 34 L 1440 84 L 0 84 Z" fill="#ebe7df" />
         <path
-          d="M 0 64 C 360 14, 780 14, 1120 46 C 1270 60, 1370 50, 1440 36"
+          d="M 0 60 C 360 14, 780 14, 1120 44 C 1270 58, 1370 48, 1440 34"
           fill="none"
-          stroke="var(--color-line)"
+          stroke="#dcd7cd"
           strokeWidth="1.25"
           vectorEffect="non-scaling-stroke"
         />

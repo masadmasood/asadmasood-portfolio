@@ -6,7 +6,6 @@ import CaseStudyModal from '@/components/CaseStudyModal'
 import Process from '@/components/Process'
 import About from '@/components/About'
 import Experience from '@/components/Experience'
-import Education from '@/components/Education'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
 import Faq from '@/components/Faq'
@@ -22,8 +21,9 @@ export default function App() {
       <main>
         <Hero />
 
-        <section id="work" aria-labelledby="work-title" className="bg-surface pb-16 pt-20 md:pb-20 md:pt-24">
-          <div className="shell">
+        {/* Unified, continuous Selected Work showcase — one cohesive canvas, zero section breaks */}
+        <section id="work" aria-labelledby="work-title" style={{ background: '#ebe7df' }}>
+          <div className="shell pb-6 pt-16 md:pb-10 md:pt-24">
             <p className="t-eyebrow">Selected Work</p>
             <h2 id="work-title" className="t-h2 mt-4">
               Selected Work
@@ -33,16 +33,15 @@ export default function App() {
               — built for real everyday use.
             </p>
           </div>
-        </section>
 
-        <ProjectSection project={vccs} side="left" bg="#edeae3" onOpenCaseStudy={setActiveProject} />
-        <ProjectSection project={timesheet} side="right" bg="#1b2d4b" dark onOpenCaseStudy={setActiveProject} />
-        <ProjectSection project={worker} side="left" bg="#e9e5dc" onOpenCaseStudy={setActiveProject} />
+          <ProjectSection project={vccs} side="left" isFirst onOpenCaseStudy={setActiveProject} />
+          <ProjectSection project={timesheet} side="right" onOpenCaseStudy={setActiveProject} />
+          <ProjectSection project={worker} side="left" onOpenCaseStudy={setActiveProject} />
+        </section>
 
         <Process />
         <About />
         <Experience />
-        <Education />
         <Faq />
         <Contact />
       </main>

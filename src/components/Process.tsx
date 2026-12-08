@@ -61,10 +61,9 @@ export default function Process() {
                       transitionDelay: `${220 + i * 380}ms`,
                     }}
                   >
-                    <div className="relative grid size-16 place-items-center rounded-full bg-surface text-navy shadow-[0_0_0_1px_oklch(0_0_0/0.07),0_10px_24px_-12px_rgb(22_34_56/0.3)]">
-                      <Icon size={22} strokeWidth={1.75} aria-hidden />
-                      <span className="absolute -right-1 -top-1 grid size-6 place-items-center rounded-full bg-navy text-[0.6875rem] font-bold text-white tabular-nums">
-                        {step.step}
+                    <div className="grid size-16 place-items-center rounded-full bg-canvas p-1">
+                      <span className="grid size-full place-items-center rounded-full border border-navy/15 bg-navy/[0.11] text-navy">
+                        <Icon size={22} strokeWidth={1.8} aria-hidden />
                       </span>
                     </div>
                   </div>
@@ -106,10 +105,9 @@ export default function Process() {
                     className="wave-node absolute"
                     style={{ left: '50%', top: `${(y / 510) * 100}%`, transitionDelay: `${200 + i * 320}ms` }}
                   >
-                    <div className="relative grid size-12 place-items-center rounded-full bg-surface text-navy shadow-[0_0_0_1px_oklch(0_0_0/0.07),0_8px_18px_-10px_rgb(22_34_56/0.3)]">
-                      <Icon size={18} strokeWidth={1.75} aria-hidden />
-                      <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-navy text-[0.625rem] font-bold text-white tabular-nums">
-                        {step.step}
+                    <div className="grid size-12 place-items-center rounded-full bg-canvas p-0.5">
+                      <span className="grid size-full place-items-center rounded-full border border-navy/15 bg-navy/[0.11] text-navy">
+                        <Icon size={18} strokeWidth={1.8} aria-hidden />
                       </span>
                     </div>
                   </div>

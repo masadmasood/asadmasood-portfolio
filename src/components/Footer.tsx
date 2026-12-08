@@ -1,6 +1,6 @@
-import { ArrowUp, Mail } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Mail } from 'lucide-react'
 import logo from '@/assets/logo-navy.png'
-import { EMAIL, GITHUB, LINKEDIN, projects } from '@/data'
+import { EMAIL, GITHUB, LINKEDIN } from '@/data'
 
 function GithubIcon() {
   return (
@@ -23,20 +23,58 @@ const social = [
   { href: GITHUB, label: 'GitHub', Icon: GithubIcon },
 ]
 
+const navLinks = [
+  { href: '#work', label: 'Work' },
+  { href: '#process', label: 'Process' },
+  { href: '#about', label: 'About' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#education', label: 'Education' },
+  { href: '#faq', label: 'FAQ' },
+]
+
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-canvas pt-20 md:pt-24">
-      <div className="shell">
-        <div className="grid gap-12 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-5">
-            {/* AM logo only — matching navbar */}
-            <a href="#top" aria-label="Asad Masood, back to top" className="inline-block">
+    <footer className="bg-canvas">
+      <div className="shell py-16 md:py-20">
+        <div className="flex flex-col justify-between gap-10 md:flex-row md:items-center">
+          {/* Left: AM logo only (matching navbar) + concise positioning */}
+          <div className="max-w-sm">
+            <a
+              href="#top"
+              aria-label="Asad Masood, back to top"
+              className="inline-block transition-opacity duration-150 hover:opacity-80"
+            >
               <img src={logo} alt="" className="h-11 w-auto" />
             </a>
-            <p className="mt-6 max-w-[24rem] text-slate">
+            <p className="mt-4 t-small text-slate">
               Software &amp; Product Engineer — designing and building digital products people actually use.
             </p>
-            <div className="mt-7 flex gap-2.5">
+          </div>
+
+          {/* Right: clean horizontal editorial links + social icons */}
+          <div className="flex flex-col gap-6 md:items-end">
+            <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-7 gap-y-2.5">
+              {navLinks.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className="text-[0.9375rem] font-medium text-navy transition-colors duration-150 hover:text-accent"
+                >
+                  {l.label}
+                </a>
+              ))}
+              <a
+                href="https://asadmasood.com/resume"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-[0.9375rem] font-medium text-navy transition-colors duration-150 hover:text-accent"
+              >
+                <span>Resume</span>
+                <ArrowUpRight size={14} strokeWidth={2} aria-hidden />
+              </a>
+            </nav>
+
+            <div className="flex items-center gap-2.5">
               {social.map(({ href, label, Icon }) => (
                 <a
                   key={label}
@@ -58,64 +96,22 @@ export default function Footer() {
               </a>
             </div>
           </div>
-
-          <nav aria-label="Work" className="md:col-span-2 md:col-start-7">
-            <h3 className="text-xs font-bold uppercase tracking-[0.09em] text-muted">Work</h3>
-            <ul className="mt-4 space-y-2.5">
-              {projects.map((p) => (
-                <li key={p.id}>
-                  <a href={`#${p.id}`} className="font-medium text-navy transition-colors hover:text-accent">
-                    {p.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Site" className="md:col-span-2">
-            <h3 className="text-xs font-bold uppercase tracking-[0.09em] text-muted">Explore</h3>
-            <ul className="mt-4 space-y-2.5">
-              {[
-                ['#process', 'Process'],
-                ['#about', 'About'],
-                ['#experience', 'Experience'],
-                ['#faq', 'FAQ'],
-              ].map(([href, label]) => (
-                <li key={href}>
-                  <a href={href} className="font-medium text-navy transition-colors hover:text-accent">
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="md:col-span-2">
-            <h3 className="text-xs font-bold uppercase tracking-[0.09em] text-muted">Contact</h3>
-            <a href={`mailto:${EMAIL}`} className="mt-4 block font-medium text-navy transition-colors hover:text-accent">
-              Email Me
-            </a>
-            <a
-              href="https://asadmasood.com/resume"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-2.5 block font-medium text-navy transition-colors hover:text-accent"
-            >
-              Resume
-            </a>
-            <p className="t-small mt-2.5 text-muted">Gujranwala, Pakistan</p>
-          </div>
         </div>
       </div>
 
-      <div className="shell mt-16 flex flex-col gap-4 border-t border-line py-8 t-small text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>© 2026 Asad Masood</p>
-        <a href="#top" className="inline-flex items-center gap-2 font-medium text-navy transition-colors hover:text-accent">
-          <span>Back to top</span>
-          <span className="grid size-8 place-items-center rounded-full bg-surface shadow-[0_0_0_1px_oklch(0_0_0/0.08)]">
-            <ArrowUp size={15} strokeWidth={1.85} aria-hidden />
-          </span>
-        </a>
+      <div className="border-t border-line">
+        <div className="shell flex flex-col gap-4 py-6 t-small text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 Asad Masood · Gujranwala, Pakistan</p>
+          <a
+            href="#top"
+            className="inline-flex items-center gap-2 font-medium text-navy transition-colors duration-150 hover:text-accent"
+          >
+            <span>Back to top</span>
+            <span className="grid size-8 place-items-center rounded-full bg-surface shadow-[0_0_0_1px_oklch(0_0_0/0.08)]">
+              <ArrowUp size={15} strokeWidth={1.85} aria-hidden />
+            </span>
+          </a>
+        </div>
       </div>
     </footer>
   )
