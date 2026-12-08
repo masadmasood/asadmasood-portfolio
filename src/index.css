@@ -236,6 +236,34 @@
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
   }
+
+  /* Directional tab slide animation */
+  .tab-slide-right {
+    animation: tabSlideRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .tab-slide-left {
+    animation: tabSlideLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes tabSlideRight {
+    from {
+      opacity: 0;
+      transform: translateX(22px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes tabSlideLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-22px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -22,9 +22,15 @@ export type Project = {
   imageAlt: string
   liveUrl?: string
   caseStudy: {
+    overview: string
+    audience: string
     problem: string
+    scope: string[]
+    challenges: string[]
     solution: string
+    architecture: string
     outcome: string
+    limitations: string
     learnings: string[]
   }
 }
@@ -51,15 +57,36 @@ export const projects: Project[] = [
     imageAlt: 'VCCS student dashboard showing a career report with ranked degree matches',
     liveUrl: 'https://vccs.com.pk',
     caseStudy: {
+      overview:
+        'VCCS was independently built from scratch — owning frontend (Next.js App Router), backend (FastAPI), MongoDB persistence, AI model fine-tuning, testing, and documentation end to end. It launched as a live platform at vccs.com.pk.',
+      audience:
+        'Intermediate and college students navigating degree and career choices — many visiting a digital career guidance tool for the first time and needing a self-explanatory path.',
       problem:
-        'First-time student visitors faced too many disconnected decision points before reaching actionable career guidance, causing early drop-off.',
+        'Students lacked a clear path from first visit to personalized recommendations and consultation outcomes. Early flows introduced too many decision points up front, causing drop-off before students completed their assessment.',
+      scope: [
+        'Public discovery pages designed to build trust before sign-up',
+        'Student onboarding flow with academic profiling and goal definition',
+        'AI-assisted aptitude assessment and personalized degree recommendations',
+        'Consultation-oriented student dashboard with roadmap and report history',
+        'WCAG-compliant interface with NextAuth authentication',
+      ],
+      challenges: [
+        'Keeping multi-step guidance intuitive for first-time users unfamiliar with digital assessment tools',
+        'Clearly separating discovery, assessment, and report phases so users always know where they stand',
+        'Making profiling feel guided and conversational rather than like repetitive form-filling',
+      ],
       solution:
-        'Designed a clear, progressive sequence: trust-building discovery pages, concise profiling and aptitude testing, personalized recommendations, and a focused consultation dashboard.',
+        'Structured the entire experience around a single progressive path: lightweight discovery pages that build trust before sign-up, concise profiling steps, an aptitude engine backed by a Phi-4 model fine-tuned on the O*NET occupational dataset, and a clear report dashboard highlighting the next concrete step.',
+      architecture:
+        'Next.js App Router frontend with Tailwind CSS and NextAuth authentication, FastAPI backend with MongoDB persistence, and a Phi-4 model fine-tuned on O*NET occupational data. Public and authenticated states share reusable layout primitives.',
       outcome:
-        'Launched publicly at vccs.com.pk with a straightforward onboarding-to-report journey and reusable Next.js architecture.',
+        'Launched publicly at vccs.com.pk with a structured onboarding-to-report journey. Students reach actionable degree recommendations with fewer backtracks, and the modular architecture makes extending new career pathways straightforward.',
+      limitations:
+        'Career guidance platforms require ongoing refinement as regional university programs, labor market trends, and recommendation logic evolve.',
       learnings: [
         'Guidance products win on clarity of the next step, not feature density.',
         'Clear transitions between onboarding, testing, and report phases keep first-time users confident.',
+        'Removing decisions that do not directly serve the student outcome improves completion rates.',
       ],
     },
   },
@@ -83,15 +110,36 @@ export const projects: Project[] = [
     image: timesheetImg,
     imageAlt: 'Timesheet approval table with an approval drawer open on the right',
     caseStudy: {
+      overview:
+        'Built as part of ERP-style delivery at Minds Tek AI Corporation, covering timesheet submissions, multi-step approvals, dashboards, contracts, and reporting across internal teams inside one operational platform.',
+      audience:
+        'Employees submitting weekly hours, reviewers clearing pending approval queues, and managers tracking utilization and operational reports.',
       problem:
-        'Manual spreadsheets slowed down reviews, obscured pending items, and left managers without reliable operational reporting across teams.',
+        'Manual, spreadsheet-heavy timesheet tracking slowed approvals, hid pending items across emails and shared sheets, and left managers without reliable reporting across periods and teams.',
+      scope: [
+        'Employee draft and submission workflows with validation',
+        'Single structured reviewer queue for pending, revised, and approved timesheets',
+        'Role-based dashboards showing each user only what matters to their job',
+        'Virtualized, filterable manager reporting tables built for high row counts',
+        'Node.js / Express REST endpoints and MySQL data integrity fixes',
+      ],
+      challenges: [
+        'Representing draft, submitted, needs-revision, rejected, and approved states clearly without UI noise',
+        'Eliminating rendering bottlenecks on data-heavy ERP tables with thousands of rows',
+        'Supporting manager analytics without cluttering day-to-day operational screens',
+      ],
       solution:
-        'Built role-separated dashboards around a finite approval state machine, giving employees clear draft/submit flows, reviewers a single queue, and managers filterable reporting.',
+        'Treated the approval lifecycle as a finite state machine so every UI action and badge derives from one authoritative status field rather than scattered boolean flags. Migrated the table layer to TanStack Table with virtualization and infinite scroll, standardized forms on React Hook Form, and shipped supporting Express/MySQL fixes to keep sprints moving.',
+      architecture:
+        'React and TypeScript workflow frontend with Tailwind CSS, TanStack Table (virtualized), and React Hook Form, paired with Node.js / Express REST APIs and MySQL data layers. Client repositories remain private under NDA.',
       outcome:
-        'Cut approval round-trips, kept heavy data tables responsive at scale, and established reusable workflow patterns adopted across sibling ERP modules.',
+        'Replaced spreadsheet chasing with a unified reviewer queue, reduced approval round-trips, kept large operational tables fast at scale, and established reusable patterns carried over to sibling ERP modules.',
+      limitations:
+        'Approval chains mirror real business rules; complex edge cases like delegations, partial approvals, and retroactive edits require tight coordination with operations stakeholders.',
       learnings: [
         'Treating approval status as one authoritative state eliminates scattered UI edge-case bugs.',
         'Reporting belongs inside the workflow from day one rather than bolted on afterward.',
+        'Strict role separation in the interface makes every user faster without sacrificing control.',
       ],
     },
   },
@@ -115,15 +163,35 @@ export const projects: Project[] = [
     image: workerImg,
     imageAlt: 'WorkerConnect case management screen with a worker profile and status stepper',
     caseStudy: {
+      overview:
+        'Contributed as a contract Frontend Engineer with the NYC Office of Technology & Innovation (NYC OTI), helping migrate WorkerConnect — a live New York City government workforce platform — from legacy Java to React.',
+      audience:
+        'Municipal workforce coordinators, supervisors, and operations administrators who depend on screen stability and predictable workflows every day.',
       problem:
-        'A live municipal workforce platform depended on legacy Java modules where even minor regressions could disrupt daily operations for coordinators and supervisors.',
+        'A live government platform relied on aging Java modules with accumulated technical debt. Modernization had to happen incrementally without disrupting active business rules or daily municipal operations.',
+      scope: [
+        'Rebuilding assigned operational modules from Java into modern React.js',
+        'Integrating rebuilt screens cleanly with existing enterprise backend REST APIs',
+        'Debugging production issues and stabilizing inconsistent API response handling',
+        'Delivering ticket-scoped updates inside an active Agile release cycle',
+      ],
+      challenges: [
+        'Shipping production-ready modules from the very first sprint despite minimal onboarding',
+        'Reverse-engineering undocumented legacy enterprise rules and screen behaviors accurately',
+        'Improving API reliability and error states without breaking established operational workflows',
+      ],
       solution:
-        'Scoped every change strictly to ticket requirements, reverse-engineered legacy state and API behaviors, and rebuilt assigned screens in clean, maintainable React.',
+        'Independently mapped legacy module behavior and API contracts before rewriting each screen, kept every PR tightly scoped to approved tickets to control blast radius, and strengthened client-side data handling and state predictability.',
+      architecture:
+        'Production React.js frontend integrated with existing NYC government REST APIs, delivered under strict ticket-scoped regression testing. Source repositories remain private per government NDA.',
       outcome:
-        'Delivered modernized operational modules directly into active production with zero disruption to live government workflows.',
+        'Delivered modernized React modules directly into live New York City operations from sprint one with zero downtime or workflow regressions.',
+      limitations:
+        'Mission-critical public-sector platforms demand disciplined regression testing and conservative release scoping, limiting sweeping architectural rewrites.',
       learnings: [
         'Product thinking is just as critical during migrations and maintenance as in greenfield builds.',
         'Predictability and regression discipline build real trust on mission-critical teams.',
+        'Small workflow stability fixes create outsized daily value for operational users.',
       ],
     },
   },

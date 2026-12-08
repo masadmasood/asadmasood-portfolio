@@ -4,8 +4,21 @@ import portrait from '@/assets/portrait.webp'
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden bg-canvas">
+      {/* Subtle architectural depth behind hero — whisper-quiet large arc tying left & right together */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-24 top-10 size-[36rem] rounded-full bg-stone/75 blur-3xl" />
+        <div className="absolute -right-24 top-6 size-[38rem] rounded-full bg-stone/80 blur-3xl" />
+        <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" className="h-full w-full opacity-70">
+          <ellipse
+            cx="990"
+            cy="390"
+            rx="540"
+            ry="320"
+            transform="rotate(-14 990 390)"
+            fill="none"
+            stroke="#e4e0d7"
+            strokeWidth="1"
+          />
+        </svg>
       </div>
 
       <div className="shell relative grid items-center gap-y-12 pb-12 pt-28 md:pt-32 lg:min-h-[45rem] lg:grid-cols-12 lg:gap-x-8 lg:pb-0">
@@ -54,34 +67,69 @@ export default function Hero() {
 }
 
 /**
- * Two overlapping organic rounded-triangle shapes behind Asad's centered genuine portrait,
- * encircled by a thin circular orbital line with subtle endpoint dots.
+ * Layered sculpted studio ellipses behind Asad's centered genuine portrait,
+ * framed by a delicate outer halo and thin orbital arc with subtle endpoints.
  */
 function PortraitOrbit() {
   return (
-    <figure className="relative mx-auto aspect-[1/1.04] w-full max-w-[35rem] lg:-ml-8 lg:max-w-[39rem]">
-      {/* Back layer: two overlapping rounded-triangle shapes + back half of circular orbit */}
+    <figure className="relative mx-auto aspect-[1/1.04] w-full max-w-[35rem] lg:-ml-10 lg:max-w-[39rem]">
+      {/* Back layer: sculpted overlapping dimensional ellipses + upper orbital arc */}
       <svg viewBox="0 0 600 624" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
-        {/* Primary soft rounded triangle */}
-        <path
-          d="M 332 76 C 398 70, 502 224, 514 334 C 526 444, 424 552, 294 558 C 164 564, 72 478, 86 362 C 100 246, 266 82, 332 76 Z"
-          fill="#efece5"
+        <defs>
+          <linearGradient id="ellipsePrimary" x1="15%" y1="5%" x2="85%" y2="95%">
+            <stop offset="0%" stopColor="#f3f0e9" />
+            <stop offset="100%" stopColor="#e4dfd4" />
+          </linearGradient>
+          <linearGradient id="ellipseSecondary" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#ebe6dc" stopOpacity="0.92" />
+            <stop offset="100%" stopColor="#dcd5c8" stopOpacity="0.82" />
+          </linearGradient>
+        </defs>
+
+        {/* Outer whisper-fine architectural ellipse halo */}
+        <ellipse
+          cx="298"
+          cy="322"
+          rx="232"
+          ry="288"
+          transform="rotate(-24 298 322)"
+          fill="none"
+          stroke="#dcd6ca"
+          strokeWidth="1"
         />
-        {/* Secondary overlapping rounded triangle */}
-        <path
-          d="M 468 206 C 530 226, 566 334, 530 420 C 494 506, 366 566, 272 544 C 178 522, 160 420, 224 342 C 288 264, 406 186, 468 206 Z"
-          fill="#e5e0d6"
-          fillOpacity="0.78"
+
+        {/* Primary sculpted tall ellipse */}
+        <ellipse
+          cx="296"
+          cy="326"
+          rx="206"
+          ry="268"
+          transform="rotate(-24 296 326)"
+          fill="url(#ellipsePrimary)"
         />
-        {/* Back circular orbital arc sweeping behind head + left endpoint dot */}
+
+        {/* Secondary overlapping angled ellipse */}
+        <ellipse
+          cx="418"
+          cy="374"
+          rx="186"
+          ry="118"
+          transform="rotate(-22 418 374)"
+          fill="url(#ellipseSecondary)"
+          stroke="#ffffff"
+          strokeOpacity="0.65"
+          strokeWidth="1"
+        />
+
+        {/* Back orbital curve sweeping behind the left side of portrait + subtle bronze endpoint */}
         <path
-          d="M 60 282 A 244 244 0 0 1 428 112"
+          d="M 52 262 C 118 144, 244 82, 376 102"
           fill="none"
           stroke="#8e7f6b"
-          strokeOpacity="0.72"
+          strokeOpacity="0.78"
           strokeWidth="1.25"
         />
-        <circle cx="60" cy="282" r="4.25" fill="#8e7f6b" />
+        <circle cx="52" cy="262" r="4.25" fill="#8e7f6b" />
       </svg>
 
       {/* Centered genuine portrait, generous full-height fill */}
@@ -91,16 +139,16 @@ function PortraitOrbit() {
         className="relative z-10 mx-auto block h-full w-[94%] object-contain object-bottom"
       />
 
-      {/* Front layer: circular orbital line wrapping smoothly across lower foreground + endpoint dot */}
+      {/* Front layer: thin orbital arc sweeping smoothly over lower foreground + endpoint dot */}
       <svg viewBox="0 0 600 624" className="pointer-events-none absolute inset-0 z-20 h-full w-full overflow-visible" aria-hidden>
         <path
-          d="M 526 244 A 244 244 0 0 1 168 552"
+          d="M 548 268 C 562 372, 444 504, 174 584"
           fill="none"
           stroke="#162238"
-          strokeOpacity="0.58"
+          strokeOpacity="0.62"
           strokeWidth="1.25"
         />
-        <circle cx="526" cy="244" r="3.75" fill="#8e7f6b" />
+        <circle cx="548" cy="268" r="3.75" fill="#8e7f6b" />
       </svg>
     </figure>
   )

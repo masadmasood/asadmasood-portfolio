@@ -1,18 +1,20 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Mail, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import logo from '@/assets/logo-navy.png'
-import { EMAIL } from '@/data'
 import { useHideOnScroll } from '@/hooks'
 
 const links = [
-  { href: '#top', label: 'Home' },
   { href: '#work', label: 'Work' },
   { href: '#process', label: 'Process' },
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
 ]
 
-export default function Header() {
+type Props = {
+  onNavigateHome: (sectionId?: string) => void
+}
+
+export default function Header({ onNavigateHome }: Props) {
   const hidden = useHideOnScroll()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -33,6 +35,12 @@ export default function Header() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
+  const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, sectionId?: string) => {
+    e.preventDefault()
+    setOpen(false)
+    onNavigateHome(sectionId)
+  }
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-300 ease-out ${
@@ -47,6 +55,7 @@ export default function Header() {
         {/* AM logo only — no adjacent name */}
         <a
           href="#top"
+          onClick={(e) => handleLink(e, 'top')}
           aria-label="Asad Masood, home"
           className="inline-flex items-center py-2 transition-opacity duration-150 hover:opacity-80"
         >
@@ -58,6 +67,7 @@ export default function Header() {
             <li key={l.href}>
               <a
                 href={l.href}
+                onClick={(e) => handleLink(e, l.href.slice(1))}
                 className="relative px-4 py-2 text-[0.9375rem] font-medium text-slate transition-colors duration-150 hover:text-navy"
               >
                 {l.label}
@@ -68,12 +78,17 @@ export default function Header() {
 
         <div className="flex items-center gap-3">
           <a
-            href={`mailto:${EMAIL}`}
-            className="hidden h-11 items-center gap-2 rounded-full bg-navy ps-5 pe-4 text-[0.9375rem] font-medium text-white shadow-[0_1px_2px_oklch(0_0_0/0.12),0_6px_16px_-8px_rgb(22_34_56/0.45)] transition-[background-color,transform] duration-150 ease-out hover:bg-ink active:scale-[0.96] sm:inline-flex"
+            href="#contact"
+            onClick={(e) => handleLink(e, 'contact')}
+            className="group hidden h-11 items-center gap-2 rounded-full bg-navy ps-5 pe-4 text-[0.9375rem] font-medium text-white shadow-[0_1px_2px_oklch(0_0_0/0.12),0_6px_16px_-8px_rgb(22_34_56/0.45)] transition-[background-color,transform] duration-150 ease-out hover:bg-ink active:scale-[0.96] sm:inline-flex"
           >
-            <Mail size={16} strokeWidth={1.85} aria-hidden />
-            <span>Email Me</span>
-            <ArrowUpRight size={16} strokeWidth={2} aria-hidden />
+            <span>Let&apos;s Connect</span>
+            <ArrowUpRight
+              size={16}
+              strokeWidth={2}
+              aria-hidden
+              className="transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
           </a>
 
           <button
@@ -96,7 +111,7 @@ export default function Header() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => handleLink(e, l.href.slice(1))}
                   className="block rounded-xl px-3 py-3 text-lg font-medium text-navy transition-colors hover:bg-stone"
                 >
                   {l.label}
@@ -105,11 +120,11 @@ export default function Header() {
             ))}
           </ul>
           <a
-            href={`mailto:${EMAIL}`}
+            href="#contact"
+            onClick={(e) => handleLink(e, 'contact')}
             className="btn-primary mt-4 w-full justify-center"
           >
-            <Mail size={17} strokeWidth={1.85} aria-hidden />
-            <span>Email Me</span>
+            <span>Let&apos;s Connect</span>
             <ArrowUpRight size={17} strokeWidth={2} aria-hidden />
           </a>
         </div>

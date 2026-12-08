@@ -1,48 +1,47 @@
-import { ArrowUpRight, Check, Globe, ShieldCheck, Workflow } from 'lucide-react'
+import { ArrowUpRight, Globe, ShieldCheck, Workflow } from 'lucide-react'
 import type { Project } from '@/data'
 
 type Props = {
   project: Project
   side: 'left' | 'right'
   isFirst?: boolean
-  onOpenCaseStudy: (project: Project) => void
+  onOpenCaseStudy: (slug: string) => void
 }
 
 const noteIcons = { vccs: Globe, timesheet: Workflow, 'worker-connect': ShieldCheck } as const
 const WORK_BG = '#ebe7df'
 
 /**
- * Seamless project showcase inside the unified Selected Work section.
- * 7:5 composition: 7 columns of overlapping content over a full-bleed integrated
- * background mockup on the exact same continuous stone canvas (no section breaks, no cards).
+ * Exhibition-grade project showcase inside the unified Selected Work section.
+ * 7:5 composition: 7 columns of crisp overlapping editorial content over a bold,
+ * full-clarity integrated background product showcase — zero cards, zero muddy scrims.
  */
 export default function ProjectSection({ project, side, isFirst = false, onOpenCaseStudy }: Props) {
   const contentLeft = side === 'left'
   const NoteIcon = noteIcons[project.id as keyof typeof noteIcons] ?? Globe
 
-  // Smooth directional scrim so 7-col content overlaps cleanly on top of the full-bleed mockup
+  // Tight, clean directional feather so text has razor contrast while the mockup stays 100% crisp
   const scrim = contentLeft
-    ? `linear-gradient(to right, ${WORK_BG} 0%, ${WORK_BG} 36%, color-mix(in srgb, ${WORK_BG} 88%, transparent) 50%, color-mix(in srgb, ${WORK_BG} 20%, transparent) 64%, transparent 78%)`
-    : `linear-gradient(to left, ${WORK_BG} 0%, ${WORK_BG} 36%, color-mix(in srgb, ${WORK_BG} 88%, transparent) 50%, color-mix(in srgb, ${WORK_BG} 20%, transparent) 64%, transparent 78%)`
+    ? `linear-gradient(to right, ${WORK_BG} 0%, ${WORK_BG} 26%, color-mix(in srgb, ${WORK_BG} 84%, transparent) 42%, transparent 56%)`
+    : `linear-gradient(to left, ${WORK_BG} 0%, ${WORK_BG} 26%, color-mix(in srgb, ${WORK_BG} 84%, transparent) 42%, transparent 56%)`
 
-  // Soft vertical edge feather so the mockup melts cleanly into the continuous canvas
-  const verticalFeather = `linear-gradient(to bottom, ${WORK_BG} 0%, transparent 10%, transparent 90%, ${WORK_BG} 100%)`
+  const verticalFeather = `linear-gradient(to bottom, ${WORK_BG} 0%, transparent 8%, transparent 92%, ${WORK_BG} 100%)`
 
   return (
-    <article id={project.id} className="relative overflow-hidden">
+    <article id={project.id} className="group/proj relative overflow-hidden">
       {!isFirst && (
         <div className="shell">
           <div aria-hidden className="h-px w-full bg-navy/[0.09]" />
         </div>
       )}
 
-      {/* Full-bleed integrated background product mockup (desktop) */}
+      {/* Full-bleed integrated background product visual (desktop) */}
       <div className="pointer-events-none absolute inset-0 hidden lg:block">
         <img
           src={project.image}
           alt={project.imageAlt}
-          className={`absolute inset-y-0 h-full w-[76%] object-contain ${
-            contentLeft ? 'right-[-2%] object-right' : 'left-[-2%] object-left'
+          className={`absolute inset-y-0 h-full w-[78%] object-contain transition-transform duration-700 ease-out group-hover/proj:scale-[1.018] ${
+            contentLeft ? 'right-[-1%] object-right' : 'left-[-1%] object-left'
           }`}
         />
         <div className="absolute inset-0" style={{ background: scrim }} />
@@ -54,8 +53,8 @@ export default function ProjectSection({ project, side, isFirst = false, onOpenC
         />
       </div>
 
-      {/* 7-column overlapping content composition */}
-      <div className="shell relative z-10 grid py-16 md:py-24 lg:min-h-[43rem] lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-28">
+      {/* 7-column overlapping editorial content — tight, punchy, scannable */}
+      <div className="shell relative z-10 grid py-16 md:py-24 lg:min-h-[40rem] lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-24">
         <div className={`lg:col-span-7 ${contentLeft ? '' : 'lg:col-start-6'}`}>
           <p className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] font-bold uppercase tracking-[0.09em] text-bronze tabular-nums">
             <span>{project.index}</span>
@@ -65,29 +64,32 @@ export default function ProjectSection({ project, side, isFirst = false, onOpenC
             <span className="font-medium normal-case tracking-normal opacity-90">{project.role}</span>
           </p>
 
-          <h3 className="mt-5 text-[clamp(2.25rem,4vw,3.5rem)] font-bold leading-[1.04] tracking-[-0.036em] text-navy">
+          <h3 className="mt-4 text-[clamp(2.35rem,4.2vw,3.75rem)] font-bold leading-[1.02] tracking-[-0.038em] text-navy">
             {project.name}
           </h3>
-          <p className="mt-2 text-[1.125rem] font-medium text-navy/80">{project.fullName}</p>
+          <p className="mt-2 text-[1.0625rem] font-medium text-navy/75">{project.fullName}</p>
 
-          <p className="t-lead mt-6 max-w-[36rem] text-slate">{project.summary}</p>
+          <p className="mt-5 max-w-[32rem] text-[1.125rem] font-medium leading-[1.5] text-navy/90">
+            {project.statement}
+          </p>
 
-          <ul className="mt-7 max-w-[36rem] space-y-3 border-t border-navy/10 pt-6">
-            {project.highlights.map((item) => (
-              <li key={item} className="flex items-start gap-3 t-small text-navy/85">
-                <Check size={16} strokeWidth={2.2} aria-hidden className="mt-1 shrink-0 text-accent" />
+          <ul className="mt-6 max-w-[33rem] space-y-2 border-t border-navy/10 pt-5">
+            {project.highlights.slice(0, 2).map((item) => (
+              <li key={item} className="flex items-start gap-3 t-small text-slate">
+                <span aria-hidden className="mt-[0.55rem] h-px w-3.5 shrink-0 bg-accent" />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
 
-          <p className="mt-6 text-[0.875rem] font-medium text-muted">{project.stack}</p>
-
-          <div className="mt-9 flex flex-wrap items-center gap-3.5">
-            <button
-              type="button"
-              onClick={() => onOpenCaseStudy(project)}
-              className="btn-primary group cursor-pointer"
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <a
+              href={`/work/${project.id}`}
+              onClick={(e) => {
+                e.preventDefault()
+                onOpenCaseStudy(project.id)
+              }}
+              className="btn-primary group"
             >
               <span>View Case Study</span>
               <ArrowUpRight
@@ -96,7 +98,7 @@ export default function ProjectSection({ project, side, isFirst = false, onOpenC
                 aria-hidden
                 className="transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
-            </button>
+            </a>
 
             {project.liveUrl ? (
               <a
@@ -115,7 +117,7 @@ export default function ProjectSection({ project, side, isFirst = false, onOpenC
               </a>
             ) : (
               <a href="#contact" className="btn-outline group">
-                <span>Discuss Similar Build</span>
+                <span>Start Similar Project</span>
                 <ArrowUpRight
                   size={16}
                   strokeWidth={1.85}

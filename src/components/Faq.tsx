@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react'
-import { EMAIL, faqs } from '@/data'
+import { faqs } from '@/data'
 
 export default function Faq() {
   return (
@@ -13,10 +13,10 @@ export default function Faq() {
           <p className="t-lead mt-5 max-w-[22rem] text-slate">
             Common details founders and studios ask before we start. Anything else,{' '}
             <a
-              href={`mailto:${EMAIL}`}
+              href="#contact"
               className="font-medium text-navy underline decoration-bronze/70 underline-offset-4 transition-colors hover:decoration-navy"
             >
-              send me an email
+              reach out directly
             </a>
             .
           </p>
