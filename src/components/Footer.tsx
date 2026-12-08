@@ -98,7 +98,7 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
 
       <div ref={innerRef} className="shell relative pt-20 will-change-transform md:pt-28">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
-          <div className="text-center sm:text-left lg:col-span-7">
+          <div className="lg:col-span-7">
             <a
               href="/"
               onClick={(e) => go(e, 'top')}
@@ -121,10 +121,10 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
             </p>
             <SplitText
               text="Let's Build Something People Actually Use."
-              className="mx-auto mt-7 max-w-[15ch] text-[clamp(2.3rem,4.8vw,4.25rem)] font-bold leading-[1.1] tracking-[-0.04em] text-white sm:mx-0"
+              className="mt-7 max-w-[15ch] text-[clamp(2.3rem,4.8vw,4.25rem)] font-bold leading-[1.1] tracking-[-0.04em] text-white"
             />
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+            <div className="mt-10 flex flex-wrap items-center gap-3">
               <a href={`mailto:${EMAIL}?subject=Let%27s%20Connect`} className="btn-light group">
                 <RollLabel>Let&apos;s Connect</RollLabel>
                 <ArrowRoll icon={ArrowUpRight} size={17} strokeWidth={2} />
@@ -175,7 +175,7 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
           </div>
 
           {/* three link columns stay together on every screen size */}
-          <div className="mx-auto grid w-full max-w-[24rem] grid-cols-3 gap-x-6 text-center sm:mx-0 sm:max-w-none sm:gap-x-10 sm:text-left lg:col-span-5 lg:self-end lg:pb-2">
+          <div className="grid grid-cols-3 gap-x-6 sm:gap-x-10 lg:col-span-5 lg:self-end lg:pb-2">
             <nav aria-label="Navigate">
               <p className={labelClass}>Navigate</p>
               <ul className={listClass}>
@@ -225,9 +225,9 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
         </div>
 
         {/* bottom bar */}
-        <div className="mt-20 flex flex-col items-center gap-3 border-t border-white/10 py-7 text-center text-[0.8125rem] text-white/50 sm:flex-row sm:justify-between sm:text-left md:mt-24 md:text-[0.875rem]">
+        <div className="mt-20 flex flex-col items-start gap-3 border-t border-white/10 py-7 text-[0.8125rem] text-white/50 sm:flex-row sm:items-center sm:justify-between md:mt-24 md:text-[0.875rem]">
           <p>© 2026 Asad Masood. All rights reserved.</p>
-          <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
+          <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <span>Gujranwala, Pakistan</span>
             <span aria-hidden className="text-white/25">·</span>
             <LiveClock className="text-[1.0625rem] font-bold leading-none tracking-[-0.01em] text-white md:text-[1.125rem]" />

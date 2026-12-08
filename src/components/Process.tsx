@@ -1,7 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Code2, Compass, Layers, Rocket } from 'lucide-react'
 import { process } from '@/data'
-import { useInViewOnce } from '@/hooks'
 import Reveal from './Reveal'
 import SplitText from './SplitText'
 
@@ -19,7 +18,53 @@ const M_NODES = [44, 196, 348, 500]
 const M_HEIGHT = 548
 
 export default function Process() {
-  const [ref, drawn] = useInViewOnce<HTMLDivElement>(0.25)
+  // scroll-driven: the curve draws with the scroll position and reverses when scrolling back up
+  const desktopRef = useRef<HTMLDivElement>(null)
+  const mobileRef = useRef<HTMLDivElement>(null)
+  const dPathRef = useRef<SVGPathElement>(null)
+  const mPathRef = useRef<SVGPathElement>(null)
+  const [reached, setReached] = useState(0) // checkpoints the line has reached (0–4)
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let raf = 0
+    let lastOffset = ''
+    const update = () => {
+      raf = 0
+      const desktop = desktopRef.current
+      const showDesktop = !!desktop && desktop.offsetParent !== null
+      const box = showDesktop ? desktop : mobileRef.current
+      const path = showDesktop ? dPathRef.current : mPathRef.current
+      if (!box || !path) return
+      const vh = window.innerHeight
+      const rect = box.getBoundingClientRect()
+      // starts as the curve enters the lower part of the screen, completes as it passes the middle
+      const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.82 - rect.top) / (rect.height + vh * 0.3)))
+      const offset = (1 - p).toFixed(4)
+      if (offset !== lastOffset) {
+        path.style.strokeDashoffset = offset
+        lastOffset = offset
+      }
+      // checkpoints sit at equal steps along the path (0, ⅓, ⅔, 1)
+      setReached(p <= 0.005 ? 0 : Math.min(4, Math.floor((p + 0.015) * 3) + 1))
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    const onResize = () => {
+      lastOffset = ''
+      onScroll()
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onResize)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onResize)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
+  const on = (i: number) => (i < reached ? 'is-on' : '')
   const [hovered, setHovered] = useState<number | null>(null)
   const hoverProps = (i: number) => ({
     onMouseEnter: () => setHovered(i),
@@ -72,16 +117,17 @@ export default function Process() {
           </Reveal>
         </div>
 
-        <div ref={ref} className={drawn ? 'is-drawn' : ''}>
+        <div>
           {/* desktop */}
-          <div className="mt-24 hidden md:block">
+          <div ref={desktopRef} className="mt-24 hidden md:block">
             <div className="relative mx-auto aspect-[1200/240] w-full">
               <svg viewBox="0 0 1200 240" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
                 <path d={D_PATH} fill="none" stroke="var(--color-line)" strokeWidth="1.75" strokeLinecap="round" />
                 <path
+                  ref={dPathRef}
                   d={D_PATH}
                   pathLength={1}
-                  className="wave-path"
+                  className="wave-path-scroll"
                   fill="none"
                   stroke="var(--color-navy)"
                   strokeWidth="2"
@@ -91,8 +137,8 @@ export default function Process() {
               {D_NODES.map((x, i) => (
                 <div
                   key={x}
-                  className="wave-node absolute"
-                  style={{ left: `${(x / 1200) * 100}%`, top: '50%', transitionDelay: `${220 + i * 380}ms` }}
+                  className={`wave-node absolute ${on(i)}`}
+                  style={{ left: `${(x / 1200) * 100}%`, top: '50%' }}
                 >
                   {renderNode(i, true)}
                 </div>
@@ -104,16 +150,16 @@ export default function Process() {
                 <li key={s.title} {...hoverProps(i)} className={`px-3 text-center ${focusState(i)}`}>
                   <div className="step-mask">
                     <h3
-                      className="step-rise text-[1.625rem] font-bold leading-tight tracking-[-0.03em] text-navy"
-                      style={{ transitionDelay: `${380 + i * 380}ms` }}
+                      className={`step-rise ${on(i)} text-[1.625rem] font-bold leading-tight tracking-[-0.03em] text-navy`}
+                      style={{ transitionDelay: '80ms' }}
                     >
                       {STEP_TITLES[i]}
                     </h3>
                   </div>
                   <div className="step-mask mt-2.5">
                     <p
-                      className={`step-rise t-small mx-auto max-w-[16rem] font-medium ${bodyState(i)}`}
-                      style={{ transitionDelay: `${460 + i * 380}ms, 0ms` }}
+                      className={`step-rise ${on(i)} t-small mx-auto max-w-[16rem] font-medium ${bodyState(i)}`}
+                      style={{ transitionDelay: '160ms, 0ms' }}
                     >
                       {s.body}
                     </p>
@@ -124,14 +170,15 @@ export default function Process() {
           </div>
 
           {/* mobile: the curve runs vertically */}
-          <div className="relative mt-14 md:hidden" style={{ height: M_HEIGHT }}>
+          <div ref={mobileRef} className="relative mt-14 md:hidden" style={{ height: M_HEIGHT }}>
             <div className="absolute inset-y-0 left-3 w-[72px]">
               <svg viewBox={`0 0 72 ${M_HEIGHT}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
                 <path d={M_PATH} fill="none" stroke="var(--color-line)" strokeWidth="1.75" strokeLinecap="round" />
                 <path
+                  ref={mPathRef}
                   d={M_PATH}
                   pathLength={1}
-                  className="wave-path"
+                  className="wave-path-scroll"
                   fill="none"
                   stroke="var(--color-navy)"
                   strokeWidth="2"
@@ -141,8 +188,8 @@ export default function Process() {
               {M_NODES.map((y, i) => (
                 <div
                   key={y}
-                  className="wave-node absolute"
-                  style={{ left: '50%', top: `${(y / M_HEIGHT) * 100}%`, transitionDelay: `${200 + i * 320}ms` }}
+                  className={`wave-node absolute ${on(i)}`}
+                  style={{ left: '50%', top: `${(y / M_HEIGHT) * 100}%` }}
                 >
                   {renderNode(i, false)}
                 </div>
@@ -159,16 +206,16 @@ export default function Process() {
                 >
                   <div className="step-mask">
                     <h3
-                      className="step-rise text-[1.375rem] font-bold tracking-[-0.025em] text-navy"
-                      style={{ transitionDelay: `${340 + i * 320}ms` }}
+                      className={`step-rise ${on(i)} text-[1.375rem] font-bold tracking-[-0.025em] text-navy`}
+                      style={{ transitionDelay: '80ms' }}
                     >
                       {STEP_TITLES[i]}
                     </h3>
                   </div>
                   <div className="step-mask mt-1">
                     <p
-                      className={`step-rise t-small ${bodyState(i)}`}
-                      style={{ transitionDelay: `${420 + i * 320}ms, 0ms` }}
+                      className={`step-rise ${on(i)} t-small ${bodyState(i)}`}
+                      style={{ transitionDelay: '160ms, 0ms' }}
                     >
                       {s.body}
                     </p>

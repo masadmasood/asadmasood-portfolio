@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowUpRight, FileUser } from 'lucide-react'
 import logo from '@/assets/logo-navy.png'
-import { EMAIL, GITHUB, LINKEDIN, RESUME, WHATSAPP } from '@/data'
+import { EMAIL, GITHUB, LINKEDIN, RESUME } from '@/data'
 import { lockScroll } from '@/lib/smoothScroll'
-import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from './BrandIcons'
+import { GitHubIcon, LinkedInIcon } from './BrandIcons'
 import LiveClock from './LiveClock'
 import ArrowRoll from './ArrowRoll'
 import RollLabel from './RollLabel'
@@ -167,7 +167,7 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
           aria-label="Asad Masood, home"
           className={`inline-flex items-center py-2 transition-[opacity,transform] duration-700 ${EASE} ${stepAside}`}
         >
-          <img src={logo} alt="" className="h-9 w-auto drop-shadow-[0_2px_6px_rgb(22_34_56/0.22)] md:h-10" />
+          <img src={logo} alt="" className="h-9 w-auto [filter:drop-shadow(0_1px_1px_rgb(22_34_56/0.06))_drop-shadow(0_6px_14px_rgb(22_34_56/0.12))] [transform:translateZ(0)] md:h-10" />
           {/* mobile: current section name rolls in beside the logo */}
           <span
             aria-hidden
@@ -322,7 +322,6 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
               {[
                 { href: LINKEDIN, label: 'LinkedIn', icon: <LinkedInIcon size={17} /> },
                 { href: GITHUB, label: 'GitHub', icon: <GitHubIcon size={17} /> },
-                { href: WHATSAPP, label: 'WhatsApp', icon: <WhatsAppIcon size={18} /> },
                 { href: RESUME, label: 'Resume', icon: <FileUser size={18} strokeWidth={1.75} aria-hidden /> },
               ].map((s) => (
                 <a
@@ -332,9 +331,17 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
                   rel="noreferrer"
                   aria-label={s.label}
                   tabIndex={open ? 0 : -1}
-                  className="grid size-11 place-items-center rounded-full bg-stone text-navy transition-[background-color,color,transform] duration-200 ease-out hover:bg-navy hover:text-white active:scale-[0.92] active:bg-navy active:text-white"
+                  className="group relative grid size-11 place-items-center rounded-full bg-stone text-navy transition-[background-color,color,transform] duration-200 ease-out hover:bg-navy hover:text-white focus-visible:bg-navy focus-visible:text-white active:scale-[0.92] active:bg-navy active:text-white"
                 >
                   {s.icon}
+                  {/* minimal tooltip with the link's name */}
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute bottom-full left-1/2 mb-2.5 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-full bg-navy px-3 py-1.5 text-[0.75rem] font-medium leading-none text-white opacity-0 shadow-[0_8px_18px_-8px_rgb(22_34_56/0.5)] transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+                  >
+                    {s.label}
+                    <span className="absolute left-1/2 top-full -translate-x-1/2 border-x-[5px] border-t-[5px] border-x-transparent border-t-navy" />
+                  </span>
                 </a>
               ))}
             </div>

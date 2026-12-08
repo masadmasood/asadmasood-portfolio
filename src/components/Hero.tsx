@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import portrait from '@/assets/portrait.webp'
 import ArrowRoll from './ArrowRoll'
@@ -99,6 +99,8 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
 
 /** Portrait standing in a stone arch, its head rising above the crown, framed by fine linework — all static. */
 function PortraitStage() {
+  // decorative motion is skipped for people who prefer reduced motion
+  const [calm] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   return (
     <figure className="relative mx-auto aspect-[1/1.04] w-full max-w-[34rem] lg:max-w-[42rem]">
       <svg
@@ -122,8 +124,38 @@ function PortraitStage() {
 
         {/* fine outline arch tracing around the stage */}
         <path d={archPath(OUTLINE_R)} fill="none" stroke="#162238" strokeOpacity="0.16" strokeWidth="1.2" />
-        <circle cx={DOT1x} cy={DOT1y} r="4.5" fill="#162238" />
-        <circle cx={DOT2x} cy={DOT2y} r="3.5" fill="#8e7f6b" />
+        {calm ? (
+          <>
+            <circle cx={DOT1x} cy={DOT1y} r="4.5" fill="#162238" />
+            <circle cx={DOT2x} cy={DOT2y} r="3.5" fill="#8e7f6b" />
+          </>
+        ) : (
+          <>
+            {/* the dots glide slowly back and forth along the outline arch */}
+            <circle r="4.5" fill="#162238">
+              <animateMotion
+                dur="19s"
+                repeatCount="indefinite"
+                path={archPath(OUTLINE_R)}
+                keyPoints="0.27;0.47;0.27"
+                keyTimes="0;0.5;1"
+                calcMode="spline"
+                keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+              />
+            </circle>
+            <circle r="3.5" fill="#8e7f6b">
+              <animateMotion
+                dur="23s"
+                repeatCount="indefinite"
+                path={archPath(OUTLINE_R)}
+                keyPoints="0.73;0.55;0.73"
+                keyTimes="0;0.5;1"
+                calcMode="spline"
+                keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+              />
+            </circle>
+          </>
+        )}
 
         {/* the arch itself */}
         <path d={`${archPath(ARCH.r)} Z`} fill="url(#archFill)" filter="url(#archShadow)" />
@@ -137,6 +169,8 @@ function PortraitStage() {
             stroke="#fff"
             strokeOpacity="0.7"
             strokeWidth="1.2"
+            className={calm ? '' : 'arc-breathe'}
+            style={{ animationDelay: `${r === 150 ? 0 : -3.5}s` }}
           />
         ))}
       </svg>
