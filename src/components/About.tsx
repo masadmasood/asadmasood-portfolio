@@ -51,7 +51,7 @@ export default function About() {
 
           {/* signature sign-off */}
           <Reveal delay={240}>
-            <div className="mt-11 flex flex-wrap items-center gap-x-10 gap-y-6">
+            <div className="mt-11 flex max-w-[36rem] flex-wrap items-center justify-between gap-6">
               <div className="flex items-center gap-5">
                 <img src={logo} alt="" className="h-14 w-auto" />
                 <span aria-hidden className="h-12 w-px bg-navy/15" />

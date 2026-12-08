@@ -31,11 +31,11 @@ export default function Faq() {
           </div>
         </div>
 
-        <dl className="space-y-14 md:col-span-7 md:col-start-6 md:space-y-20 md:pt-2">
+        <dl className="md:col-span-7 md:col-start-6">
           {faqs.map((f) => (
             <Reveal key={f.q}>
-              <div className="relative pl-8">
-                <span aria-hidden className="absolute left-0 top-3 h-px w-4 bg-bronze" />
+              <div className="relative border-b border-line py-9 pl-8 md:py-11">
+                <span aria-hidden className="absolute left-0 top-[3rem] h-px w-4 bg-bronze md:top-[3.5rem]" />
                 <dt className="text-[1.375rem] font-bold leading-snug tracking-[-0.024em] text-navy md:text-[1.5rem]">
                   {f.q}
                 </dt>

@@ -1,5 +1,6 @@
 @import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap');
 @import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
 
 @theme {
   --font-sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -28,7 +29,6 @@
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
   }
   body {
@@ -122,6 +122,7 @@
     transition-duration: 0.5s, 0.5s, 0.35s, 0.18s;
     transition-timing-function: var(--ease-expo);
   }
+  /* water filling a bucket: a flat level rising from the bottom with a rippling surface */
   .btn-primary::before,
   .btn-outline::before,
   .btn-light::before,
@@ -129,22 +130,26 @@
     content: '';
     position: absolute;
     z-index: -1;
-    left: 50%;
-    bottom: 150%;
-    width: max(240%, 16rem);
-    aspect-ratio: 1;
-    border-radius: 42%;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: calc(100% + 14px);
     background: var(--liquid);
-    translate: -50% 0;
+    -webkit-mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 14'%3E%3Cpath d='M0 7 Q12 0 24 7 T48 7 V14 H0 Z'/%3E%3C/svg%3E") repeat-x 0 0 / 2.5rem 14px,
+      linear-gradient(#000 0 0) no-repeat 0 13px / 100% 100%;
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 14'%3E%3Cpath d='M0 7 Q12 0 24 7 T48 7 V14 H0 Z'/%3E%3C/svg%3E") repeat-x 0 0 / 2.5rem 14px,
+      linear-gradient(#000 0 0) no-repeat 0 13px / 100% 100%;
     pointer-events: none;
-    transition: bottom 0.9s var(--ease-expo);
-    animation: liquid-spin 7s linear infinite;
+    transition: top 0.85s var(--ease-expo);
+    animation: wave-drift 1.6s linear infinite;
   }
   .btn-primary:hover::before,
   .btn-outline:hover::before,
   .btn-light:hover::before,
   .btn-outline-light:hover::before {
-    bottom: -100%;
+    top: -14px;
   }
   .btn-primary:active,
   .btn-outline:active,
@@ -220,6 +225,19 @@
     filter: blur(0);
   }
 
+  /* ---------- Masked word-by-word headline reveal ---------- */
+  .split-word {
+    display: inline-block;
+    transform: translate3d(0, 108%, 0);
+    transition: transform 1.1s var(--ease-expo);
+  }
+  .is-split-shown .split-word {
+    transform: none;
+  }
+  .orbit {
+    animation: orbit 48s linear infinite;
+  }
+
   /* ---------- Hero entrance + gentle float ---------- */
   .rise {
     animation: rise 0.9s var(--ease-expo) both;
@@ -255,7 +273,17 @@
   }
 }
 
-@keyframes liquid-spin {
+@keyframes wave-drift {
+  to {
+    -webkit-mask-position:
+      2.5rem 0,
+      0 13px;
+    mask-position:
+      2.5rem 0,
+      0 13px;
+  }
+}
+@keyframes orbit {
   to {
     rotate: 360deg;
   }
@@ -301,8 +329,12 @@
   .btn-outline-light::before,
   .float-a,
   .float-b,
+  .orbit,
   .ripple {
     animation: none !important;
+  }
+  .split-word {
+    transform: none !important;
   }
   .reveal {
     opacity: 1 !important;

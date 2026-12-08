@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { ArrowUpRight, Check, Copy } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react'
 import logoLight from '@/assets/logo-light.png'
 import { EMAIL, GITHUB, LINKEDIN, projects } from '@/data'
 import { useLocalTime } from '@/hooks'
 import Reveal from './Reveal'
 import RollLabel from './RollLabel'
+import { scrollToTarget } from '@/lib/smoothScroll'
 
 function GithubIcon() {
   return (
@@ -39,9 +40,9 @@ const linkClass =
 
 export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
   const [copied, setCopied] = useState(false)
-  const time = useLocalTime()
+  const clock = useLocalTime('Asia/Karachi', true)
 
-  const copyContact = async () => {
+  const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL)
       setCopied(true)
@@ -58,15 +59,14 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
 
   return (
     <footer id="contact" className="relative overflow-hidden bg-navy text-white">
-      {/* atmosphere: soft light + oversized AM watermark */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute -left-[10%] -top-[30%] size-[46rem] rounded-full bg-[radial-gradient(closest-side,rgb(155_177_209/0.14),transparent)]" />
-        <img src={logoLight} alt="" className="absolute -bottom-[8%] -right-[4%] w-[min(38rem,60vw)] opacity-[0.045]" />
+        <img src={logoLight} alt="" className="absolute -bottom-[6%] -right-[4%] w-[min(38rem,60vw)] opacity-[0.045]" />
       </div>
 
-      <div className="shell relative pb-10 pt-24 md:pt-32">
+      <div className="shell relative pt-24 md:pt-32">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-8">
-          {/* closing statement */}
+          {/* closing statement + contact */}
           <Reveal className="lg:col-span-6">
             <a
               href="/"
@@ -77,9 +77,10 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
               <img src={logoLight} alt="" className="h-12 w-auto" />
             </a>
             <p className="mt-8 max-w-[18ch] text-[clamp(1.9rem,3.2vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.035em]">
-              Designing and building products people actually use.
+              Designing and Building Products People Actually Use.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
               <a href={`mailto:${EMAIL}?subject=Let%27s%20Connect`} className="btn-light group">
                 <RollLabel>Let&apos;s Connect</RollLabel>
                 <ArrowUpRight
@@ -89,25 +90,46 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
                   className="transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:rotate-45"
                 />
               </a>
-              <button type="button" onClick={copyContact} className="btn-outline-light group">
-                <span className="relative inline-flex size-[17px] items-center justify-center" aria-hidden>
+
+              <div className="flex items-center gap-2.5">
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="break-all text-[0.9375rem] font-medium text-white/80 underline decoration-white/25 underline-offset-[6px] transition-[color,text-decoration-color] duration-300 hover:text-white hover:decoration-white"
+                >
+                  {EMAIL}
+                </a>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  aria-label={copied ? 'Email copied' : 'Copy email address'}
+                  className="relative grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-white/[0.08] text-white/85 transition-[background-color,transform] duration-300 hover:bg-white/[0.16] active:scale-[0.94]"
+                >
                   <Check
-                    size={17}
-                    strokeWidth={2}
+                    size={15}
+                    strokeWidth={2.2}
+                    aria-hidden
                     className={`absolute transition-[opacity,filter,scale] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
                       copied ? 'scale-100 opacity-100 blur-0' : 'scale-[0.25] opacity-0 blur-[4px]'
                     }`}
                   />
                   <Copy
-                    size={16}
+                    size={15}
                     strokeWidth={1.85}
+                    aria-hidden
                     className={`transition-[opacity,filter,scale] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
                       copied ? 'scale-[0.25] opacity-0 blur-[4px]' : 'scale-100 opacity-100 blur-0'
                     }`}
                   />
+                </button>
+                <span
+                  aria-live="polite"
+                  className={`text-[0.8125rem] font-medium text-emerald-300 transition-[opacity,transform] duration-300 ${
+                    copied ? 'translate-x-0 opacity-100' : '-translate-x-1 opacity-0'
+                  }`}
+                >
+                  {copied ? 'Copied' : ''}
                 </span>
-                <span aria-live="polite">{copied ? 'Contact Copied' : 'Copy Contact'}</span>
-              </button>
+              </div>
             </div>
           </Reveal>
 
@@ -173,15 +195,39 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
           </Reveal>
         </div>
 
-        <div className="mt-24 flex flex-col gap-4 text-[0.875rem] text-white/50 sm:flex-row sm:items-center sm:justify-between md:mt-32">
-          <p>© 2026 Asad Masood. All rights reserved.</p>
-          <p className="inline-flex items-center gap-2.5 tabular-nums">
-            <span className="relative flex size-2" aria-hidden>
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-              <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-            </span>
-            Gujranwala, Pakistan · {time} PKT (UTC+5)
-          </p>
+        {/* live clock + current status */}
+        <Reveal className="mt-20 grid gap-10 sm:grid-cols-2 sm:items-end md:mt-28">
+          <div>
+            <p className="inline-flex items-center gap-2.5 text-[0.8125rem] font-medium text-white/45">
+              <span className="relative flex size-2" aria-hidden>
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+              </span>
+              Local Time in Gujranwala
+            </p>
+            <p className="mt-3 text-[clamp(2.5rem,5.5vw,4.5rem)] font-bold leading-none tracking-[-0.04em] tabular-nums">
+              {clock}
+            </p>
+            <p className="mt-3 t-small text-white/55">Punjab, Pakistan · PKT (UTC+5)</p>
+          </div>
+          <div className="sm:text-right">
+            <p className="text-[0.8125rem] font-medium text-white/45">Currently</p>
+            <p className="mt-2 text-[1.125rem] font-bold">Full Stack Engineer at Telzyx</p>
+            <p className="mt-1 t-small text-white/55">Open to select projects &amp; roles</p>
+          </div>
+        </Reveal>
+
+        {/* divider + bottom bar */}
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 py-8 text-[0.875rem] text-white/50 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 Asad Masood. All Rights Reserved.</p>
+          <button
+            type="button"
+            onClick={() => scrollToTarget(0)}
+            className="group inline-flex cursor-pointer items-center gap-2 font-medium text-white/75 transition-colors duration-300 hover:text-white"
+          >
+            <RollLabel>Back to Top</RollLabel>
+            <ArrowUp size={15} strokeWidth={2} aria-hidden className="transition-transform duration-500 group-hover:-translate-y-0.5" />
+          </button>
         </div>
       </div>
     </footer>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
+import { scrollToTarget } from '@/lib/smoothScroll'
 
 const R = 21
 const C = 2 * Math.PI * R
@@ -33,7 +34,7 @@ export default function BackToTop() {
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      onClick={() => scrollToTarget(0)}
       aria-label="Back to top"
       tabIndex={visible ? 0 : -1}
       className={`group fixed bottom-6 right-6 z-40 grid size-[3.25rem] cursor-pointer place-items-center rounded-full bg-white/80 text-navy shadow-[0_14px_34px_-14px_rgb(22_34_56/0.45)] backdrop-blur-md transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-1 md:bottom-8 md:right-8 ${

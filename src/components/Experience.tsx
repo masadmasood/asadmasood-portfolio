@@ -146,14 +146,16 @@ export default function Experience() {
             {experience.map((job, i) => {
               const on = tab === 'experience' && i <= active
               return (
-                <li key={job.org} className="relative pb-10 pl-12 last:pb-0">
+                <li key={job.org} className="relative pb-12 pl-12 last:pb-0">
                   <span
                     data-dot
                     aria-hidden
-                    className={`absolute left-[8px] top-1.5 size-[15px] rounded-full border-2 transition-[background-color,border-color,box-shadow] duration-500 ${
+                    className={`absolute left-0 top-0 grid size-8 place-items-center rounded-full border transition-[background-color,border-color,box-shadow,color] duration-500 ${
                       on ? ACTIVE_DOT : IDLE_DOT
                     }`}
-                  />
+                  >
+                    <BriefcaseBusiness size={15} strokeWidth={1.85} />
+                  </span>
                   <p
                     className={`text-[0.875rem] font-bold tabular-nums transition-colors duration-500 ${
                       on ? 'text-accent' : 'text-muted'

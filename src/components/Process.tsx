@@ -1,3 +1,4 @@
+import { Code2, Compass, Layers, Rocket } from 'lucide-react'
 import { process } from '@/data'
 import { useInViewOnce } from '@/hooks'
 import Reveal from './Reveal'
@@ -5,6 +6,8 @@ import Reveal from './Reveal'
 
 // Desktop: smooth C1-continuous wave alternating UP -> DOWN -> UP,
 // starting strictly at checkpoint 01 (150, 110) and ending strictly at checkpoint 04 (1050, 110).
+const icons = [Compass, Layers, Code2, Rocket]
+
 const D_PATH = 'M 150 110 C 225 14, 375 14, 450 110 S 675 206, 750 110 S 975 14, 1050 110'
 const D_NODES = [150, 450, 750, 1050]
 
@@ -53,19 +56,22 @@ export default function Process() {
                 />
               </svg>
 
-              {D_NODES.map((x, i) => (
-                <div
-                  key={x}
-                  className="wave-node absolute"
-                  style={{ left: `${(x / 1200) * 100}%`, top: '50%', transitionDelay: `${220 + i * 380}ms` }}
-                >
-                  <span className="grid size-10 place-items-center rounded-full bg-canvas">
-                    <span className="grid size-7 place-items-center rounded-full bg-navy/[0.12]">
-                      <span className="size-3 rounded-full bg-navy" />
+              {D_NODES.map((x, i) => {
+                const Icon = icons[i]
+                return (
+                  <div
+                    key={x}
+                    className="wave-node absolute"
+                    style={{ left: `${(x / 1200) * 100}%`, top: '50%', transitionDelay: `${220 + i * 380}ms` }}
+                  >
+                    <span className="group grid size-[4.25rem] place-items-center rounded-full bg-canvas">
+                      <span className="grid size-14 place-items-center rounded-full bg-surface text-navy shadow-[0_14px_30px_-14px_rgb(22_34_56/0.45),0_0_0_1px_rgb(22_34_56/0.06)] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-1">
+                        <Icon size={22} strokeWidth={1.75} aria-hidden />
+                      </span>
                     </span>
-                  </span>
-                </div>
-              ))}
+                  </div>
+                )
+              })}
             </div>
 
             <ol className="mt-8 grid grid-cols-4 gap-6">
@@ -93,19 +99,22 @@ export default function Process() {
                   strokeLinecap="round"
                 />
               </svg>
-              {M_NODES.map((y, i) => (
-                <div
-                  key={y}
-                  className="wave-node absolute"
-                  style={{ left: '50%', top: `${(y / 510) * 100}%`, transitionDelay: `${200 + i * 320}ms` }}
-                >
-                  <span className="grid size-8 place-items-center rounded-full bg-canvas">
-                    <span className="grid size-6 place-items-center rounded-full bg-navy/[0.12]">
-                      <span className="size-2.5 rounded-full bg-navy" />
+              {M_NODES.map((y, i) => {
+                const Icon = icons[i]
+                return (
+                  <div
+                    key={y}
+                    className="wave-node absolute"
+                    style={{ left: '50%', top: `${(y / 510) * 100}%`, transitionDelay: `${200 + i * 320}ms` }}
+                  >
+                    <span className="grid size-12 place-items-center rounded-full bg-canvas">
+                      <span className="grid size-10 place-items-center rounded-full bg-surface text-navy shadow-[0_10px_22px_-12px_rgb(22_34_56/0.45),0_0_0_1px_rgb(22_34_56/0.06)]">
+                        <Icon size={17} strokeWidth={1.75} aria-hidden />
+                      </span>
                     </span>
-                  </span>
-                </div>
-              ))}
+                  </div>
+                )
+              })}
             </div>
 
             <ol className="relative h-full">

@@ -86,7 +86,7 @@ export default function CaseStudyPage({ project, onBackToWork, onSelectProject }
       </header>
 
       {/* Full-width product visual showcase */}
-      <div className="bg-[#ebe7df] py-6 md:py-10">
+      <div className="bg-[#e4e0d8] py-6 md:py-10">
         <div className="shell">
           <img
             src={project.image}

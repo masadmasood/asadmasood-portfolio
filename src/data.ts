@@ -14,6 +14,10 @@ export type Project = {
   index: string
   name: string
   fullName: string
+  client: string
+  sector: string
+  start: string
+  end: string
   period: string
   role: string
   statement: string
@@ -45,9 +49,13 @@ export const projects: Project[] = [
     index: '01',
     name: 'VCCS',
     fullName: 'Virtual Career Counselling System',
+    client: 'My Own Product',
+    sector: 'EdTech Startup',
+    start: '2024',
+    end: '2025',
     period: '2024 – 2025',
-    role: 'Independent Product · End-to-End Build',
-    statement: 'AI-powered career and degree guidance built end to end, from first idea to public launch.',
+    role: 'Product & Full Stack Engineer',
+    statement: 'An AI-powered career and degree guidance platform for students — designed, engineered, and launched end to end.',
     summary:
       'Students complete an aptitude assessment and receive structured degree recommendations, career pathways, and a guided consultation dashboard.',
     highlights: [
@@ -98,11 +106,15 @@ export const projects: Project[] = [
   {
     id: 'timesheet',
     index: '02',
-    name: 'MindsTek AI Timesheet',
+    name: 'Timesheet',
     fullName: 'Multi-Role Timesheet & Approval ERP',
+    client: 'MindsTek AI',
+    sector: 'Enterprise SaaS',
+    start: 'Sep 2025',
+    end: 'Jan 2026',
     period: 'Sep 2025 – Jan 2026',
-    role: 'Full Stack Engineer · Minds Tek AI',
-    statement: 'Turning spreadsheet-driven tracking into one structured approval and reporting queue.',
+    role: 'MERN Stack Developer',
+    statement: 'A multi-role ERP for timesheets, approvals, and reporting that replaced spreadsheet tracking with one structured queue.',
     summary:
       'Owned end-to-end delivery of role-aware timesheet submissions, reviewer queues, contract modules, and manager reporting inside an operational ERP platform.',
     highlights: [
@@ -154,9 +166,13 @@ export const projects: Project[] = [
     index: '03',
     name: 'Worker Connect',
     fullName: 'NYC Government Workforce Platform',
+    client: 'NYC OTI',
+    sector: 'Government Sector',
+    start: 'Feb 2026',
+    end: 'May 2026',
     period: 'Feb 2026 – May 2026',
-    role: 'Frontend Engineer (Contract) · NYC OTI',
-    statement: 'Migrating a live New York City workforce platform from Java to React with zero downtime.',
+    role: 'Java & JavaScript Developer',
+    statement: 'Migrating a live New York City government workforce platform from Java to React, module by module, with zero downtime.',
     summary:
       'Rebuilt workflow-critical modules in React and connected them to existing government REST APIs while preserving live operational continuity.',
     highlights: [
@@ -237,14 +253,14 @@ export const experience = [
   },
   {
     period: 'Feb 2026 – May 2026',
-    role: 'Frontend Engineer (Contract)',
+    role: 'Java & JavaScript Developer',
     org: 'NYC Office of Technology & Innovation',
     place: 'New York, Remote',
     body: 'Contributed to migrating WorkerConnect from Java to React, shipping production modules from the first sprint by reverse-engineering legacy patterns.',
   },
   {
     period: 'Sep 2025 – Jan 2026',
-    role: 'Full Stack Engineer',
+    role: 'MERN Stack Developer',
     org: 'Minds Tek AI Corporation',
     place: 'Vancouver, Remote',
     body: 'Owned delivery of the Timesheet ERP (multi-role dashboards, approvals, virtualized tables) and built interfaces for Artus AI.',
@@ -277,19 +293,19 @@ export const education = [
 
 export const faqs = [
   {
-    q: 'Do you work remotely with international teams?',
-    a: "Yes. I'm based in Gujranwala, Pakistan and work fully remotely. I've shipped production work for teams in New York and Vancouver.",
+    q: 'Do You Work Remotely With International Teams?',
+    a: "Yes. I'm based in Gujranwala, Pakistan (PKT, UTC+5) and work fully remotely. I've shipped production work with teams in New York and Vancouver, and I'm comfortable working async with clear written updates, plus scheduled overlap for calls and reviews.",
   },
   {
-    q: 'What kind of products do you build best?',
-    a: 'Workflow-driven business software: SaaS platforms, ERP-style internal tools, multi-role approval dashboards, reporting systems and workforce platforms.',
+    q: 'What Kind of Products Do You Build Best?',
+    a: "Workflow-driven business software — SaaS platforms, ERP-style internal tools, multi-role approval dashboards, reporting systems, and workforce platforms. I'm strongest where real business rules, user roles, and data-heavy screens need to come together in one clear interface.",
   },
   {
-    q: 'Which technologies do you use?',
-    a: 'React and Next.js on the frontend, Node.js and Express on the backend, with MongoDB or MySQL, TypeScript and Tailwind CSS. I deploy on Vercel.',
+    q: 'Which Technologies Do You Use?',
+    a: 'React and Next.js on the frontend; Node.js, Express, and FastAPI on the backend; MongoDB or MySQL for data. I write TypeScript, style with Tailwind CSS, rely on TanStack Table and React Hook Form for data-heavy interfaces, and deploy on Vercel.',
   },
   {
-    q: 'Do you take freelance or contract projects?',
-    a: "Yes. I'm open to freelance projects, short-term contracts and full-time roles. A short email about the product and timeline is the best way to start.",
+    q: 'Do You Take Freelance or Contract Projects?',
+    a: "Yes. I'm open to freelance projects, short-term contracts, and full-time roles. Send a short note with what you're building, your timeline, and where you need help, and I'll reply personally with how I'd approach it.",
   },
 ]

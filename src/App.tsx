@@ -10,6 +10,7 @@ import Experience from '@/components/Experience'
 import Footer from '@/components/Footer'
 import Faq from '@/components/Faq'
 import { projects } from '@/data'
+import { scrollToTarget, startSmoothScroll } from '@/lib/smoothScroll'
 
 function readCaseSlug(): string | null {
   const match = window.location.pathname.match(/^\/work\/([^/]+)\/?$/)
@@ -26,6 +27,8 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
 
+
+  useEffect(() => startSmoothScroll(), [])
 
   // Water ripple on every button press, originating from the pointer.
   useEffect(() => {
@@ -52,32 +55,20 @@ export default function App() {
   const openCaseStudy = useCallback((slug: string) => {
     window.history.pushState(null, '', `/work/${slug}`)
     setCaseSlug(slug)
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    scrollToTarget(0, true)
   }, [])
 
   const navigateHome = useCallback(
     (sectionId?: string) => {
-      if (sectionId === 'contact') {
-        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
-        return
-      }
-      if (caseSlug) {
-        window.history.pushState(null, '', sectionId && sectionId !== 'top' ? `/#${sectionId}` : '/')
+      const target = sectionId && sectionId !== 'top' ? sectionId : 0
+      if (caseSlug && sectionId !== 'contact') {
+        window.history.pushState(null, '', typeof target === 'string' ? `/#${target}` : '/')
         setCaseSlug(null)
-        requestAnimationFrame(() => {
-          if (sectionId && sectionId !== 'top') {
-            document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
-          } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' })
-          }
-        })
+        // wait for the homepage to render before scrolling
+        requestAnimationFrame(() => requestAnimationFrame(() => scrollToTarget(target)))
         return
       }
-      if (sectionId && sectionId !== 'top') {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
-      }
+      scrollToTarget(target)
     },
     [caseSlug],
   )
