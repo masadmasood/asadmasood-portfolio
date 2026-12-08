@@ -1,23 +1,28 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import logo from '@/assets/logo-navy.png'
 import { useHideOnScroll } from '@/hooks'
+import RollLabel from './RollLabel'
 
 const links = [
-  { href: '#work', label: 'Work' },
-  { href: '#process', label: 'Process' },
-  { href: '#about', label: 'About' },
-  { href: '#experience', label: 'Experience' },
+  { id: 'work', label: 'Work' },
+  { id: 'process', label: 'Process' },
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
 ]
 
 type Props = {
   onNavigateHome: (sectionId?: string) => void
+  isCaseStudy: boolean
 }
 
-export default function Header({ onNavigateHome }: Props) {
+export default function Header({ onNavigateHome, isCaseStudy }: Props) {
   const hidden = useHideOnScroll()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [activeId, setActiveId] = useState<string | null>(null)
+  const [indicator, setIndicator] = useState({ left: 0, width: 0 })
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -25,6 +30,38 @@ export default function Header({ onNavigateHome }: Props) {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  // Scroll-spy: highlight the section currently in the middle of the viewport.
+  useEffect(() => {
+    if (isCaseStudy) {
+      setActiveId(null)
+      return
+    }
+    const ids = [...links.map((l) => l.id), 'faq', 'top']
+    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el)
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveId(entry.target.id)
+        })
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [isCaseStudy])
+
+  const shownActive = links.some((l) => l.id === activeId) ? activeId : null
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = shownActive ? linkRefs.current[shownActive] : null
+      if (el) setIndicator({ left: el.offsetLeft, width: el.offsetWidth })
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [shownActive])
 
   useEffect(() => {
     if (!open) return
@@ -35,7 +72,7 @@ export default function Header({ onNavigateHome }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, sectionId?: string) => {
+  const go = (e: React.MouseEvent<HTMLAnchorElement>, sectionId?: string) => {
     e.preventDefault()
     setOpen(false)
     onNavigateHome(sectionId)
@@ -43,51 +80,63 @@ export default function Header({ onNavigateHome }: Props) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-300 ease-out ${
+      className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${
         hidden && !open ? '-translate-y-full' : 'translate-y-0'
       } ${
         scrolled || open
-          ? 'border-b border-black/[0.06] bg-canvas/90 backdrop-blur-md'
-          : 'border-b border-transparent bg-transparent'
+          ? 'bg-white/55 shadow-[0_12px_32px_-26px_rgb(22_34_56/0.45)] backdrop-blur-xl backdrop-saturate-150'
+          : 'bg-transparent'
       }`}
     >
-      <nav aria-label="Main" className="shell flex h-[4.75rem] items-center justify-between md:h-20">
-        {/* AM logo only — no adjacent name */}
+      <nav aria-label="Main" className="shell flex h-[4.5rem] items-center justify-between md:h-[4.75rem]">
         <a
-          href="#top"
-          onClick={(e) => handleLink(e, 'top')}
+          href="/"
+          onClick={(e) => go(e, 'top')}
           aria-label="Asad Masood, home"
-          className="inline-flex items-center py-2 transition-opacity duration-150 hover:opacity-80"
+          className="inline-flex items-center py-2 transition-[opacity,transform] duration-300 hover:scale-[1.04] hover:opacity-85"
         >
           <img src={logo} alt="" className="h-9 w-auto md:h-10" />
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                onClick={(e) => handleLink(e, l.href.slice(1))}
-                className="relative px-4 py-2 text-[0.9375rem] font-medium text-slate transition-colors duration-150 hover:text-navy"
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
+        <ul className="relative hidden items-center gap-1 md:flex">
+          {/* sliding active pill */}
+          <span
+            aria-hidden
+            className={`pointer-events-none absolute inset-y-0 my-auto h-9 rounded-full bg-navy/[0.07] transition-[left,width,opacity] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${
+              shownActive ? 'opacity-100' : 'opacity-0'
+            }`}
+            style={{ left: indicator.left, width: indicator.width }}
+          />
+          {links.map((l) => {
+            const active = shownActive === l.id
+            return (
+              <li key={l.id}>
+                <a
+                  ref={(el) => {
+                    linkRefs.current[l.id] = el
+                  }}
+                  href={`/#${l.id}`}
+                  onClick={(e) => go(e, l.id)}
+                  aria-current={active ? 'true' : undefined}
+                  className={`group relative block rounded-full px-4 py-2 text-[0.9375rem] font-medium transition-colors duration-300 ${
+                    active ? 'text-navy' : 'text-slate hover:text-navy'
+                  }`}
+                >
+                  <RollLabel>{l.label}</RollLabel>
+                </a>
+              </li>
+            )
+          })}
         </ul>
 
         <div className="flex items-center gap-3">
-          <a
-            href="#contact"
-            onClick={(e) => handleLink(e, 'contact')}
-            className="group hidden h-11 items-center gap-2 rounded-full bg-navy ps-5 pe-4 text-[0.9375rem] font-medium text-white shadow-[0_1px_2px_oklch(0_0_0/0.12),0_6px_16px_-8px_rgb(22_34_56/0.45)] transition-[background-color,transform] duration-150 ease-out hover:bg-ink active:scale-[0.96] sm:inline-flex"
-          >
-            <span>Let&apos;s Connect</span>
+          <a href="#contact" onClick={(e) => go(e, 'contact')} className="btn-primary group hidden h-11 sm:inline-flex">
+            <RollLabel>Let&apos;s Connect</RollLabel>
             <ArrowUpRight
               size={16}
               strokeWidth={2}
               aria-hidden
-              className="transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              className="transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:rotate-45"
             />
           </a>
 
@@ -97,7 +146,7 @@ export default function Header({ onNavigateHome }: Props) {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="grid size-11 place-items-center rounded-full border border-navy/15 bg-surface text-navy transition-colors duration-150 hover:border-navy/35 md:hidden"
+            className="grid size-11 cursor-pointer place-items-center rounded-full bg-white/70 text-navy shadow-[0_0_0_1px_rgb(22_34_56/0.1)] transition-colors duration-200 hover:bg-white md:hidden"
           >
             {open ? <X size={20} strokeWidth={1.8} aria-hidden /> : <Menu size={20} strokeWidth={1.8} aria-hidden />}
           </button>
@@ -105,26 +154,24 @@ export default function Header({ onNavigateHome }: Props) {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-line bg-canvas px-5 pb-6 pt-3 md:hidden">
+        <div id="mobile-menu" className="bg-white/90 px-5 pb-6 pt-2 backdrop-blur-xl md:hidden">
           <ul className="space-y-1">
             {links.map((l) => (
-              <li key={l.href}>
+              <li key={l.id}>
                 <a
-                  href={l.href}
-                  onClick={(e) => handleLink(e, l.href.slice(1))}
-                  className="block rounded-xl px-3 py-3 text-lg font-medium text-navy transition-colors hover:bg-stone"
+                  href={`/#${l.id}`}
+                  onClick={(e) => go(e, l.id)}
+                  className={`block rounded-xl px-3 py-3 text-lg font-medium transition-colors hover:bg-stone ${
+                    shownActive === l.id ? 'bg-navy/[0.06] text-navy' : 'text-navy/85'
+                  }`}
                 >
                   {l.label}
                 </a>
               </li>
             ))}
           </ul>
-          <a
-            href="#contact"
-            onClick={(e) => handleLink(e, 'contact')}
-            className="btn-primary mt-4 w-full justify-center"
-          >
-            <span>Let&apos;s Connect</span>
+          <a href="#contact" onClick={(e) => go(e, 'contact')} className="btn-primary group mt-4 w-full justify-center">
+            <RollLabel>Let&apos;s Connect</RollLabel>
             <ArrowUpRight size={17} strokeWidth={2} aria-hidden />
           </a>
         </div>

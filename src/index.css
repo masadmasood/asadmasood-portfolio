@@ -4,22 +4,24 @@
 @theme {
   --font-sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  /* 70: clean architectural alabaster neutrals (zero baby blue, zero yellow cream) */
+  /* 70: architectural alabaster neutrals */
   --color-canvas: #faf9f7;
   --color-surface: #ffffff;
   --color-stone: #f1efea;
   --color-stone-deep: #e6e2d9;
   --color-line: #e4e1da;
-  /* 20: signature deep midnight navy from the AM logo */
+  /* 20: deep midnight navy from the AM logo */
   --color-navy: #162238;
   --color-navy-deep: #1b2d4b;
   --color-ink: #10192b;
   --color-slate: #474f5e;
   --color-muted: #68707f;
-  /* 10: refined deep royal-slate & muted stone-bronze for hairlines */
+  /* 10: royal-slate accent + stone-bronze detail */
   --color-accent: #274472;
   --color-accent-soft: #9bb1d1;
   --color-bronze: #8e7f6b;
+
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 @layer base {
@@ -56,9 +58,9 @@
   }
   .t-display {
     font-weight: 700;
-    font-size: clamp(2.5rem, 4.3vw, 4.25rem);
-    line-height: 1.06;
-    letter-spacing: -0.038em;
+    font-size: clamp(2.5rem, 4.4vw, 4.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
     text-wrap: balance;
     color: var(--color-navy);
   }
@@ -69,13 +71,6 @@
     letter-spacing: -0.034em;
     text-wrap: balance;
     color: var(--color-navy);
-  }
-  .t-h3 {
-    font-weight: 700;
-    font-size: clamp(1.85rem, 3vw, 2.85rem);
-    line-height: 1.08;
-    letter-spacing: -0.032em;
-    text-wrap: balance;
   }
   .t-lead {
     font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
@@ -103,8 +98,14 @@
     background: currentColor;
   }
 
-  /* Shared tactile button system */
-  .btn-primary {
+  /* ---------- Buttons: liquid wave fill on hover + water ripple on press ---------- */
+  .btn-primary,
+  .btn-outline,
+  .btn-light,
+  .btn-outline-light {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     gap: 0.625rem;
@@ -112,109 +113,125 @@
     padding-inline-start: 1.5rem;
     padding-inline-end: 1.25rem;
     border-radius: 9999px;
-    background: var(--color-navy);
-    color: #fff;
     font-size: 0.9375rem;
     font-weight: 500;
-    box-shadow:
-      0 1px 2px oklch(0 0 0 / 0.12),
-      0 8px 20px -10px rgb(22 34 56 / 0.45);
-    transition-property: background-color, transform, box-shadow;
-    transition-duration: 180ms;
-    transition-timing-function: ease-out;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: color, border-color, box-shadow, transform;
+    transition-duration: 0.5s, 0.5s, 0.35s, 0.18s;
+    transition-timing-function: var(--ease-expo);
   }
-  .btn-primary:hover {
-    background: var(--color-ink);
+  .btn-primary::before,
+  .btn-outline::before,
+  .btn-light::before,
+  .btn-outline-light::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 150%;
+    width: max(240%, 16rem);
+    aspect-ratio: 1;
+    border-radius: 42%;
+    background: var(--liquid);
+    translate: -50% 0;
+    pointer-events: none;
+    transition: top 0.85s var(--ease-expo);
+    animation: liquid-spin 7s linear infinite;
   }
-  .btn-primary:active {
-    transform: scale(0.96);
+  .btn-primary:hover::before,
+  .btn-outline:hover::before,
+  .btn-light:hover::before,
+  .btn-outline-light:hover::before {
+    top: -100%;
+  }
+  .btn-primary:active,
+  .btn-outline:active,
+  .btn-light:active,
+  .btn-outline-light:active {
+    transform: scale(0.97);
   }
 
+  .btn-primary {
+    --liquid: #2d4877;
+    background: var(--color-navy);
+    color: #fff;
+    box-shadow:
+      0 1px 2px oklch(0 0 0 / 0.12),
+      0 10px 24px -12px rgb(22 34 56 / 0.5);
+  }
+  .btn-primary:hover {
+    box-shadow:
+      0 1px 2px oklch(0 0 0 / 0.12),
+      0 16px 32px -14px rgb(22 34 56 / 0.6);
+  }
   .btn-outline {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    height: 3.125rem;
-    padding-inline-start: 1.5rem;
-    padding-inline-end: 1.25rem;
-    border-radius: 9999px;
+    --liquid: var(--color-navy);
     border: 1px solid rgb(22 34 56 / 0.22);
     background: transparent;
     color: var(--color-navy);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    transition-property: border-color, background-color, transform;
-    transition-duration: 180ms;
-    transition-timing-function: ease-out;
   }
   .btn-outline:hover {
+    color: #fff;
     border-color: var(--color-navy);
-    background: rgb(22 34 56 / 0.04);
   }
-  .btn-outline:active {
-    transform: scale(0.96);
-  }
-
   .btn-light {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    height: 3.125rem;
-    padding-inline-start: 1.5rem;
-    padding-inline-end: 1.25rem;
-    border-radius: 9999px;
+    --liquid: #e4dfd4;
     background: #fff;
     color: var(--color-navy);
-    font-size: 0.9375rem;
     font-weight: 600;
-    box-shadow: 0 8px 24px -10px oklch(0 0 0 / 0.35);
-    transition-property: background-color, transform;
-    transition-duration: 180ms;
-    transition-timing-function: ease-out;
+    box-shadow: 0 10px 28px -12px oklch(0 0 0 / 0.4);
   }
-  .btn-light:hover {
-    background: var(--color-stone);
-  }
-  .btn-light:active {
-    transform: scale(0.96);
-  }
-
   .btn-outline-light {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    height: 3.125rem;
-    padding-inline-start: 1.5rem;
-    padding-inline-end: 1.25rem;
-    border-radius: 9999px;
-    border: 1px solid rgb(255 255 255 / 0.28);
+    --liquid: #fff;
+    border: 1px solid rgb(255 255 255 / 0.3);
     background: transparent;
     color: #fff;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    transition-property: border-color, background-color, transform;
-    transition-duration: 180ms;
-    transition-timing-function: ease-out;
   }
   .btn-outline-light:hover {
-    border-color: rgb(255 255 255 / 0.7);
-    background: rgb(255 255 255 / 0.08);
-  }
-  .btn-outline-light:active {
-    transform: scale(0.96);
+    color: var(--color-navy);
+    border-color: #fff;
   }
 
+  .ripple {
+    position: absolute;
+    z-index: 0;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: currentColor;
+    opacity: 0.28;
+    transform: scale(0);
+    animation: ripple 0.75s var(--ease-expo) forwards;
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    filter: blur(6px);
+    transition-property: opacity, transform, filter;
+    transition-duration: 1s;
+    transition-timing-function: var(--ease-expo);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+
+  /* ---------- Hero entrance + gentle float ---------- */
   .rise {
-    animation: rise 0.75s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+    animation: rise 0.9s var(--ease-expo) both;
   }
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(18px);
-    }
+  .float-a {
+    animation: float 7s ease-in-out infinite;
+  }
+  .float-b {
+    animation: float 8s ease-in-out -3.5s infinite;
   }
 
-  /* process curve */
+  /* ---------- Process curve ---------- */
   .wave-path {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
@@ -236,33 +253,33 @@
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
   }
+}
 
-  /* Directional tab slide animation */
-  .tab-slide-right {
-    animation: tabSlideRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes liquid-spin {
+  to {
+    rotate: 360deg;
   }
-  .tab-slide-left {
-    animation: tabSlideLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes ripple {
+  to {
+    transform: scale(1);
+    opacity: 0;
   }
-  @keyframes tabSlideRight {
-    from {
-      opacity: 0;
-      transform: translateX(22px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(6px);
   }
-  @keyframes tabSlideLeft {
-    from {
-      opacity: 0;
-      transform: translateX(-22px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
   }
 }
 
@@ -277,5 +294,19 @@
     animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
+  }
+  .btn-primary::before,
+  .btn-outline::before,
+  .btn-light::before,
+  .btn-outline-light::before,
+  .float-a,
+  .float-b,
+  .ripple {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 }

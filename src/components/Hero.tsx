@@ -1,173 +1,99 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react'
 import portrait from '@/assets/portrait.webp'
+import { useLocalTime } from '@/hooks'
+import RollLabel from './RollLabel'
 
 export default function Hero() {
+  const time = useLocalTime()
+
   return (
     <section id="top" className="relative overflow-hidden bg-canvas">
-      {/* Subtle architectural depth behind hero — whisper-quiet large arc tying left & right together */}
+      {/* quiet atmospheric light, no lines */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-24 top-6 size-[38rem] rounded-full bg-stone/80 blur-3xl" />
-        <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" className="h-full w-full opacity-70">
-          <ellipse
-            cx="990"
-            cy="390"
-            rx="540"
-            ry="320"
-            transform="rotate(-14 990 390)"
-            fill="none"
-            stroke="#e4e0d7"
-            strokeWidth="1"
-          />
-        </svg>
+        <div className="absolute -right-[12%] top-[6%] size-[48rem] rounded-full bg-[radial-gradient(closest-side,#ebe7de,transparent)]" />
+        <div className="absolute -left-[18%] bottom-[-30%] size-[40rem] rounded-full bg-[radial-gradient(closest-side,#f1eee8,transparent)]" />
       </div>
 
-      <div className="shell relative grid items-center gap-y-12 pb-12 pt-28 md:pt-32 lg:min-h-[45rem] lg:grid-cols-12 lg:gap-x-8 lg:pb-0">
-        <div className="relative z-10 lg:col-span-7 lg:pb-16">
+      <div className="shell relative grid items-center gap-y-10 pt-28 md:pt-32 lg:min-h-[48rem] lg:grid-cols-12 lg:gap-x-6">
+        <div className="relative z-10 lg:col-span-6 lg:pb-24">
           <p className="t-eyebrow rise">Software &amp; Product Engineer</p>
 
-          <h1 className="t-display rise mt-6 max-w-[16ch] [animation-delay:70ms]">
+          <h1 className="t-display rise mt-6 max-w-[15ch] [animation-delay:80ms]">
             I design and build digital products people actually use.
           </h1>
 
-          <p className="t-lead rise mt-7 max-w-[33rem] text-slate [animation-delay:140ms]">
+          <p className="t-lead rise mt-7 max-w-[33rem] text-slate [animation-delay:160ms]">
             From early idea and prototype to a reliable product in production, I take ownership of the full build —
             interface craft, engineering depth, and delivery.
           </p>
 
-          <div className="rise mt-9 flex flex-wrap items-center gap-4 [animation-delay:210ms]">
+          <div className="rise mt-10 flex flex-wrap items-center gap-3.5 [animation-delay:240ms]">
             <a href="#work" className="btn-primary group">
-              <span>See Selected Work</span>
+              <RollLabel>See Selected Work</RollLabel>
               <ArrowDown
                 size={18}
                 strokeWidth={2}
                 aria-hidden
-                className="transition-transform duration-200 ease-out group-hover:translate-y-0.5"
+                className="transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-0.5"
               />
             </a>
             <a href="#process" className="btn-outline group">
-              <span>My Process</span>
+              <RollLabel>My Process</RollLabel>
               <ArrowUpRight
                 size={17}
                 strokeWidth={1.85}
                 aria-hidden
-                className="transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </a>
           </div>
         </div>
 
-        <div className="rise relative lg:col-span-5 lg:-mt-6 lg:self-end [animation-delay:110ms]">
-          <PortraitOrbit />
+        <div className="rise relative lg:col-span-6 lg:self-end [animation-delay:140ms]">
+          <PortraitStage time={time} />
         </div>
       </div>
-
-      <HeroHorizon />
     </section>
   )
 }
 
-/**
- * Layered sculpted studio ellipses behind Asad's centered genuine portrait,
- * framed by a delicate outer halo and thin orbital arc with subtle endpoints.
- */
-function PortraitOrbit() {
+/** Large studio portrait set in a soft stone arch, with two glass detail chips. */
+function PortraitStage({ time }: { time: string }) {
   return (
-    <figure className="relative mx-auto aspect-[1/1.04] w-full max-w-[35rem] lg:-ml-10 lg:max-w-[39rem]">
-      {/* Back layer: sculpted overlapping dimensional ellipses + upper orbital arc */}
-      <svg viewBox="0 0 600 624" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
-        <defs>
-          <linearGradient id="ellipsePrimary" x1="15%" y1="5%" x2="85%" y2="95%">
-            <stop offset="0%" stopColor="#f3f0e9" />
-            <stop offset="100%" stopColor="#e4dfd4" />
-          </linearGradient>
-          <linearGradient id="ellipseSecondary" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#ebe6dc" stopOpacity="0.92" />
-            <stop offset="100%" stopColor="#dcd5c8" stopOpacity="0.82" />
-          </linearGradient>
-        </defs>
+    <figure className="relative mx-auto aspect-[1/1.04] w-full max-w-[34rem] lg:max-w-[42rem]">
+      <div
+        aria-hidden
+        className="absolute inset-x-[8%] bottom-0 top-[12%] rounded-t-full bg-[linear-gradient(180deg,#f0ece5_0%,#e3ddd1_100%)]"
+      />
+      <div aria-hidden className="absolute left-1/2 top-[16%] size-[48%] -translate-x-1/2 rounded-full bg-white/70 blur-3xl" />
 
-        {/* Outer whisper-fine architectural ellipse halo */}
-        <ellipse
-          cx="298"
-          cy="322"
-          rx="232"
-          ry="288"
-          transform="rotate(-24 298 322)"
-          fill="none"
-          stroke="#dcd6ca"
-          strokeWidth="1"
-        />
-
-        {/* Primary sculpted tall ellipse */}
-        <ellipse
-          cx="296"
-          cy="326"
-          rx="206"
-          ry="268"
-          transform="rotate(-24 296 326)"
-          fill="url(#ellipsePrimary)"
-        />
-
-        {/* Secondary overlapping angled ellipse */}
-        <ellipse
-          cx="418"
-          cy="374"
-          rx="186"
-          ry="118"
-          transform="rotate(-22 418 374)"
-          fill="url(#ellipseSecondary)"
-          stroke="#ffffff"
-          strokeOpacity="0.65"
-          strokeWidth="1"
-        />
-
-        {/* Back orbital curve sweeping behind the left side of portrait + subtle bronze endpoint */}
-        <path
-          d="M 52 262 C 118 144, 244 82, 376 102"
-          fill="none"
-          stroke="#8e7f6b"
-          strokeOpacity="0.78"
-          strokeWidth="1.25"
-        />
-        <circle cx="52" cy="262" r="4.25" fill="#8e7f6b" />
-      </svg>
-
-      {/* Centered genuine portrait, generous full-height fill */}
       <img
         src={portrait}
         alt="Asad Masood in a white shirt and black tie, arms crossed"
-        className="relative z-10 mx-auto block h-full w-[94%] object-contain object-bottom"
+        fetchPriority="high"
+        className="relative z-10 block h-full w-full object-contain object-bottom"
       />
 
-      {/* Front layer: thin orbital arc sweeping smoothly over lower foreground + endpoint dot */}
-      <svg viewBox="0 0 600 624" className="pointer-events-none absolute inset-0 z-20 h-full w-full overflow-visible" aria-hidden>
-        <path
-          d="M 548 268 C 562 372, 444 504, 174 584"
-          fill="none"
-          stroke="#162238"
-          strokeOpacity="0.62"
-          strokeWidth="1.25"
-        />
-        <circle cx="548" cy="268" r="3.75" fill="#8e7f6b" />
-      </svg>
-    </figure>
-  )
-}
+      <div className="float-a absolute left-0 top-[30%] z-20 flex items-center gap-3 rounded-2xl bg-white/80 py-2.5 pl-2.5 pr-4 shadow-[0_18px_40px_-18px_rgb(22_34_56/0.4)] backdrop-blur-md sm:left-[-3%]">
+        <span className="grid size-9 place-items-center rounded-xl bg-navy/[0.08] text-navy">
+          <MapPin size={17} strokeWidth={1.85} aria-hidden />
+        </span>
+        <span className="leading-tight">
+          <span className="block text-[0.75rem] text-muted">Gujranwala, Pakistan</span>
+          <span className="block text-sm font-bold text-navy tabular-nums">{time} · UTC+5</span>
+        </span>
+      </div>
 
-/** Smooth horizon bridging Hero directly into the unified Selected Work canvas. */
-function HeroHorizon() {
-  return (
-    <div className="relative z-20 -mt-10 md:-mt-14" aria-hidden>
-      <svg viewBox="0 0 1440 84" preserveAspectRatio="none" className="block h-12 w-full md:h-[4.25rem]">
-        <path d="M 0 60 C 360 14, 780 14, 1120 44 C 1270 58, 1370 48, 1440 34 L 1440 84 L 0 84 Z" fill="#ebe7df" />
-        <path
-          d="M 0 60 C 360 14, 780 14, 1120 44 C 1270 58, 1370 48, 1440 34"
-          fill="none"
-          stroke="#dcd7cd"
-          strokeWidth="1.25"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
-    </div>
+      <div className="float-b absolute bottom-[14%] right-0 z-20 flex items-center gap-3 rounded-2xl bg-white/80 py-3 pl-3.5 pr-4 shadow-[0_18px_40px_-18px_rgb(22_34_56/0.4)] backdrop-blur-md sm:right-[-2%]">
+        <span className="relative flex size-2.5" aria-hidden>
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+          <span className="relative inline-flex size-2.5 rounded-full bg-emerald-500" />
+        </span>
+        <span className="leading-tight">
+          <span className="block text-sm font-bold text-navy">Open to Projects</span>
+          <span className="block text-[0.75rem] text-muted">Remote, Worldwide</span>
+        </span>
+      </div>
+    </figure>
   )
 }

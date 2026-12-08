@@ -45,3 +45,16 @@ export function useInViewOnce<T extends Element>(threshold = 0.35) {
   }, [threshold])
   return [ref, inView] as const
 }
+
+/** Live local time for a given IANA time zone (refreshes every 30s). */
+export function useLocalTime(timeZone = 'Asia/Karachi') {
+  const format = () =>
+    new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone }).format(new Date())
+  const [time, setTime] = useState(format)
+  useEffect(() => {
+    const id = window.setInterval(() => setTime(format()), 30_000)
+    return () => window.clearInterval(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timeZone])
+  return time
+}

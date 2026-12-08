@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
-import ProjectSection from '@/components/ProjectSection'
+import WorkShowcase from '@/components/WorkShowcase'
+import BackToTop from '@/components/BackToTop'
 import CaseStudyPage from '@/components/CaseStudyPage'
 import Process from '@/components/Process'
 import About from '@/components/About'
@@ -17,13 +18,35 @@ function readCaseSlug(): string | null {
 }
 
 export default function App() {
-  const [vccs, timesheet, worker] = projects
   const [caseSlug, setCaseSlug] = useState<string | null>(() => readCaseSlug())
 
   useEffect(() => {
     const onPopState = () => setCaseSlug(readCaseSlug())
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+
+  // Water ripple on every button press, originating from the pointer.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const onDown = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest<HTMLElement>(
+        '.btn-primary, .btn-outline, .btn-light, .btn-outline-light',
+      )
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const size = Math.max(r.width, r.height) * 2.2
+      const dot = document.createElement('span')
+      dot.className = 'ripple'
+      dot.style.width = dot.style.height = `${size}px`
+      dot.style.left = `${e.clientX - r.left - size / 2}px`
+      dot.style.top = `${e.clientY - r.top - size / 2}px`
+      el.appendChild(dot)
+      dot.addEventListener('animationend', () => dot.remove(), { once: true })
+    }
+    document.addEventListener('pointerdown', onDown)
+    return () => document.removeEventListener('pointerdown', onDown)
   }, [])
 
   const openCaseStudy = useCallback((slug: string) => {
@@ -63,7 +86,7 @@ export default function App() {
 
   return (
     <>
-      <Header onNavigateHome={navigateHome} />
+      <Header onNavigateHome={navigateHome} isCaseStudy={!!activeProject} />
       <main>
         {activeProject ? (
           <CaseStudyPage
@@ -75,23 +98,7 @@ export default function App() {
           <>
             <Hero />
 
-            {/* Unified, continuous Selected Work showcase — one cohesive canvas, zero section breaks */}
-            <section id="work" aria-labelledby="work-title" style={{ background: '#ebe7df' }}>
-              <div className="shell pb-6 pt-16 md:pb-10 md:pt-24">
-                <p className="t-eyebrow">Selected Work</p>
-                <h2 id="work-title" className="t-h2 mt-4">
-                  Selected Work
-                </h2>
-                <p className="t-lead mt-5 max-w-[38rem] text-slate">
-                  Three production systems across AI guidance, enterprise approvals, and public-sector workforce
-                  operations — built for real everyday use.
-                </p>
-              </div>
-
-              <ProjectSection project={vccs} side="left" isFirst onOpenCaseStudy={openCaseStudy} />
-              <ProjectSection project={timesheet} side="right" onOpenCaseStudy={openCaseStudy} />
-              <ProjectSection project={worker} side="left" onOpenCaseStudy={openCaseStudy} />
-            </section>
+            <WorkShowcase onOpenCaseStudy={openCaseStudy} />
 
             <Process />
             <About />
@@ -101,6 +108,7 @@ export default function App() {
         )}
       </main>
       <Footer onNavigateHome={navigateHome} />
+      <BackToTop />
     </>
   )
 }

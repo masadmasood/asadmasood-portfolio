@@ -1,17 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
-import { GraduationCap } from 'lucide-react'
+import { BriefcaseBusiness, GraduationCap } from 'lucide-react'
 import { education, experience } from '@/data'
+import Reveal from './Reveal'
 
 type Tab = 'experience' | 'education'
 
+const ACTIVE_DOT = 'border-navy bg-navy text-white shadow-[0_0_0_5px_rgb(22_34_56/0.1)]'
+const IDLE_DOT = 'border-line bg-surface text-muted'
+
 /**
- * Experience & Education with a smooth sliding tab switcher (Experience active by default)
- * and preserved scroll-activated checkpoints + progressive vertical rail.
+ * Experience & Education behind one tab control (Experience active by default).
+ * Both lists share one grid cell so switching crossfades in place — no height jump, no cut-off.
+ * Scroll-activated checkpoints and the progressive rail are preserved.
  */
 export default function Experience() {
   const [tab, setTab] = useState<Tab>('experience')
-  const [slideDir, setSlideDir] = useState<'left' | 'right'>('right')
-  const listRef = useRef<HTMLOListElement>(null)
+  const refs = { experience: useRef<HTMLOListElement>(null), education: useRef<HTMLOListElement>(null) }
   const [progress, setProgress] = useState(0)
   const [active, setActive] = useState(-1)
 
@@ -19,14 +23,13 @@ export default function Experience() {
     let raf = 0
     const update = () => {
       raf = 0
-      const list = listRef.current
+      const list = refs[tab].current
       if (!list) return
-      const mark = window.innerHeight * 0.55
+      const mark = window.innerHeight * 0.6
       const rect = list.getBoundingClientRect()
       setProgress(Math.min(1, Math.max(0, (mark - rect.top) / Math.max(rect.height, 1))))
-      const dots = list.querySelectorAll<HTMLElement>('[data-dot]')
       let a = -1
-      dots.forEach((d, i) => {
+      list.querySelectorAll<HTMLElement>('[data-dot]').forEach((d, i) => {
         if (d.getBoundingClientRect().top < mark) a = i
       })
       setActive(a)
@@ -42,156 +45,171 @@ export default function Experience() {
       window.removeEventListener('resize', onScroll)
       cancelAnimationFrame(raf)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab])
-
-  const switchTab = (next: Tab) => {
-    if (next === tab) return
-    setSlideDir(next === 'education' ? 'right' : 'left')
-    setTab(next)
-  }
 
   const onTabKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault()
-      switchTab(tab === 'experience' ? 'education' : 'experience')
+      const next = tab === 'experience' ? 'education' : 'experience'
+      setTab(next)
+      document.getElementById(`tab-${next}`)?.focus()
     }
   }
 
-  const slideClass = slideDir === 'right' ? 'tab-slide-right' : 'tab-slide-left'
+  const panelClass = (key: Tab) =>
+    `relative self-start [grid-area:1/1] transition-[opacity,transform,visibility] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${
+      tab === key ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-2 opacity-0'
+    }`
+
+  const Rail = () => (
+    <>
+      <span aria-hidden className="absolute bottom-3 left-[15px] top-3 w-px bg-line" />
+      <span
+        aria-hidden
+        className="absolute left-[15px] top-3 w-px origin-top bg-navy transition-[height] duration-200"
+        style={{ height: `calc(${progress * 100}% - 1.5rem)` }}
+      />
+    </>
+  )
 
   return (
     <section id="experience" aria-labelledby="exp-title" className="bg-canvas py-24 md:py-36">
       <div className="shell grid gap-12 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-4">
           <div className="md:sticky md:top-28">
-            <p className="t-eyebrow">Background</p>
-            <h2 id="exp-title" className="t-h2 mt-4">
-              {tab === 'experience' ? 'Experience' : 'Education'}
-            </h2>
-            <p className="t-lead mt-5 max-w-[22rem] text-slate">
-              {tab === 'experience'
-                ? 'From on-site UI engineering to owning production software for teams in New York and Vancouver.'
-                : 'Academic foundations in computer science and software engineering.'}
-            </p>
+            <Reveal>
+              <p className="t-eyebrow">Background</p>
+            </Reveal>
+            <Reveal delay={80}>
+              <h2 id="exp-title" className="t-h2 mt-4">
+                Experience &amp; Education
+              </h2>
+            </Reveal>
+            <Reveal delay={160}>
+              <p className="t-lead mt-5 max-w-[22rem] text-slate">
+                From on-site UI engineering to owning production software for teams in New York and Vancouver.
+              </p>
+            </Reveal>
 
-            {/* Smooth sliding segmented tab control */}
-            <div
-              role="tablist"
-              aria-label="Career background"
-              onKeyDown={onTabKeyDown}
-              className="relative mt-8 inline-grid grid-cols-2 rounded-full bg-stone p-1 shadow-[0_0_0_1px_oklch(0_0_0/0.06)]"
-            >
-              <span
-                aria-hidden
-                className={`pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-navy shadow-[0_2px_8px_-2px_rgb(22_34_56/0.35)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  tab === 'education' ? 'translate-x-full' : 'translate-x-0'
-                }`}
-              />
-              <button
-                id="tab-experience"
-                type="button"
-                role="tab"
-                aria-selected={tab === 'experience'}
-                aria-controls="panel-background"
-                tabIndex={tab === 'experience' ? 0 : -1}
-                onClick={() => switchTab('experience')}
-                className={`relative z-10 cursor-pointer rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200 ${
-                  tab === 'experience' ? 'text-white' : 'text-slate hover:text-navy'
-                }`}
+            <Reveal delay={240}>
+              <div
+                role="tablist"
+                aria-label="Career background"
+                onKeyDown={onTabKeyDown}
+                className="relative mt-8 inline-grid grid-cols-2 rounded-full bg-stone p-1"
               >
-                Experience
-              </button>
-              <button
-                id="tab-education"
-                type="button"
-                role="tab"
-                aria-selected={tab === 'education'}
-                aria-controls="panel-background"
-                tabIndex={tab === 'education' ? 0 : -1}
-                onClick={() => switchTab('education')}
-                className={`relative z-10 cursor-pointer rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200 ${
-                  tab === 'education' ? 'text-white' : 'text-slate hover:text-navy'
-                }`}
-              >
-                Education
-              </button>
-            </div>
+                <span
+                  aria-hidden
+                  className={`pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-navy shadow-[0_6px_16px_-6px_rgb(22_34_56/0.5)] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${
+                    tab === 'education' ? 'translate-x-full' : 'translate-x-0'
+                  }`}
+                />
+                {(['experience', 'education'] as Tab[]).map((key) => (
+                  <button
+                    key={key}
+                    id={`tab-${key}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={tab === key}
+                    aria-controls={`panel-${key}`}
+                    tabIndex={tab === key ? 0 : -1}
+                    onClick={() => setTab(key)}
+                    className={`relative z-10 inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300 ${
+                      tab === key ? 'text-white' : 'text-slate hover:text-navy'
+                    }`}
+                  >
+                    {key === 'experience' ? (
+                      <BriefcaseBusiness size={15} strokeWidth={1.85} aria-hidden />
+                    ) : (
+                      <GraduationCap size={15} strokeWidth={1.85} aria-hidden />
+                    )}
+                    {key === 'experience' ? 'Experience' : 'Education'}
+                  </button>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </div>
 
-        <div
-          id="panel-background"
-          role="tabpanel"
-          aria-labelledby={tab === 'experience' ? 'tab-experience' : 'tab-education'}
-          className="overflow-hidden md:col-span-7 md:col-start-6"
-        >
-          <ol key={tab} ref={listRef} className={`relative ${slideClass}`}>
-            <span aria-hidden className="absolute bottom-4 left-[7px] top-2 w-px bg-line" />
-            <span
-              aria-hidden
-              className="absolute left-[7px] top-2 w-px origin-top bg-navy transition-[height] duration-150"
-              style={{ height: `calc(${progress * 100}% - 1.5rem)` }}
-            />
+        {/* Both panels occupy the same cell; the cell keeps the taller height so nothing jumps */}
+        <div className="grid min-h-[28rem] md:col-span-7 md:col-start-6">
+          <ol
+            id="panel-experience"
+            role="tabpanel"
+            aria-labelledby="tab-experience"
+            aria-hidden={tab !== 'experience'}
+            ref={refs.experience}
+            className={panelClass('experience')}
+          >
+            {tab === 'experience' && <Rail />}
+            {experience.map((job, i) => {
+              const on = tab === 'experience' && i <= active
+              return (
+                <li key={job.org} className="relative pb-10 pl-12 last:pb-0">
+                  <span
+                    data-dot
+                    aria-hidden
+                    className={`absolute left-[8px] top-1.5 size-[15px] rounded-full border-2 transition-[background-color,border-color,box-shadow] duration-500 ${
+                      on ? ACTIVE_DOT : IDLE_DOT
+                    }`}
+                  />
+                  <p
+                    className={`text-[0.875rem] font-bold tabular-nums transition-colors duration-500 ${
+                      on ? 'text-accent' : 'text-muted'
+                    }`}
+                  >
+                    {job.period}
+                  </p>
+                  <h3 className="mt-1 text-[1.35rem] font-bold leading-tight tracking-[-0.024em] text-navy">{job.role}</h3>
+                  <p className="mt-0.5 font-medium text-navy/80">
+                    {job.org}
+                    <span className="font-normal text-muted"> · {job.place}</span>
+                  </p>
+                  <p className="mt-2 max-w-[36rem] t-small text-slate">{job.body}</p>
+                </li>
+              )
+            })}
+          </ol>
 
-            {tab === 'experience'
-              ? experience.map((job, i) => {
-                  const on = i <= active
-                  return (
-                    <li key={job.org} className="relative pb-14 pl-11 last:pb-0">
-                      <span
-                        data-dot
-                        aria-hidden
-                        className={`absolute left-0 top-2 size-[15px] rounded-full border-2 transition-[transform,background-color,border-color] duration-300 ease-out ${
-                          on ? 'scale-110 border-navy bg-navy' : 'border-line bg-canvas'
-                        }`}
-                      />
-                      <p
-                        className={`t-small font-medium tabular-nums transition-colors duration-300 ${
-                          on ? 'text-accent' : 'text-muted'
-                        }`}
-                      >
-                        {job.period}
-                      </p>
-                      <h3 className="mt-1.5 text-[1.4rem] font-bold leading-tight tracking-[-0.024em] text-navy">
-                        {job.role}
-                      </h3>
-                      <p className="mt-1 font-medium text-navy/85">
-                        {job.org}
-                        <span className="font-normal text-muted"> · {job.place}</span>
-                      </p>
-                      <p className="mt-3 max-w-[36rem] text-slate">{job.body}</p>
-                    </li>
-                  )
-                })
-              : education.map((item, j) => {
-                  const on = j <= active
-                  return (
-                    <li key={item.degree} className="relative pb-14 pl-12 last:pb-0">
-                      <span
-                        data-dot
-                        aria-hidden
-                        className={`absolute -left-[9px] top-1 grid size-8 place-items-center rounded-full border transition-[transform,background-color,border-color,color] duration-300 ease-out ${
-                          on ? 'scale-105 border-navy bg-navy text-white' : 'border-line bg-canvas text-muted'
-                        }`}
-                      >
-                        <GraduationCap size={15} strokeWidth={1.85} />
-                      </span>
-                      <p
-                        className={`t-small font-medium tabular-nums transition-colors duration-300 ${
-                          on ? 'text-accent' : 'text-muted'
-                        }`}
-                      >
-                        {item.period}
-                        <span className="text-muted"> · {item.status}</span>
-                      </p>
-                      <h3 className="mt-1.5 text-[1.4rem] font-bold leading-tight tracking-[-0.024em] text-navy">
-                        {item.degree}
-                      </h3>
-                      <p className="mt-1 font-medium text-navy/85">{item.school}</p>
-                      <p className="mt-3 max-w-[36rem] text-slate">{item.detail}</p>
-                    </li>
-                  )
-                })}
+          <ol
+            id="panel-education"
+            role="tabpanel"
+            aria-labelledby="tab-education"
+            aria-hidden={tab !== 'education'}
+            ref={refs.education}
+            className={panelClass('education')}
+          >
+            {tab === 'education' && <Rail />}
+            {education.map((item, j) => {
+              const on = tab === 'education' && j <= active
+              return (
+                <li key={item.degree} className="relative pb-12 pl-12 last:pb-0">
+                  <span
+                    data-dot
+                    aria-hidden
+                    className={`absolute left-0 top-0 grid size-8 place-items-center rounded-full border transition-[background-color,border-color,box-shadow,color] duration-500 ${
+                      on ? ACTIVE_DOT : IDLE_DOT
+                    }`}
+                  >
+                    <GraduationCap size={15} strokeWidth={1.85} />
+                  </span>
+                  <p
+                    className={`text-[0.875rem] font-bold tabular-nums transition-colors duration-500 ${
+                      on ? 'text-accent' : 'text-muted'
+                    }`}
+                  >
+                    {item.period}
+                    <span className="font-medium text-muted"> · {item.status}</span>
+                  </p>
+                  <h3 className="mt-1 text-[1.35rem] font-bold leading-tight tracking-[-0.024em] text-navy">
+                    {item.degree}
+                  </h3>
+                  <p className="mt-0.5 font-medium text-navy/80">{item.school}</p>
+                  <p className="mt-2 max-w-[36rem] t-small text-slate">{item.detail}</p>
+                </li>
+              )
+            })}
           </ol>
         </div>
       </div>

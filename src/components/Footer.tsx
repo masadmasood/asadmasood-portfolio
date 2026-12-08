@@ -1,7 +1,10 @@
 import { useState } from 'react'
-import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react'
+import { ArrowUpRight, Check, Copy } from 'lucide-react'
 import logoLight from '@/assets/logo-light.png'
 import { EMAIL, GITHUB, LINKEDIN } from '@/data'
+import { useLocalTime } from '@/hooks'
+import Reveal from './Reveal'
+import RollLabel from './RollLabel'
 
 function GithubIcon() {
   return (
@@ -25,143 +28,160 @@ const social = [
 ]
 
 const navLinks = [
-  { href: '#work', label: 'Work' },
-  { href: '#process', label: 'Process' },
-  { href: '#about', label: 'About' },
-  { href: '#experience', label: 'Experience' },
+  { id: 'work', label: 'Work' },
+  { id: 'process', label: 'Process' },
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
 ]
 
 type Props = {
   onNavigateHome: (sectionId?: string) => void
 }
 
-/** Unified CTA + Footer closing canvas — one cohesive dark midnight-navy experience. */
+/**
+ * CTA and footer as one composition: the CTA panel sits centred on the seam,
+ * its upper half over the page and its lower half inside the navy footer.
+ */
 export default function Footer({ onNavigateHome }: Props) {
   const [copied, setCopied] = useState(false)
+  const time = useLocalTime()
 
   const copyContact = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL)
       setCopied(true)
-      setTimeout(() => setCopied(false), 2200)
+      window.setTimeout(() => setCopied(false), 2200)
     } catch {
       window.location.href = `mailto:${EMAIL}`
     }
   }
 
-  const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, sectionId?: string) => {
+  const go = (e: React.MouseEvent<HTMLAnchorElement>, sectionId?: string) => {
     e.preventDefault()
     onNavigateHome(sectionId)
   }
 
   return (
-    <footer id="contact" aria-labelledby="cta-title" className="relative overflow-hidden bg-navy text-white">
-      {/* Subtle architectural orbital rings echoing the Hero */}
-      <svg
-        aria-hidden
-        viewBox="0 0 1440 720"
-        preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-      >
-        <circle cx="720" cy="270" r="360" fill="none" stroke="#ffffff" strokeOpacity="0.065" strokeWidth="1" />
-        <circle cx="720" cy="270" r="530" fill="none" stroke="#ffffff" strokeOpacity="0.04" strokeWidth="1" />
-        <circle cx="360" cy="270" r="3.5" fill="#8e7f6b" />
-        <circle cx="1080" cy="270" r="3.5" fill="#8e7f6b" />
-      </svg>
+    <>
+      {/* CTA panel straddling the page/footer seam */}
+      <div id="contact" className="relative z-10 bg-surface pt-8 md:pt-12">
+        <div className="shell">
+          <Reveal className="-mb-44 md:-mb-64">
+            <div className="group/cta relative overflow-hidden rounded-[2rem] bg-[linear-gradient(140deg,#33486f_0%,#283d63_50%,#22375b_100%)] ring-1 ring-inset ring-white/[0.08] px-6 py-16 text-center text-white shadow-[0_40px_80px_-30px_rgb(10_17_31/0.75)] sm:px-10 md:rounded-[2.5rem] md:py-20">
+              <svg
+                aria-hidden
+                viewBox="0 0 1200 520"
+                preserveAspectRatio="xMidYMid slice"
+                className="pointer-events-none absolute inset-0 h-full w-full transition-transform duration-[1600ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover/cta:scale-105"
+              >
+                <circle cx="600" cy="260" r="300" fill="none" stroke="#fff" strokeOpacity="0.08" />
+                <circle cx="600" cy="260" r="450" fill="none" stroke="#fff" strokeOpacity="0.05" />
+                <circle cx="300" cy="260" r="3.5" fill="#8e7f6b" />
+                <circle cx="900" cy="260" r="3.5" fill="#8e7f6b" />
+              </svg>
 
-      {/* Upper tier: Editorial CTA */}
-      <div className="shell relative pb-20 pt-28 text-center md:pb-24 md:pt-36">
-        <p className="inline-flex items-center gap-2.5 text-[0.8125rem] font-bold uppercase tracking-[0.11em] text-accent-soft">
-          <span aria-hidden className="size-2 rounded-full bg-emerald-400" />
-          <span>Available for Select Projects &amp; Roles</span>
-        </p>
+              <div className="relative">
+                <p className="inline-flex items-center gap-2.5 text-[0.8125rem] font-bold uppercase tracking-[0.11em] text-accent-soft">
+                  <span className="relative flex size-2" aria-hidden>
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                    <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+                  </span>
+                  Available for Select Projects &amp; Roles
+                </p>
+                <h2
+                  id="cta-title"
+                  className="mx-auto mt-6 max-w-[16ch] text-[clamp(2.2rem,4.4vw,4rem)] font-bold leading-[1.04] tracking-[-0.038em]"
+                >
+                  Let&apos;s Build Something People Actually Use.
+                </h2>
+                <p className="t-lead mx-auto mt-5 max-w-[32rem] text-white/72">
+                  Have a product, workflow, or engineering challenge in mind? Share a short brief and I&apos;ll reply
+                  personally.
+                </p>
 
-        <h2
-          id="cta-title"
-          className="mx-auto mt-6 max-w-[16ch] text-[clamp(2.35rem,4.6vw,4.25rem)] font-bold leading-[1.04] tracking-[-0.038em] text-white"
-        >
-          Let&apos;s build something people actually use.
-        </h2>
-
-        <p className="t-lead mx-auto mt-6 max-w-[34rem] text-white/72">
-          Have a product, workflow, or engineering challenge in mind? Share a short brief and I&apos;ll reply
-          personally.
-        </p>
-
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3.5">
-          <a href={`mailto:${EMAIL}`} className="btn-light group">
-            <span>Start a Project</span>
-            <ArrowUpRight
-              size={17}
-              strokeWidth={2}
-              aria-hidden
-              className="transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </a>
-
-          <button type="button" onClick={copyContact} className="btn-outline-light cursor-pointer">
-            <span className="relative inline-flex size-[17px] items-center justify-center" aria-hidden>
-              <Check
-                size={17}
-                strokeWidth={2}
-                className={`absolute transition-[opacity,filter,transform] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
-                  copied ? 'scale-100 opacity-100 blur-0' : 'scale-[0.25] opacity-0 blur-[4px]'
-                }`}
-              />
-              <Copy
-                size={16}
-                strokeWidth={1.85}
-                className={`transition-[opacity,filter,transform] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
-                  copied ? 'scale-[0.25] opacity-0 blur-[4px]' : 'scale-100 opacity-100 blur-0'
-                }`}
-              />
-            </span>
-            <span aria-live="polite">{copied ? 'Contact Copied' : 'Copy Contact'}</span>
-          </button>
+                <div className="mt-10 flex flex-wrap items-center justify-center gap-3.5">
+                  <a href={`mailto:${EMAIL}?subject=Project%20Inquiry`} className="btn-light group">
+                    <RollLabel>Start a Project</RollLabel>
+                    <ArrowUpRight
+                      size={17}
+                      strokeWidth={2}
+                      aria-hidden
+                      className="transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </a>
+                  <button type="button" onClick={copyContact} className="btn-outline-light group">
+                    <span className="relative inline-flex size-[17px] items-center justify-center" aria-hidden>
+                      <Check
+                        size={17}
+                        strokeWidth={2}
+                        className={`absolute transition-[opacity,filter,scale] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
+                          copied ? 'scale-100 opacity-100 blur-0' : 'scale-[0.25] opacity-0 blur-[4px]'
+                        }`}
+                      />
+                      <Copy
+                        size={16}
+                        strokeWidth={1.85}
+                        className={`transition-[opacity,filter,scale] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
+                          copied ? 'scale-[0.25] opacity-0 blur-[4px]' : 'scale-100 opacity-100 blur-0'
+                        }`}
+                      />
+                    </span>
+                    <span aria-live="polite">{copied ? 'Contact Copied' : 'Copy Contact'}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </div>
 
-      {/* Lower tier: Integrated Footer (AM logo only, clean links, social icons) */}
-      <div className="relative border-t border-white/10">
-        <div className="shell flex flex-col justify-between gap-10 py-14 md:flex-row md:items-center">
-          <div className="max-w-sm">
+      <footer className="bg-navy pt-60 text-white md:pt-[21rem]">
+        <div className="shell grid gap-12 pb-14 md:grid-cols-12 md:items-start md:gap-8">
+          <div className="md:col-span-5">
             <a
-              href="#top"
-              onClick={(e) => handleLink(e, 'top')}
-              aria-label="Asad Masood, back to top"
-              className="inline-block transition-opacity duration-150 hover:opacity-80"
+              href="/"
+              onClick={(e) => go(e, 'top')}
+              aria-label="Asad Masood, home"
+              className="inline-block transition-[opacity,transform] duration-300 hover:scale-[1.04] hover:opacity-85"
             >
               <img src={logoLight} alt="" className="h-10 w-auto" />
             </a>
-            <p className="mt-4 t-small text-white/65">
+            <p className="mt-5 max-w-[22rem] t-small text-white/65">
               Software &amp; Product Engineer — crafting clear interfaces and dependable systems.
             </p>
           </div>
 
-          <div className="flex flex-col gap-6 md:items-end">
-            <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-7 gap-y-2.5">
+          <nav aria-label="Footer" className="md:col-span-3">
+            <p className="text-[0.8125rem] font-medium text-white/45">Explore</p>
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
               {navLinks.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={(e) => handleLink(e, l.href.slice(1))}
-                  className="text-[0.9375rem] font-medium text-white/80 transition-colors duration-150 hover:text-white"
-                >
-                  {l.label}
-                </a>
+                <li key={l.id}>
+                  <a
+                    href={`/#${l.id}`}
+                    onClick={(e) => go(e, l.id)}
+                    className="group inline-block text-[0.9375rem] font-medium text-white/80 transition-colors duration-300 hover:text-white"
+                  >
+                    <RollLabel>{l.label}</RollLabel>
+                  </a>
+                </li>
               ))}
-              <a
-                href="https://asadmasood.com/resume"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-[0.9375rem] font-medium text-white/80 transition-colors duration-150 hover:text-white"
-              >
-                <span>Resume</span>
-                <ArrowUpRight size={14} strokeWidth={2} aria-hidden />
-              </a>
-            </nav>
+              <li>
+                <a
+                  href="https://asadmasood.com/resume"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex items-center gap-1 text-[0.9375rem] font-medium text-white/80 transition-colors duration-300 hover:text-white"
+                >
+                  <RollLabel>Resume</RollLabel>
+                  <ArrowUpRight size={14} strokeWidth={2} aria-hidden />
+                </a>
+              </li>
+            </ul>
+          </nav>
 
-            <div className="flex items-center gap-2.5">
+          <div className="md:col-span-4 md:justify-self-end">
+            <p className="text-[0.8125rem] font-medium text-white/45">Connect</p>
+            <div className="mt-4 flex items-center gap-2.5">
               {social.map(({ href, label, Icon }) => (
                 <a
                   key={label}
@@ -169,31 +189,24 @@ export default function Footer({ onNavigateHome }: Props) {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className="grid size-10 place-items-center rounded-full border border-white/15 bg-white/[0.05] text-white/85 transition-[background-color,color,border-color,transform] duration-150 ease-out hover:border-white hover:bg-white hover:text-navy active:scale-[0.96]"
+                  className="grid size-11 place-items-center rounded-full bg-white/[0.07] text-white/85 transition-[background-color,color,transform] duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-1 hover:bg-white hover:text-navy active:scale-[0.96]"
                 >
                   <Icon />
                 </a>
               ))}
             </div>
+            <p className="mt-5 t-small text-white/65 tabular-nums">
+              Gujranwala, Punjab, Pakistan
+              <br />
+              {time} local time · PKT (UTC+5)
+            </p>
           </div>
         </div>
-      </div>
 
-      <div className="relative border-t border-white/10">
-        <div className="shell flex flex-col gap-4 py-6 t-small text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Asad Masood · Gujranwala, Pakistan</p>
-          <a
-            href="#top"
-            onClick={(e) => handleLink(e, 'top')}
-            className="inline-flex items-center gap-2 font-medium text-white/80 transition-colors duration-150 hover:text-white"
-          >
-            <span>Back to top</span>
-            <span className="grid size-8 place-items-center rounded-full border border-white/15 bg-white/[0.05]">
-              <ArrowUp size={15} strokeWidth={1.85} aria-hidden />
-            </span>
-          </a>
+        <div className="shell pb-8">
+          <p className="t-small text-white/45">© 2026 Asad Masood. Designed and engineered end to end.</p>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   )
 }

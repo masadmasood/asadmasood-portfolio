@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import { projects, type Project } from '@/data'
+import RollLabel from './RollLabel'
 
 type Props = {
   project: Project
@@ -46,7 +47,7 @@ export default function CaseStudyPage({ project, onBackToWork, onSelectProject }
           <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
             {project.liveUrl && (
               <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn-primary group">
-                <span>Visit Live Site</span>
+                <RollLabel>Visit Live Site</RollLabel>
                 <ArrowUpRight
                   size={17}
                   strokeWidth={2}
@@ -56,7 +57,7 @@ export default function CaseStudyPage({ project, onBackToWork, onSelectProject }
               </a>
             )}
             <a href="#contact" className="btn-outline group">
-              <span>Start a Project</span>
+              <RollLabel>Start a Project</RollLabel>
               <ArrowUpRight
                 size={16}
                 strokeWidth={1.85}
@@ -68,7 +69,7 @@ export default function CaseStudyPage({ project, onBackToWork, onSelectProject }
         </div>
 
         {/* Metadata strip */}
-        <dl className="mt-12 grid gap-6 border-y border-line py-6 sm:grid-cols-3">
+        <dl className="mt-12 grid gap-6 rounded-[1.5rem] bg-stone/70 px-6 py-6 sm:grid-cols-3 sm:px-8">
           <div>
             <dt className="text-xs font-bold uppercase tracking-[0.09em] text-muted">Role</dt>
             <dd className="mt-1.5 font-medium text-navy">{project.role}</dd>
@@ -90,13 +91,13 @@ export default function CaseStudyPage({ project, onBackToWork, onSelectProject }
           <img
             src={project.image}
             alt={project.imageAlt}
-            className="mx-auto block w-full max-w-5xl rounded-2xl object-contain"
+            className="mx-auto block w-full max-w-5xl object-contain"
           />
         </div>
       </div>
 
       {/* Structured case-study chapters */}
-      <div className="shell divide-y divide-line py-16 md:py-24">
+      <div className="shell py-12 md:py-20">
         <Chapter label="Overview">
           <p className="t-lead text-navy/90">{project.caseStudy.overview}</p>
           <div className="mt-6">
@@ -138,7 +139,7 @@ export default function CaseStudyPage({ project, onBackToWork, onSelectProject }
 
         <Chapter label="Outcome & Reflections">
           <p className="t-lead text-navy/90">{project.caseStudy.outcome}</p>
-          <div className="mt-7 border-l-2 border-line pl-5">
+          <div className="mt-7 rounded-2xl bg-stone/70 px-5 py-4">
             <h3 className="text-sm font-bold uppercase tracking-[0.08em] text-muted">Limitations</h3>
             <p className="mt-1.5 t-small text-slate">{project.caseStudy.limitations}</p>
           </div>
@@ -155,7 +156,7 @@ export default function CaseStudyPage({ project, onBackToWork, onSelectProject }
       </div>
 
       {/* Next Case Study navigation */}
-      <div className="border-t border-line bg-surface py-16 md:py-20">
+      <div className="bg-surface pb-8 pt-16 md:pt-20">
         <div className="shell flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
           <div>
             <p className="t-eyebrow tabular-nums">Next Case Study · {nextProject.index}</p>
@@ -170,7 +171,7 @@ export default function CaseStudyPage({ project, onBackToWork, onSelectProject }
             }}
             className="btn-primary group self-start sm:self-center"
           >
-            <span>Read Next Case Study</span>
+            <RollLabel>Read Next Case Study</RollLabel>
             <ArrowRight
               size={17}
               strokeWidth={2}

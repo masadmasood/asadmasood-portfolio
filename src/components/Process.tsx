@@ -1,6 +1,7 @@
 import { Code2, Compass, Layers, Rocket } from 'lucide-react'
 import { process } from '@/data'
 import { useInViewOnce } from '@/hooks'
+import Reveal from './Reveal'
 
 const icons = [Compass, Layers, Code2, Rocket]
 
@@ -21,14 +22,20 @@ export default function Process() {
     <section id="process" aria-labelledby="process-title" className="bg-canvas py-24 md:py-36">
       <div className="shell">
         <div className="max-w-[38rem]">
-          <p className="t-eyebrow">My Process</p>
-          <h2 id="process-title" className="t-h2 mt-4">
-            From idea to a product people can use.
-          </h2>
-          <p className="t-lead mt-5 text-slate">
-            Four deliberate stages with single-person accountability — from framing the workflow to shipping reliably in
-            production.
-          </p>
+          <Reveal>
+            <p className="t-eyebrow">My Process</p>
+          </Reveal>
+          <Reveal delay={80}>
+            <h2 id="process-title" className="t-h2 mt-4">
+              From Idea to a Product People Can Use.
+            </h2>
+          </Reveal>
+          <Reveal delay={160}>
+            <p className="t-lead mt-5 text-slate">
+              Four deliberate stages with single-person accountability — from framing the workflow to shipping reliably
+              in production.
+            </p>
+          </Reveal>
         </div>
 
         <div ref={ref} className={drawn ? 'is-drawn' : ''}>
@@ -62,7 +69,7 @@ export default function Process() {
                     }}
                   >
                     <div className="grid size-16 place-items-center rounded-full bg-canvas p-1">
-                      <span className="grid size-full place-items-center rounded-full border border-navy/15 bg-navy/[0.11] text-navy">
+                      <span className="grid size-full place-items-center rounded-full border border-navy/15 bg-navy/[0.11] text-navy transition-[transform,background-color] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:scale-110 hover:bg-navy/[0.16]">
                         <Icon size={22} strokeWidth={1.8} aria-hidden />
                       </span>
                     </div>
