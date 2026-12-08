@@ -1,16 +1,10 @@
-import { Clock, Globe2, MapPin } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import logo from '@/assets/logo-navy.png'
 import portrait from '@/assets/portrait.webp'
-import { useLocalTime } from '@/hooks'
 import Reveal from './Reveal'
+import RollLabel from './RollLabel'
 
 export default function About() {
-  const time = useLocalTime()
-  const details = [
-    { icon: MapPin, label: 'Based In', value: 'Gujranwala, Punjab, Pakistan' },
-    { icon: Clock, label: 'Local Time', value: `${time} · PKT (UTC+5)` },
-    { icon: Globe2, label: 'Works With', value: 'Teams in the US, Canada & Pakistan' },
-  ]
-
   return (
     <section id="about" aria-labelledby="about-title" className="bg-surface py-24 md:py-36">
       <div className="shell grid items-center gap-14 md:grid-cols-12 md:gap-12 lg:gap-16">
@@ -55,20 +49,22 @@ export default function About() {
             </div>
           </Reveal>
 
+          {/* signature sign-off */}
           <Reveal delay={240}>
-            <dl className="mt-10 grid gap-6 sm:grid-cols-3">
-              {details.map(({ icon: Icon, label, value }) => (
-                <div key={label} className="flex items-start gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-navy/[0.08] text-navy">
-                    <Icon size={17} strokeWidth={1.85} aria-hidden />
-                  </span>
-                  <div>
-                    <dt className="text-[0.8125rem] font-medium text-muted">{label}</dt>
-                    <dd className="mt-0.5 text-[0.9375rem] font-bold leading-snug text-navy tabular-nums">{value}</dd>
-                  </div>
-                </div>
-              ))}
-            </dl>
+            <div className="mt-11 flex flex-wrap items-center gap-x-10 gap-y-6">
+              <div className="flex items-center gap-5">
+                <img src={logo} alt="" className="h-14 w-auto" />
+                <span aria-hidden className="h-12 w-px bg-navy/15" />
+                <span className="leading-tight">
+                  <span className="block text-lg font-bold tracking-[-0.02em] text-navy">Asad Masood</span>
+                  <span className="mt-1 block text-[0.9375rem] text-muted">Software &amp; Product Engineer, Gujranwala</span>
+                </span>
+              </div>
+              <a href="https://asadmasood.com/resume" target="_blank" rel="noreferrer" className="btn-outline group">
+                <RollLabel>View Resume</RollLabel>
+                <ArrowUpRight size={16} strokeWidth={1.85} aria-hidden />
+              </a>
+            </div>
           </Reveal>
         </div>
       </div>

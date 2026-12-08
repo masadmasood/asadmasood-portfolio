@@ -130,21 +130,21 @@
     position: absolute;
     z-index: -1;
     left: 50%;
-    top: 150%;
+    bottom: 150%;
     width: max(240%, 16rem);
     aspect-ratio: 1;
     border-radius: 42%;
     background: var(--liquid);
     translate: -50% 0;
     pointer-events: none;
-    transition: top 0.85s var(--ease-expo);
+    transition: bottom 0.9s var(--ease-expo);
     animation: liquid-spin 7s linear infinite;
   }
   .btn-primary:hover::before,
   .btn-outline:hover::before,
   .btn-light:hover::before,
   .btn-outline-light:hover::before {
-    top: -100%;
+    bottom: -100%;
   }
   .btn-primary:active,
   .btn-outline:active,
@@ -154,7 +154,7 @@
   }
 
   .btn-primary {
-    --liquid: #2d4877;
+    --liquid: #0a1220;
     background: var(--color-navy);
     color: #fff;
     box-shadow:
@@ -177,7 +177,7 @@
     border-color: var(--color-navy);
   }
   .btn-light {
-    --liquid: #e4dfd4;
+    --liquid: #e9e4da;
     background: #fff;
     color: var(--color-navy);
     font-weight: 600;

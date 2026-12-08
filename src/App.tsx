@@ -107,7 +107,7 @@ export default function App() {
           </>
         )}
       </main>
-      <Footer onNavigateHome={navigateHome} />
+      <Footer onNavigateHome={navigateHome} onOpenCaseStudy={openCaseStudy} />
       <BackToTop />
     </>
   )

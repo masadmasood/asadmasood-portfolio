@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react'
-import { projects, type Project } from '@/data'
+import { EMAIL, projects, type Project } from '@/data'
 import RollLabel from './RollLabel'
 
 type Props = {
@@ -56,7 +56,7 @@ export default function CaseStudyPage({ project, onBackToWork, onSelectProject }
                 />
               </a>
             )}
-            <a href="#contact" className="btn-outline group">
+            <a href={`mailto:${EMAIL}?subject=Project%20Inquiry`} className="btn-outline group">
               <RollLabel>Start a Project</RollLabel>
               <ArrowUpRight
                 size={16}

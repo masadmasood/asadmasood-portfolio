@@ -61,11 +61,16 @@ export default function Hero() {
 function PortraitStage({ time }: { time: string }) {
   return (
     <figure className="relative mx-auto aspect-[1/1.04] w-full max-w-[34rem] lg:max-w-[42rem]">
+      {/* deep navy arch with soft studio light behind the head */}
       <div
         aria-hidden
-        className="absolute inset-x-[8%] bottom-0 top-[12%] rounded-t-full bg-[linear-gradient(180deg,#f0ece5_0%,#e3ddd1_100%)]"
-      />
-      <div aria-hidden className="absolute left-1/2 top-[16%] size-[48%] -translate-x-1/2 rounded-full bg-white/70 blur-3xl" />
+        className="absolute inset-x-[8%] bottom-0 top-[13%] overflow-hidden rounded-t-full bg-[linear-gradient(180deg,#2a3f66_0%,#1d2f50_45%,#162238_100%)] shadow-[0_40px_80px_-40px_rgb(16_25_43/0.55)]"
+      >
+        <div className="absolute left-1/2 top-[6%] size-[78%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(155_177_209/0.42),transparent)]" />
+        <div className="absolute -bottom-[20%] left-1/2 h-[45%] w-[120%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(142_127_107/0.28),transparent)]" />
+      </div>
+      {/* soft warm halo outside the arch */}
+      <div aria-hidden className="absolute inset-x-[2%] bottom-0 top-[8%] -z-10 rounded-t-full bg-[radial-gradient(closest-side,#ece8df,transparent)]" />
 
       <img
         src={portrait}

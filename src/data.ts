@@ -1,6 +1,9 @@
 import vccsImg from '@/assets/vccs.webp'
 import timesheetImg from '@/assets/timesheet.webp'
 import workerImg from '@/assets/worker-connect.webp'
+import vccsFloat from '@/assets/vccs-float.webp'
+import timesheetFloat from '@/assets/timesheet-float.webp'
+import workerFloat from '@/assets/worker-connect-float.webp'
 
 export const EMAIL = 'muhammadasadmasood.work@gmail.com'
 export const LINKEDIN = 'https://www.linkedin.com/in/masadmasood/'
@@ -19,6 +22,7 @@ export type Project = {
   stack: string
   note: string
   image: string
+  floatImage: string
   imageAlt: string
   liveUrl?: string
   caseStudy: {
@@ -42,7 +46,7 @@ export const projects: Project[] = [
     name: 'VCCS',
     fullName: 'Virtual Career Counselling System',
     period: '2024 – 2025',
-    role: 'Independent Product · Sole Engineer',
+    role: 'Independent Product · End-to-End Build',
     statement: 'AI-powered career and degree guidance built end to end, from first idea to public launch.',
     summary:
       'Students complete an aptitude assessment and receive structured degree recommendations, career pathways, and a guided consultation dashboard.',
@@ -54,6 +58,7 @@ export const projects: Project[] = [
     stack: 'Next.js · FastAPI · MongoDB · NextAuth · Phi-4 · Tailwind CSS',
     note: 'Live at vccs.com.pk',
     image: vccsImg,
+    floatImage: vccsFloat,
     imageAlt: 'VCCS student dashboard showing a career report with ranked degree matches',
     liveUrl: 'https://vccs.com.pk',
     caseStudy: {
@@ -108,6 +113,7 @@ export const projects: Project[] = [
     stack: 'React · TypeScript · TanStack Table · React Hook Form · Node.js · Express · MySQL',
     note: 'One approval status drives every screen',
     image: timesheetImg,
+    floatImage: timesheetFloat,
     imageAlt: 'Timesheet approval table with an approval drawer open on the right',
     caseStudy: {
       overview:
@@ -161,6 +167,7 @@ export const projects: Project[] = [
     stack: 'React · TypeScript · Enterprise REST APIs · Role-Based Workflows',
     note: 'Zero disruption to live operations',
     image: workerImg,
+    floatImage: workerFloat,
     imageAlt: 'WorkerConnect case management screen with a worker profile and status stepper',
     caseStudy: {
       overview:
@@ -242,20 +249,6 @@ export const experience = [
     place: 'Vancouver, Remote',
     body: 'Owned delivery of the Timesheet ERP (multi-role dashboards, approvals, virtualized tables) and built interfaces for Artus AI.',
   },
-  {
-    period: '2024 – 2025',
-    role: 'Founder & Sole Engineer',
-    org: 'VCCS',
-    place: 'Independent Product',
-    body: 'Independently designed, engineered, and launched an AI-powered career counselling platform for students, live at vccs.com.pk.',
-  },
-  {
-    period: 'Aug 2024 – Feb 2025',
-    role: 'Frontend Developer',
-    org: 'Softlinks',
-    place: 'Islamabad, On-site',
-    body: 'Built responsive product UI from design specs across hotel management and business workflow modules with REST API integrations.',
-  },
 ]
 
 export const education = [
@@ -272,6 +265,13 @@ export const education = [
     period: 'Completed Sep 2025',
     status: 'Completed',
     detail: 'Core computer science foundations, completed while independently building and launching VCCS.',
+  },
+  {
+    degree: 'Diploma of Associate Engineering (DAE)',
+    school: 'Information Technology · Three-Year Diploma',
+    period: 'Completed 2021',
+    status: 'Completed',
+    detail: 'A three-year technical diploma in information technology — the hands-on foundation for everything that followed.',
   },
 ]
 
@@ -291,9 +291,5 @@ export const faqs = [
   {
     q: 'Do you take freelance or contract projects?',
     a: "Yes. I'm open to freelance projects, short-term contracts and full-time roles. A short email about the product and timeline is the best way to start.",
-  },
-  {
-    q: 'Can you join a project that already exists?',
-    a: 'Yes. At NYC OTI I joined a live legacy codebase, learned its patterns and shipped modules from the first sprint without disrupting users.',
   },
 ]
