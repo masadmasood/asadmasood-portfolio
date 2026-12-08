@@ -1,7 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, FileText } from 'lucide-react'
 import logo from '@/assets/logo-navy.png'
-import { EMAIL } from '@/data'
+import { EMAIL, GITHUB, LINKEDIN, RESUME } from '@/data'
+import { useLocalTime } from '@/hooks'
+import { lockScroll } from '@/lib/smoothScroll'
+import { GitHubIcon, LinkedInIcon } from './BrandIcons'
 import RollLabel from './RollLabel'
 
 const links = [
@@ -20,9 +23,9 @@ type Props = {
 const EASE = 'ease-[cubic-bezier(0.19,1,0.22,1)]'
 
 /**
- * Fixed navigation. At the top: logo, links, Let's Connect. On scroll the logo and button
- * glide away and the links float as a detached glass pill (on every screen size).
- * Only opacity/transform animate, on a separate glass layer, so the change stays buttery.
+ * Desktop: logo, links and Let's Connect at the top; on scroll the logo and button glide away
+ * and the links float as a detached glass pill.
+ * Mobile: a solid bar (logo + Menu) that opens a full-screen menu with staggered links.
  */
 export default function Header({ onNavigateHome, isCaseStudy }: Props) {
   const [open, setOpen] = useState(false)
@@ -30,6 +33,7 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
   const [activeId, setActiveId] = useState<string | null>('top')
   const [indicator, setIndicator] = useState({ left: 0, width: 0 })
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
+  const time = useLocalTime('Asia/Karachi')
 
   // Scroll state + deterministic scroll-spy: the active section is the last one whose top
   // has crossed 38% of the viewport height.
@@ -65,9 +69,18 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
     }
   }, [isCaseStudy])
 
+  // freeze the page behind the mobile menu; close it if the viewport grows to desktop
   useEffect(() => {
-    if (scrolled) setOpen(false)
-  }, [scrolled])
+    lockScroll(open)
+    if (!open) return
+    const mq = window.matchMedia('(min-width: 768px)')
+    const onChange = () => mq.matches && setOpen(false)
+    mq.addEventListener('change', onChange)
+    return () => {
+      mq.removeEventListener('change', onChange)
+      lockScroll(false)
+    }
+  }, [open])
 
   useLayoutEffect(() => {
     const measure = () => {
@@ -90,14 +103,25 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
 
   const go = (e: React.MouseEvent<HTMLAnchorElement>, sectionId?: string) => {
     e.preventDefault()
-    setOpen(false)
+    if (open) {
+      lockScroll(false)
+      setOpen(false)
+    }
     onNavigateHome(sectionId)
   }
 
-  const stepAside = scrolled ? 'pointer-events-none -translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
+  // desktop only: logo and CTA glide away once the pill takes over
+  const stepAside = scrolled ? 'md:pointer-events-none md:-translate-y-4 md:opacity-0' : 'md:translate-y-0 md:opacity-100'
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
+      {/* mobile: solid bar, never transparent */}
+      <span
+        aria-hidden
+        className={`absolute inset-0 bg-canvas transition-shadow duration-500 md:hidden ${
+          scrolled && !open ? 'shadow-[0_1px_0_rgb(22_34_56/0.06),0_14px_30px_-20px_rgb(22_34_56/0.35)]' : ''
+        }`}
+      />
       <nav aria-label="Main" className="shell relative flex h-[4.5rem] items-center justify-between md:h-20">
         <a
           href="/"
@@ -109,12 +133,10 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
         </a>
 
         {/* links: inline at the top on desktop, a detached floating pill once scrolled */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center pt-3.5 md:pt-4">
+        <div className="pointer-events-none absolute inset-x-0 top-0 hidden justify-center pt-4 md:flex">
           <div
-            className={`relative transition-[opacity,transform] duration-700 ${EASE} ${
-              scrolled
-                ? 'pointer-events-auto translate-y-1 opacity-100'
-                : 'max-md:-translate-y-3 max-md:opacity-0 md:pointer-events-auto'
+            className={`pointer-events-auto relative transition-[opacity,transform] duration-700 ${EASE} ${
+              scrolled ? 'translate-y-1' : ''
             }`}
           >
             <span
@@ -128,7 +150,7 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
                 aria-hidden
                 className={`pointer-events-none absolute bottom-1.5 top-1.5 rounded-full transition-[left,width,opacity,background-color] duration-700 ${EASE} ${
                   activeId ? 'opacity-100' : 'opacity-0'
-                } ${scrolled ? 'bg-navy shadow-[0_6px_14px_-6px_rgb(22_34_56/0.6)]' : 'bg-navy/[0.07]'}`}
+                } ${scrolled ? 'bg-navy shadow-[0_6px_14px_-6px_rgb(22_34_56/0.6)]' : 'bg-stone-deep/80'}`}
                 style={{ left: indicator.left, width: indicator.width }}
               />
               {links.map((l) => {
@@ -142,7 +164,7 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
                       href={l.id === 'top' ? '/' : `/#${l.id}`}
                       onClick={(e) => go(e, l.id)}
                       aria-current={active ? 'true' : undefined}
-                      className={`group relative flex h-8 items-center rounded-full px-2.5 pb-px text-[0.8125rem] font-medium transition-colors duration-500 sm:px-3.5 md:h-9 md:px-4 md:text-[0.9375rem] ${
+                      className={`group relative flex h-9 items-center rounded-full px-4 pb-px text-[0.9375rem] font-medium transition-colors duration-500 ${
                         active ? (scrolled ? 'text-white' : 'text-navy') : 'text-slate hover:text-navy'
                       }`}
                     >
@@ -156,7 +178,7 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
         </div>
 
         <div className={`flex items-center gap-3 transition-[opacity,transform] duration-700 ${EASE} ${stepAside}`}>
-          <a href={`mailto:${EMAIL}?subject=Let%27s%20Connect`} className="btn-primary group hidden h-11 sm:inline-flex">
+          <a href={`mailto:${EMAIL}?subject=Let%27s%20Connect`} className="btn-primary group hidden h-11 md:inline-flex">
             <RollLabel>Let&apos;s Connect</RollLabel>
             <ArrowUpRight
               size={16}
@@ -171,40 +193,107 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="grid size-11 place-items-center rounded-full bg-white/85 text-navy shadow-[0_8px_20px_-10px_rgb(22_34_56/0.35),0_0_0_1px_rgb(22_34_56/0.08)] md:hidden"
+            className="group inline-flex h-11 items-center gap-3 rounded-full bg-navy pl-4 pr-3.5 text-[0.875rem] font-medium text-white shadow-[0_10px_24px_-12px_rgb(22_34_56/0.6)] transition-transform duration-150 active:scale-[0.96] md:hidden"
           >
-            {open ? <X size={20} strokeWidth={1.8} aria-hidden /> : <Menu size={20} strokeWidth={1.8} aria-hidden />}
+            <span className="relative block h-[1.3em] overflow-hidden leading-[1.3]">
+              <span className={`block transition-transform duration-500 ${EASE} ${open ? '-translate-y-full' : ''}`}>Menu</span>
+              <span className={`absolute inset-x-0 top-full block transition-transform duration-500 ${EASE} ${open ? '-translate-y-full' : ''}`}>
+                Close
+              </span>
+            </span>
+            <span aria-hidden className="relative block h-3 w-[18px]">
+              <span
+                className={`absolute left-0 h-[1.5px] w-full rounded-full bg-current transition-transform duration-500 ${EASE} ${
+                  open ? 'top-[5px] rotate-45' : 'top-[2px]'
+                }`}
+              />
+              <span
+                className={`absolute left-0 h-[1.5px] rounded-full bg-current transition-[transform,width] duration-500 ${EASE} ${
+                  open ? 'top-[5px] w-full -rotate-45' : 'top-[8px] w-[12px]'
+                }`}
+              />
+            </span>
           </button>
         </div>
       </nav>
 
-      {/* mobile menu (top of page only — once scrolled the pill takes over) */}
+      {/* mobile: full-screen menu under the bar */}
       <div
         id="mobile-menu"
-        className={`mx-4 overflow-hidden rounded-3xl bg-white/90 shadow-[0_24px_50px_-24px_rgb(22_34_56/0.4)] backdrop-blur-xl transition-[opacity,transform] duration-500 md:hidden ${EASE} ${
-          open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'
+        data-lenis-prevent
+        aria-hidden={!open}
+        className={`fixed inset-x-0 bottom-0 top-[4.5rem] flex flex-col overflow-y-auto bg-canvas transition-[opacity,visibility] duration-500 md:hidden ${EASE} ${
+          open ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >
-        <ul className="p-2">
-          {links.map((l) => (
-            <li key={l.id}>
-              <a
-                href={l.id === 'top' ? '/' : `/#${l.id}`}
-                onClick={(e) => go(e, l.id)}
-                className={`block rounded-2xl px-4 py-3 text-lg font-medium ${
-                  activeId === l.id ? 'bg-navy text-white' : 'text-navy'
-                }`}
+        <ul className="shell flex flex-col gap-1 pt-6">
+          {links.map((l, i) => {
+            const active = activeId === l.id
+            return (
+              <li
+                key={l.id}
+                className={`transition-[opacity,transform] duration-700 ${EASE} ${open ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
+                style={{ transitionDelay: open ? `${80 + i * 50}ms` : '0ms' }}
               >
-                {l.label}
-              </a>
-            </li>
-          ))}
+                <a
+                  href={l.id === 'top' ? '/' : `/#${l.id}`}
+                  onClick={(e) => go(e, l.id)}
+                  tabIndex={open ? 0 : -1}
+                  aria-current={active ? 'true' : undefined}
+                  className={`-mx-3 flex items-center gap-4 rounded-2xl px-3 py-3 transition-colors duration-300 active:bg-stone ${
+                    active ? 'bg-stone' : ''
+                  }`}
+                >
+                  <span className="w-6 text-[0.75rem] font-bold tabular-nums text-muted">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-[2rem] font-bold leading-tight tracking-[-0.035em] text-navy">{l.label}</span>
+                  {active && <span aria-hidden className="ml-auto size-2 rounded-full bg-bronze" />}
+                </a>
+              </li>
+            )
+          })}
         </ul>
-        <div className="p-2 pt-0">
-          <a href={`mailto:${EMAIL}?subject=Let%27s%20Connect`} className="btn-primary group w-full justify-center">
+
+        <div
+          className={`shell mt-auto pb-8 pt-10 transition-[opacity,transform] duration-700 ${EASE} ${
+            open ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+          }`}
+          style={{ transitionDelay: open ? '360ms' : '0ms' }}
+        >
+          <p className="t-eyebrow">Get in Touch</p>
+          <a
+            href={`mailto:${EMAIL}?subject=Let%27s%20Connect`}
+            tabIndex={open ? 0 : -1}
+            className="btn-primary group mt-5 w-full justify-center"
+          >
             <RollLabel>Let&apos;s Connect</RollLabel>
             <ArrowUpRight size={17} strokeWidth={2} aria-hidden />
           </a>
+          <div className="mt-6 flex items-center justify-between">
+            <div className="flex gap-2">
+              {[
+                { href: LINKEDIN, label: 'LinkedIn', icon: <LinkedInIcon size={17} /> },
+                { href: GITHUB, label: 'GitHub', icon: <GitHubIcon size={17} /> },
+                { href: RESUME, label: 'Resume', icon: <FileText size={17} strokeWidth={1.85} aria-hidden /> },
+              ].map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={s.label}
+                  tabIndex={open ? 0 : -1}
+                  className="grid size-11 place-items-center rounded-full bg-stone text-navy transition-colors duration-300 active:bg-stone-deep"
+                >
+                  {s.icon}
+                </a>
+              ))}
+            </div>
+            <p className="text-right text-[0.8125rem] leading-snug text-muted tabular-nums">
+              Gujranwala, Pakistan
+              <br />
+              <span className="font-medium text-navy">{time} PKT</span>
+            </p>
+          </div>
         </div>
       </div>
     </header>

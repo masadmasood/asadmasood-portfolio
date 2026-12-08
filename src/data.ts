@@ -8,6 +8,7 @@ import workerFloat from '@/assets/worker-connect-float.webp'
 export const EMAIL = 'muhammadasadmasood.work@gmail.com'
 export const LINKEDIN = 'https://www.linkedin.com/in/masadmasood/'
 export const GITHUB = 'https://github.com/masadmasood'
+export const RESUME = 'https://asadmasood.com/resume'
 
 export type Project = {
   id: string

@@ -6,6 +6,8 @@ import Reveal from './Reveal'
 import SplitText from './SplitText'
 
 const icons = [Compass, Layers, Code2, Rocket]
+// Title Case step names, rendered from here so they always read correctly.
+const STEP_TITLES = ['Understand', 'Prototype', 'Build', 'Deliver']
 
 // Desktop: smooth wave alternating up → down → up, from checkpoint 01 to checkpoint 04.
 const D_PATH = 'M 150 120 C 225 10, 375 10, 450 120 S 675 230, 750 120 S 975 10, 1050 120'
@@ -23,15 +25,19 @@ export default function Process() {
     onMouseEnter: () => setHovered(i),
     onMouseLeave: () => setHovered(null),
   })
-  const lift = (i: number) =>
-    `transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${hovered === i ? 'scale-[1.06]' : 'scale-100'}`
+  // Hover only changes colour: no scaling of text, so nothing shimmers or trembles.
+  const iconState = (i: number) =>
+    hovered === i
+      ? 'bg-navy text-white shadow-[0_18px_34px_-14px_rgb(22_34_56/0.6),0_0_0_1px_rgb(22_34_56/0.9)]'
+      : 'bg-surface text-navy shadow-[0_16px_32px_-14px_rgb(22_34_56/0.45),0_0_0_1px_rgb(22_34_56/0.06)]'
+  const bodyState = (i: number) => (hovered === i ? 'text-navy' : 'text-slate')
 
   const renderNode = (i: number, big: boolean) => {
     const Icon = icons[i]
     return (
       <span {...hoverProps(i)} className={`grid place-items-center rounded-full bg-canvas ${big ? 'size-[4.5rem]' : 'size-12'}`}>
         <span
-          className={`grid place-items-center rounded-full bg-surface text-navy shadow-[0_16px_32px_-14px_rgb(22_34_56/0.45),0_0_0_1px_rgb(22_34_56/0.06)] ${lift(i)} ${
+          className={`grid place-items-center rounded-full transition-[background-color,color,box-shadow] duration-300 ease-out ${iconState(i)} ${
             big ? 'size-[3.75rem]' : 'size-10'
           }`}
         >
@@ -87,9 +93,21 @@ export default function Process() {
             <ol className="grid grid-cols-4 gap-6">
               {process.map((s, i) => (
                 <li key={s.title} {...hoverProps(i)} className="px-3 text-center">
-                  <div className={`origin-top ${lift(i)}`}>
-                    <h3 className="text-[1.625rem] font-bold leading-tight tracking-[-0.03em] text-navy">{s.title}</h3>
-                    <p className="t-small mx-auto mt-2.5 max-w-[16rem] text-slate">{s.body}</p>
+                  <div className="step-mask">
+                    <h3
+                      className="step-rise text-[1.625rem] font-bold leading-tight tracking-[-0.03em] text-navy"
+                      style={{ transitionDelay: `${380 + i * 380}ms` }}
+                    >
+                      {STEP_TITLES[i]}
+                    </h3>
+                  </div>
+                  <div className="step-mask mt-2.5">
+                    <p
+                      className={`step-rise t-small mx-auto max-w-[16rem] ${bodyState(i)}`}
+                      style={{ transitionDelay: `${460 + i * 380}ms, 0ms` }}
+                    >
+                      {s.body}
+                    </p>
                   </div>
                 </li>
               ))}
@@ -130,9 +148,21 @@ export default function Process() {
                   className="absolute left-[6.5rem] right-0 -translate-y-1/2"
                   style={{ top: `${(M_NODES[i] / M_HEIGHT) * 100}%` }}
                 >
-                  <div className={`origin-left ${lift(i)}`}>
-                    <h3 className="text-[1.375rem] font-bold tracking-[-0.025em] text-navy">{s.title}</h3>
-                    <p className="t-small mt-1 text-slate">{s.body}</p>
+                  <div className="step-mask">
+                    <h3
+                      className="step-rise text-[1.375rem] font-bold tracking-[-0.025em] text-navy"
+                      style={{ transitionDelay: `${340 + i * 320}ms` }}
+                    >
+                      {STEP_TITLES[i]}
+                    </h3>
+                  </div>
+                  <div className="step-mask mt-1">
+                    <p
+                      className={`step-rise t-small ${bodyState(i)}`}
+                      style={{ transitionDelay: `${420 + i * 320}ms, 0ms` }}
+                    >
+                      {s.body}
+                    </p>
                   </div>
                 </li>
               ))}

@@ -32,7 +32,7 @@ export default function Faq() {
           {faqs.map((f, i) => (
             <Reveal key={f.q}>
               <div
-                className={`relative grid grid-cols-[2.75rem_1fr] py-9 md:grid-cols-[3.5rem_1fr] md:py-11 ${
+                className={`relative grid grid-cols-[2.75rem_1fr] py-6 md:grid-cols-[3.5rem_1fr] md:py-7 ${
                   i < faqs.length - 1 ? 'border-b border-line' : ''
                 } ${i === 0 ? 'pt-0 md:pt-0' : ''}`}
               >
@@ -43,7 +43,7 @@ export default function Faq() {
                 <dt className="text-[1.375rem] font-bold leading-snug tracking-[-0.024em] text-navy md:text-[1.5rem]">
                   {f.q}
                 </dt>
-                <dd className="t-lead mt-3 max-w-[34rem] text-slate">{f.a}</dd>
+                <dd className="t-lead mt-2 max-w-[34rem] text-slate">{f.a}</dd>
                 </div>
               </div>
             </Reveal>
