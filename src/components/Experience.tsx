@@ -6,6 +6,13 @@ import SplitText from './SplitText'
 
 type Tab = 'experience' | 'education'
 
+const INTRO: Record<Tab, string> = {
+  experience:
+    'Remote engineering for teams in New York, Vancouver and beyond, from shipping production modules to owning full products.',
+  education:
+    'A computer science foundation built step by step, now deepened with a Master\'s in Software Engineering.',
+}
+
 const ACTIVE_DOT = 'border-navy bg-navy text-white shadow-[0_0_0_6px_rgb(22_34_56/0.09),0_10px_22px_-8px_rgb(22_34_56/0.55)]'
 const DOT_CENTER = 22 // size-11 dot → 44px / 2
 const IDLE_DOT = 'border-line bg-surface text-muted shadow-[0_6px_14px_-8px_rgb(22_34_56/0.25)]'
@@ -87,7 +94,7 @@ export default function Experience() {
   )
 
   return (
-    <section id="experience" aria-labelledby="exp-title" className="bg-canvas py-24 md:py-36">
+    <section id="experience" aria-labelledby="exp-title" className="relative z-10 bg-canvas py-24 md:py-36">
       <div className="shell grid gap-12 md:grid-cols-12 md:gap-0">
         <div className="md:col-span-5 md:pr-10">
           <div className="md:sticky md:top-28">
@@ -96,9 +103,20 @@ export default function Experience() {
             </Reveal>
             <SplitText id="exp-title" text="Experience & Education" className="t-h2 mt-4" />
             <Reveal delay={160}>
-              <p className="t-lead mt-5 max-w-[22rem] text-slate">
-                From on-site UI engineering to owning production software for teams in New York and Vancouver.
-              </p>
+              {/* the intro line changes with the tab, crossfading in place */}
+              <div className="mt-5 grid max-w-[24rem]">
+                {(['experience', 'education'] as Tab[]).map((key) => (
+                  <p
+                    key={key}
+                    aria-hidden={tab !== key}
+                    className={`t-lead text-slate [grid-area:1/1] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${
+                      tab === key ? 'translate-y-0 opacity-100' : 'translate-y-1.5 opacity-0'
+                    }`}
+                  >
+                    {INTRO[key]}
+                  </p>
+                ))}
+              </div>
             </Reveal>
 
             <Reveal delay={240}>
@@ -108,11 +126,15 @@ export default function Experience() {
                 onKeyDown={onTabKeyDown}
                 className="relative mt-8 inline-grid grid-cols-2 rounded-full bg-stone p-1"
               >
+                {/* the pill drags across: its leading edge moves first, the trailing edge catches up */}
                 <span
                   aria-hidden
-                  className={`pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-navy shadow-[0_6px_16px_-6px_rgb(22_34_56/0.5)] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${
-                    tab === 'education' ? 'translate-x-full' : 'translate-x-0'
-                  }`}
+                  className="pointer-events-none absolute inset-y-1 rounded-full bg-navy shadow-[0_6px_16px_-6px_rgb(22_34_56/0.5)] transition-[left,right] ease-[cubic-bezier(0.65,0,0.35,1)]"
+                  style={
+                    tab === 'education'
+                      ? { left: '50%', right: 4, transitionDuration: '520ms, 380ms', transitionDelay: '110ms, 0ms' }
+                      : { left: 4, right: '50%', transitionDuration: '380ms, 520ms', transitionDelay: '0ms, 110ms' }
+                  }
                 />
                 {(['experience', 'education'] as Tab[]).map((key) => (
                   <button

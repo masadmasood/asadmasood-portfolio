@@ -9,12 +9,15 @@ export const EMAIL = 'muhammadasadmasood.work@gmail.com'
 export const LINKEDIN = 'https://www.linkedin.com/in/masadmasood/'
 export const GITHUB = 'https://github.com/masadmasood'
 export const RESUME = 'https://asadmasood.com/resume'
+export const WHATSAPP = 'https://wa.me/923304623227'
 
 export type Project = {
   id: string
   index: string
   name: string
   fullName: string
+  /** Three short outcomes shown on the homepage scene. */
+  points: string[]
   client: string
   sector: string
   start: string
@@ -51,6 +54,11 @@ export const projects: Project[] = [
     index: '01',
     name: 'VCCS',
     fullName: 'Virtual Career Counselling System',
+    points: [
+      'Designed and engineered the full product, end to end',
+      'Fine-tuned Phi-4 for personalised career guidance',
+      'Launched live for students at vccs.com.pk',
+    ],
     client: 'My Own Product',
     sector: 'EdTech Startup',
     start: '2024',
@@ -111,6 +119,11 @@ export const projects: Project[] = [
     index: '02',
     name: 'Timesheet',
     fullName: 'Multi-Role Timesheet & Approval ERP',
+    points: [
+      'Removed large-table lag with virtualization',
+      'One source of truth for every approval status',
+      'Shipped Express REST endpoints that unblocked sprints',
+    ],
     client: 'MindsTek AI',
     sector: 'Enterprise SaaS',
     start: 'Sep 2025',
@@ -170,6 +183,11 @@ export const projects: Project[] = [
     index: '03',
     name: 'Worker Connect',
     fullName: 'NYC Government Workforce Platform',
+    points: [
+      'Shipped production React modules from sprint one',
+      'Reverse-engineered legacy patterns to prevent regressions',
+      'Made role-based coordinator screens predictable',
+    ],
     client: 'NYC OTI',
     sector: 'Government Sector',
     start: 'Feb 2026',

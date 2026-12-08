@@ -67,7 +67,7 @@ export default function WorkShowcase({ onOpenCaseStudy }: Props) {
   }, [])
 
   return (
-    <section id="work" aria-labelledby="work-title" className="relative bg-surface pt-24 md:pt-32">
+    <section id="work" aria-labelledby="work-title" className="relative z-10 bg-surface pt-24 shadow-[0_-40px_80px_-40px_rgb(22_34_56/0.28)] md:pt-32">
       <div className="shell">
         <Reveal>
           <p className="t-eyebrow">Selected Work</p>
@@ -117,17 +117,17 @@ function Scene({
   onOpenCaseStudy: (slug: string) => void
 }) {
   const NoteIcon = noteIcons[project.id as keyof typeof noteIcons] ?? Globe
-  const builtFor = project.client === 'My Own Product' ? 'My Own Product' : `Built for ${project.client}`
+  const builtFor = project.client === 'My Own Product' ? 'My own product' : `Built for ${project.client}`
 
   return (
-    <div className="shell relative grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+    <div className="shell relative grid items-center gap-10 lg:grid-cols-12 lg:gap-6">
       {/* 7 columns of content */}
-      <div className={`relative z-10 isolate lg:col-span-7 ${imageLeft ? 'lg:order-2 lg:pl-14' : 'lg:pr-12'}`}>
+      <div className={`relative z-10 isolate lg:col-span-7 ${imageLeft ? 'lg:order-2 lg:pl-6' : 'lg:pr-2'}`}>
         {/* oversized index, always above the text */}
         <span
           aria-hidden
           className={`pointer-events-none absolute -top-[0.62em] -z-10 select-none text-[clamp(6.5rem,11vw,10.5rem)] font-bold leading-none tracking-[-0.07em] text-navy/[0.05] tabular-nums left-0 ${
-            imageLeft ? 'lg:left-14' : ''
+            imageLeft ? 'lg:left-6' : ''
           }`}
         >
           {project.index}
@@ -147,35 +147,45 @@ function Scene({
         />
 
         <Reveal delay={120}>
-          <p className="mt-3 text-[1.0625rem] font-medium text-navy/65">{builtFor}</p>
-          <p className="mt-6 max-w-[33rem] text-[1.1875rem] font-medium leading-[1.55] text-navy/90 [text-wrap:pretty]">
+          <p className="mt-3 text-[1.0625rem] font-medium text-navy/70">
+            {project.fullName}
+            <span className="text-muted"> · {builtFor}</span>
+          </p>
+          <p className="mt-6 max-w-[34rem] text-[1.1875rem] font-medium leading-[1.55] text-navy/90 [text-wrap:pretty]">
             {project.statement}
           </p>
+          <ul className="mt-5 max-w-[34rem] space-y-2">
+            {project.points.map((point) => (
+              <li key={point} className="flex items-baseline gap-3 text-[0.9375rem] leading-relaxed text-slate">
+                <span aria-hidden className="relative -top-[0.2em] h-px w-3.5 shrink-0 bg-bronze" />
+                {point}
+              </li>
+            ))}
+          </ul>
         </Reveal>
 
         <Reveal delay={200}>
-          <dl className="mt-8 grid max-w-[33rem] grid-cols-[1fr_auto] gap-x-10 gap-y-6">
-            <div>
+          <dl className="mt-8 grid max-w-[34rem] grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-[auto_1fr_auto]">
+            <div className="col-span-2 sm:col-span-1">
               <dt className="text-[0.8125rem] font-medium text-muted">Role</dt>
-              <dd className="mt-1 text-[1rem] font-bold leading-snug text-navy">{project.role}</dd>
+              <dd className="mt-1 text-[0.9375rem] font-bold leading-snug text-navy">{project.role}</dd>
+            </div>
+            <div>
+              <dt className="text-[0.8125rem] font-medium text-muted">Timeline</dt>
+              <dd className="mt-1 flex items-center gap-2.5 text-[0.9375rem] font-bold text-navy tabular-nums">
+                <span className="whitespace-nowrap">{project.start}</span>
+                <span aria-hidden className="relative h-px w-6 shrink-0 bg-accent/60 sm:w-8">
+                  <span className="absolute -left-0.5 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-accent" />
+                  <span className="absolute -right-0.5 top-1/2 size-1.5 -translate-y-1/2 rounded-full border border-accent bg-surface" />
+                </span>
+                <span className="whitespace-nowrap">{project.end}</span>
+              </dd>
             </div>
             <div>
               <dt className="text-[0.8125rem] font-medium text-muted">Duration</dt>
-              <dd className="mt-1 text-[1rem] font-bold leading-snug text-accent">{project.duration}</dd>
+              <dd className="mt-1 whitespace-nowrap text-[0.9375rem] font-bold text-accent">{project.duration}</dd>
             </div>
-            <div className="col-span-2">
-              <dt className="text-[0.8125rem] font-medium text-muted">Timeline</dt>
-              <dd className="mt-2.5 flex items-center gap-4 text-[0.9375rem] font-bold text-navy tabular-nums">
-                <span>{project.start}</span>
-                <span aria-hidden className="relative h-px w-full max-w-[9rem] flex-1 bg-navy/12">
-                  <span className="absolute inset-y-0 left-0 w-full origin-left bg-accent/70" />
-                  <span className="absolute left-0 top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent ring-4 ring-accent/10" />
-                  <span className="absolute right-0 top-1/2 size-2 -translate-y-1/2 translate-x-1/2 rounded-full border-2 border-accent bg-surface" />
-                </span>
-                <span>{project.end}</span>
-              </dd>
-            </div>
-            <div className="col-span-2">
+            <div className="col-span-2 sm:col-span-3">
               <dt className="text-[0.8125rem] font-medium text-muted">Built With</dt>
               <dd className="mt-1 text-[0.9375rem] font-medium leading-snug text-navy/85">{project.stack}</dd>
             </div>
@@ -183,7 +193,7 @@ function Scene({
         </Reveal>
 
         <Reveal delay={260}>
-          <div className="mt-10 flex flex-wrap items-center gap-3">
+          <div className="mt-9 flex flex-wrap items-center gap-3">
             <a
               href={`/work/${project.id}`}
               onClick={(e) => {

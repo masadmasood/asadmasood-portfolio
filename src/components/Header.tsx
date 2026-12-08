@@ -150,7 +150,7 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
                 aria-hidden
                 className={`pointer-events-none absolute bottom-1.5 top-1.5 rounded-full transition-[left,width,opacity,background-color] duration-700 ${EASE} ${
                   activeId ? 'opacity-100' : 'opacity-0'
-                } ${scrolled ? 'bg-navy shadow-[0_6px_14px_-6px_rgb(22_34_56/0.6)]' : 'bg-stone-deep/80'}`}
+                } bg-navy shadow-[0_6px_14px_-6px_rgb(22_34_56/0.6)]`}
                 style={{ left: indicator.left, width: indicator.width }}
               />
               {links.map((l) => {
@@ -165,7 +165,7 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
                       onClick={(e) => go(e, l.id)}
                       aria-current={active ? 'true' : undefined}
                       className={`group relative flex h-9 items-center rounded-full px-4 pb-px text-[0.9375rem] font-medium transition-colors duration-500 ${
-                        active ? (scrolled ? 'text-white' : 'text-navy') : 'text-slate hover:text-navy'
+                        active ? 'text-white' : 'text-slate hover:text-navy'
                       }`}
                     >
                       <RollLabel>{l.label}</RollLabel>

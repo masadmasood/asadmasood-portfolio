@@ -6,6 +6,7 @@ import Intro from '@/components/Intro'
 import CaseStudyPage from '@/components/CaseStudyPage'
 import Process from '@/components/Process'
 import About from '@/components/About'
+import Pinned from '@/components/Pinned'
 import Experience from '@/components/Experience'
 import Footer from '@/components/Footer'
 import Faq from '@/components/Faq'
@@ -84,11 +85,14 @@ export default function App() {
           />
         ) : (
           <>
-            <Hero ready={heroReady} />
-
+            <Pinned>
+              <Hero ready={heroReady} />
+            </Pinned>
             <WorkShowcase onOpenCaseStudy={openCaseStudy} />
 
-            <Process />
+            <Pinned>
+              <Process />
+            </Pinned>
             <About />
             <Experience />
             <Faq />

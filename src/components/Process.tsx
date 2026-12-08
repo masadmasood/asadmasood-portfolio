@@ -31,11 +31,17 @@ export default function Process() {
       ? 'bg-navy text-white shadow-[0_18px_34px_-14px_rgb(22_34_56/0.6),0_0_0_1px_rgb(22_34_56/0.9)]'
       : 'bg-surface text-navy shadow-[0_16px_32px_-14px_rgb(22_34_56/0.45),0_0_0_1px_rgb(22_34_56/0.06)]'
   const bodyState = (i: number) => (hovered === i ? 'text-navy' : 'text-slate')
+  // the hovered step stays in focus while the others step back
+  const focusState = (i: number) =>
+    `transition-opacity duration-300 ease-out ${hovered !== null && hovered !== i ? 'opacity-35' : 'opacity-100'}`
 
   const renderNode = (i: number, big: boolean) => {
     const Icon = icons[i]
     return (
-      <span {...hoverProps(i)} className={`grid place-items-center rounded-full bg-canvas ${big ? 'size-[4.5rem]' : 'size-12'}`}>
+      <span
+        {...hoverProps(i)}
+        className={`grid place-items-center rounded-full bg-canvas ${focusState(i)} ${big ? 'size-[4.5rem]' : 'size-12'}`}
+      >
         <span
           className={`grid place-items-center rounded-full transition-[background-color,color,box-shadow] duration-300 ease-out ${iconState(i)} ${
             big ? 'size-[3.75rem]' : 'size-10'
@@ -92,7 +98,7 @@ export default function Process() {
 
             <ol className="grid grid-cols-4 gap-6">
               {process.map((s, i) => (
-                <li key={s.title} {...hoverProps(i)} className="px-3 text-center">
+                <li key={s.title} {...hoverProps(i)} className={`px-3 text-center ${focusState(i)}`}>
                   <div className="step-mask">
                     <h3
                       className="step-rise text-[1.625rem] font-bold leading-tight tracking-[-0.03em] text-navy"
@@ -103,7 +109,7 @@ export default function Process() {
                   </div>
                   <div className="step-mask mt-2.5">
                     <p
-                      className={`step-rise t-small mx-auto max-w-[16rem] ${bodyState(i)}`}
+                      className={`step-rise t-small mx-auto max-w-[16rem] font-medium ${bodyState(i)}`}
                       style={{ transitionDelay: `${460 + i * 380}ms, 0ms` }}
                     >
                       {s.body}
@@ -145,7 +151,7 @@ export default function Process() {
                 <li
                   key={s.title}
                   {...hoverProps(i)}
-                  className="absolute left-[6.5rem] right-0 -translate-y-1/2"
+                  className={`absolute left-[6.5rem] right-0 -translate-y-1/2 ${focusState(i)}`}
                   style={{ top: `${(M_NODES[i] / M_HEIGHT) * 100}%` }}
                 >
                   <div className="step-mask">

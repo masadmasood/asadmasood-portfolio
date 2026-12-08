@@ -7,13 +7,18 @@ import SplitText from './SplitText'
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="bg-surface py-24 md:py-36">
+    <section id="about" aria-labelledby="about-title" className="relative z-10 bg-surface py-24 shadow-[0_-40px_80px_-40px_rgb(22_34_56/0.28)] md:py-36">
       <div className="shell grid items-center gap-14 md:grid-cols-12 md:gap-12 lg:gap-16">
         <Reveal className="md:col-span-5" mask>
           <figure className="group relative mx-auto max-w-[28rem]">
             <span
               aria-hidden
               className="pointer-events-none absolute -left-3.5 -top-3.5 h-1/3 w-2/5 rounded-tl-[2rem] border-l border-t border-bronze/50 transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-x-1 group-hover:-translate-y-1"
+            />
+            {/* matching bracket on the opposite corner */}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -bottom-3.5 -right-3.5 h-1/3 w-2/5 rounded-br-[2rem] border-b border-r border-bronze/50 transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-1 group-hover:translate-y-1"
             />
             <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-[linear-gradient(180deg,#f3f1ec_0%,#e3ddd1_100%)]">
               <div aria-hidden className="absolute left-1/2 top-[14%] size-[60%] -translate-x-1/2 rounded-full bg-white/70 blur-3xl" />

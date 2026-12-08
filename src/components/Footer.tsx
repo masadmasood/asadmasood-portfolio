@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Check, Copy, FileText } from 'lucide-react'
 import logoLight from '@/assets/logo-light.png'
-import { EMAIL, GITHUB, LINKEDIN, RESUME, projects } from '@/data'
-import { useLocalTime } from '@/hooks'
-import { GitHubIcon, LinkedInIcon, type IconProps } from './BrandIcons'
+import { EMAIL, GITHUB, LINKEDIN, RESUME, WHATSAPP, projects } from '@/data'
+import { useInViewOnce, useLocalTime } from '@/hooks'
+import { GitHubIcon, LinkedInIcon, WhatsAppIcon, type IconProps } from './BrandIcons'
 import RollLabel from './RollLabel'
 import SplitText from './SplitText'
 
@@ -22,6 +22,7 @@ const navLinks = [
 const external = [
   { href: LINKEDIN, label: 'LinkedIn', Icon: LinkedInIcon },
   { href: GITHUB, label: 'GitHub', Icon: GitHubIcon },
+  { href: WHATSAPP, label: 'WhatsApp', Icon: WhatsAppIcon },
   {
     href: RESUME,
     label: 'Resume',
@@ -43,7 +44,7 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
   const time = useLocalTime('Asia/Karachi', true)
   const footerRef = useRef<HTMLElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
-  const markRef = useRef<HTMLParagraphElement>(null)
+  const [signRef, signed] = useInViewOnce<HTMLDivElement>(0.6)
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -52,13 +53,12 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
       raf = 0
       const footer = footerRef.current
       const main = document.querySelector('main')
-      if (!footer || !main || !innerRef.current || !markRef.current) return
+      if (!footer || !main || !innerRef.current) return
       const vh = window.innerHeight
       // how much of the footer is uncovered (0 → 1)
       const reveal = Math.min(1, Math.max(0, (vh - main.getBoundingClientRect().bottom) / footer.offsetHeight))
       innerRef.current.style.transform = `translate3d(0, ${Math.round((1 - reveal) * 70)}px, 0)`
       innerRef.current.style.opacity = (0.35 + reveal * 0.65).toFixed(3)
-      markRef.current.style.transform = `translate3d(0, ${Math.round((1 - reveal) * 60)}%, 0)`
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
@@ -115,7 +115,7 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
               />
             </a>
 
-            <p className="mt-10 inline-flex items-center gap-2.5 text-[0.875rem] font-medium text-white/65">
+            <p className="mt-16 inline-flex items-center gap-2.5 text-[0.875rem] font-medium text-white/65 md:mt-20">
               <span className="relative flex size-2" aria-hidden>
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                 <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
@@ -202,12 +202,6 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
                     <a href={href} target="_blank" rel="noreferrer" className={`${linkClass} gap-2 sm:gap-2.5`}>
                       <Icon size={15} className="shrink-0 text-white/55 transition-colors duration-300 group-hover:text-white" />
                       <RollLabel>{label}</RollLabel>
-                      <ArrowUpRight
-                        size={14}
-                        strokeWidth={2}
-                        aria-hidden
-                        className="hidden text-white/45 transition-[transform,color] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white sm:block"
-                      />
                     </a>
                   </li>
                 ))}
@@ -216,22 +210,49 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
           </div>
         </div>
 
-        {/* oversized signature wordmark, drifting up as the footer is uncovered */}
-        <div aria-hidden className="pointer-events-none mt-16 select-none overflow-hidden md:mt-20">
+        {/* handwritten signature, written in once it scrolls into view */}
+        <div ref={signRef} className="mt-16 flex items-end justify-between gap-6 md:mt-20">
           <p
-            ref={markRef}
-            className="whitespace-nowrap text-center text-[17.5vw] font-bold leading-[0.8] tracking-[-0.06em] text-white/[0.06] will-change-transform min-[1320px]:text-[14.5rem]"
+            aria-label="Asad Masood"
+            className={`signature-write -mb-2 pr-6 font-[family-name:var(--font-signature)] text-[clamp(3.5rem,8vw,6.5rem)] leading-[1.25] text-white/90 ${
+              signed ? 'is-written' : ''
+            }`}
           >
             Asad Masood
           </p>
         </div>
 
         {/* bottom bar */}
-        <div className="flex flex-col gap-3 border-t border-white/10 py-7 text-[0.8125rem] text-white/50 sm:flex-row sm:items-center sm:justify-between md:text-[0.875rem]">
-          <p>© 2026 Asad Masood. All rights reserved.</p>
-          <p className="tabular-nums">Gujranwala, Pakistan · {time} PKT</p>
+        <div className="mt-6 flex flex-col gap-4 border-t border-white/10 py-7 sm:flex-row sm:items-end sm:justify-between">
+          <p className="text-[0.8125rem] text-white/50 md:text-[0.875rem]">© 2026 Asad Masood. All rights reserved.</p>
+          <p className="flex flex-col sm:items-end">
+            <span className="text-[0.75rem] font-medium uppercase tracking-[0.12em] text-white/40">Gujranwala, Pakistan</span>
+            <span className="mt-1 text-[1.375rem] font-bold leading-none tracking-[-0.01em] text-white md:text-[1.625rem]">
+              <Clock time={time} />
+              <span className="ml-2 text-[0.8125rem] font-medium tracking-normal text-white/50">PKT</span>
+            </span>
+          </p>
         </div>
       </div>
     </footer>
+  )
+}
+
+/** Live time with fixed-width digits, so ticking seconds never nudge the layout. */
+function Clock({ time }: { time: string }) {
+  return (
+    <span aria-label={time}>
+      {time.split('').map((ch, i) =>
+        /\d/.test(ch) ? (
+          <span key={i} aria-hidden className="inline-block w-[0.6em] text-center">
+            {ch}
+          </span>
+        ) : (
+          <span key={i} aria-hidden className={ch === ':' ? 'inline-block px-[0.04em] opacity-60' : ''}>
+            {ch}
+          </span>
+        ),
+      )}
+    </span>
   )
 }

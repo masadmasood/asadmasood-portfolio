@@ -13,14 +13,16 @@ function ellipsePoint(cx: number, cy: number, rx: number, ry: number, rot: numbe
   return [cx + x * Math.cos(r) - y * Math.sin(r), cy + x * Math.sin(r) + y * Math.cos(r)] as const
 }
 
-// Orbit: a fine tilted ellipse. It starts at a dot on the upper-left, sweeps over the top and
-// around the right tip, then runs down under the portrait; a second dot rides on the right side.
-const ORBIT = { cx: 300, cy: 350, rx: 320, ry: 170, rot: -32 }
-const pt = (t: number) => ellipsePoint(ORBIT.cx, ORBIT.cy, ORBIT.rx, ORBIT.ry, ORBIT.rot, t)
-const [O1x, O1y] = pt(232) // start dot
-const [O2x, O2y] = pt(118) // end, tucked behind the portrait
-const [O3x, O3y] = pt(16) // dot riding the orbit
-const ORBIT_PATH = `M ${O1x.toFixed(1)} ${O1y.toFixed(1)} A ${ORBIT.rx} ${ORBIT.ry} ${ORBIT.rot} 1 1 ${O2x.toFixed(1)} ${O2y.toFixed(1)}`
+// Orbit: a tilted ring around the portrait. The upper half passes behind the head and
+// shoulders; the lower half is drawn in a second layer so it crosses in front of the body.
+const RING = { cx: 300, cy: 352, rx: 292, ry: 92, rot: -12 }
+const ringPt = (t: number) => ellipsePoint(RING.cx, RING.cy, RING.rx, RING.ry, RING.rot, t)
+const [L0x, L0y] = ringPt(180) // left extreme
+const [R0x, R0y] = ringPt(0) // right extreme
+const RING_BACK = `M ${L0x.toFixed(1)} ${L0y.toFixed(1)} A ${RING.rx} ${RING.ry} ${RING.rot} 0 1 ${R0x.toFixed(1)} ${R0y.toFixed(1)}`
+const RING_FRONT = `M ${R0x.toFixed(1)} ${R0y.toFixed(1)} A ${RING.rx} ${RING.ry} ${RING.rot} 0 1 ${L0x.toFixed(1)} ${L0y.toFixed(1)}`
+const [D1x, D1y] = ringPt(214) // dot travelling behind, upper left
+const [D2x, D2y] = ringPt(38) // dot in front, lower right
 
 export default function Hero({ ready = true }: { ready?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null)
@@ -108,56 +110,38 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
   )
 }
 
-/** Portrait framed by two soft, overlapping tilted ellipses and a fine open orbit — all static. */
+/** Portrait framed by two soft, overlapping tilted ellipses and an orbit ring around it — all static. */
 function PortraitStage() {
   return (
     <figure className="relative mx-auto aspect-[1/1.04] w-full max-w-[34rem] lg:max-w-[42rem]">
       <svg viewBox="0 0 600 624" className="pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden>
         <defs>
-          <linearGradient id="ellBack" x1="10%" y1="0%" x2="90%" y2="100%">
-            <stop offset="0%" stopColor="#ece8e1" />
-            <stop offset="100%" stopColor="#e2dccf" />
+          <radialGradient id="ellBack" cx="35%" cy="25%" r="85%">
+            <stop offset="0%" stopColor="#f4f1eb" />
+            <stop offset="60%" stopColor="#e9e4da" />
+            <stop offset="100%" stopColor="#ddd6c8" />
+          </radialGradient>
+          <radialGradient id="ellFront" cx="30%" cy="20%" r="90%">
+            <stop offset="0%" stopColor="#f6f3ee" stopOpacity="0.92" />
+            <stop offset="100%" stopColor="#e3dccf" stopOpacity="0.88" />
+          </radialGradient>
+          <linearGradient id="ringStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#8e7f6b" stopOpacity="0.35" />
+            <stop offset="50%" stopColor="#6d604c" stopOpacity="0.8" />
+            <stop offset="100%" stopColor="#8e7f6b" stopOpacity="0.35" />
           </linearGradient>
-          <linearGradient id="ellFront" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#f1ede6" stopOpacity="0.96" />
-            <stop offset="100%" stopColor="#e5dfd3" stopOpacity="0.92" />
-          </linearGradient>
-          <linearGradient id="orbitStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#8e7f6b" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#5f523f" stopOpacity="0.9" />
-          </linearGradient>
-          <filter id="ellShadow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="22" stdDeviation="24" floodColor="#162238" floodOpacity="0.08" />
+          <filter id="ellShadow" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="28" stdDeviation="30" floodColor="#162238" floodOpacity="0.09" />
           </filter>
         </defs>
 
         {/* large ellipse, tilted from lower-left to upper-right behind the portrait */}
-        <ellipse
-          cx="292"
-          cy="330"
-          rx="292"
-          ry="196"
-          transform="rotate(-40 292 330)"
-          fill="url(#ellBack)"
-          filter="url(#ellShadow)"
-        />
-        {/* smaller ellipse overlapping on the right, with a soft light rim */}
-        <ellipse
-          cx="452"
-          cy="352"
-          rx="178"
-          ry="112"
-          transform="rotate(-22 452 352)"
-          fill="url(#ellFront)"
-          stroke="#fff"
-          strokeOpacity="0.8"
-          strokeWidth="1.5"
-          filter="url(#ellShadow)"
-        />
-        {/* open orbit with end dots */}
-        <path d={ORBIT_PATH} fill="none" stroke="url(#orbitStroke)" strokeWidth="1.4" strokeLinecap="round" />
-        <circle cx={O1x} cy={O1y} r="4" fill="#8e7f6b" />
-        <circle cx={O3x} cy={O3y} r="4.5" fill="#5f523f" />
+        <ellipse cx="290" cy="318" rx="286" ry="200" transform="rotate(-38 290 318)" fill="url(#ellBack)" filter="url(#ellShadow)" />
+        {/* smaller ellipse overlapping on the right */}
+        <ellipse cx="452" cy="360" rx="172" ry="110" transform="rotate(-22 452 360)" fill="url(#ellFront)" filter="url(#ellShadow)" />
+        {/* back half of the orbit ring */}
+        <path d={RING_BACK} fill="none" stroke="url(#ringStroke)" strokeWidth="1.3" strokeLinecap="round" />
+        <circle cx={D1x} cy={D1y} r="4" fill="#8e7f6b" />
       </svg>
 
       <div aria-hidden className="absolute left-1/2 top-[18%] size-[44%] -translate-x-1/2 rounded-full bg-white/70 blur-3xl" />
@@ -168,6 +152,12 @@ function PortraitStage() {
         fetchPriority="high"
         className="relative z-10 block h-full w-full object-contain object-bottom drop-shadow-[0_30px_40px_rgb(22_34_56/0.12)]"
       />
+
+      {/* front half of the ring crosses in front of the portrait */}
+      <svg viewBox="0 0 600 624" className="pointer-events-none absolute inset-0 z-20 size-full overflow-visible" aria-hidden>
+        <path d={RING_FRONT} fill="none" stroke="url(#ringStroke)" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx={D2x} cy={D2y} r="4.5" fill="#5f523f" />
+      </svg>
     </figure>
   )
 }

@@ -5,17 +5,17 @@ import SplitText from './SplitText'
 /** Always-open answers; the heading stays pinned while the answers scroll past. */
 export default function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="bg-surface py-24 md:py-36">
+    <section id="faq" aria-labelledby="faq-title" className="relative z-10 bg-surface py-24 md:py-36">
       <div className="shell grid gap-12 md:grid-cols-12 md:gap-0">
         <div className="md:col-span-5 md:pr-10">
           <div className="md:sticky md:top-32">
             <Reveal>
-              <p className="t-eyebrow">FAQ</p>
+              <p className="t-eyebrow">Good to Know</p>
             </Reveal>
-            <SplitText id="faq-title" text="Questions, Answered." className="t-h2 mt-4" />
+            <SplitText id="faq-title" text="Before We Work Together." className="t-h2 mt-4" />
             <Reveal delay={160}>
               <p className="t-lead mt-5 max-w-[22rem] text-slate">
-                What founders and studios usually ask before we start. Anything else,{' '}
+                The things founders and teams usually ask first. Anything else,{' '}
                 <a
                   href={`mailto:${EMAIL}?subject=Question`}
                   className="font-medium text-navy underline decoration-bronze/70 underline-offset-4"

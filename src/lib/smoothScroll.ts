@@ -21,16 +21,28 @@ export function startSmoothScroll() {
 
 /** Scroll to an element id or the top, smoothly when Lenis is running. */
 export function scrollToTarget(target: string | number, immediate = false) {
+  const top = typeof target === 'number' ? target : naturalTop(target)
+  if (top === null) return
   if (lenis) {
-    const el = typeof target === 'string' ? document.getElementById(target) : null
-    lenis.scrollTo(el ?? (typeof target === 'number' ? target : 0), { immediate, duration: 1.4 })
+    lenis.scrollTo(top, { immediate, duration: 1.4 })
     return
   }
-  if (typeof target === 'number') {
-    window.scrollTo({ top: target, behavior: immediate ? 'instant' : 'smooth' })
-  } else {
-    document.getElementById(target)?.scrollIntoView({ behavior: immediate ? 'instant' : 'smooth' })
+  window.scrollTo({ top, behavior: immediate ? 'instant' : 'smooth' })
+}
+
+/**
+ * Document position of a section. A pinned (sticky) section reports its held position while
+ * covered, so derive it from the section that follows it instead.
+ */
+function naturalTop(id: string): number | null {
+  const el = document.getElementById(id)
+  if (!el) return null
+  const pinned = el.closest<HTMLElement>('[data-pinned]')
+  const next = pinned?.nextElementSibling
+  if (pinned && next) {
+    return next.getBoundingClientRect().top + window.scrollY - pinned.offsetHeight
   }
+  return el.getBoundingClientRect().top + window.scrollY
 }
 
 /** Freeze page scrolling (e.g. while a full-screen menu is open). */
