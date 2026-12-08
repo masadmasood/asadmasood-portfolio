@@ -28,7 +28,7 @@ export default function Faq() {
           </div>
         </div>
 
-        <dl className="cursor-default md:col-span-7">
+        <dl className="md:col-span-7">
           {faqs.map((f, i) => (
             <Reveal key={f.q}>
               <div
@@ -37,16 +37,16 @@ export default function Faq() {
                 } ${i === 0 ? 'pt-0 md:pt-0' : ''}`}
               >
                 <span aria-hidden className="pt-1.5 md:pt-2">
-                  <span className="block text-[0.875rem] font-bold tabular-nums text-detail transition-colors duration-300 group-hover:text-navy">
+                  <span className="block text-[0.875rem] font-bold tabular-nums text-detail">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span className="mt-1.5 block h-[2px] w-5 origin-left scale-x-0 rounded-full bg-navy transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-x-100" />
+                  <span className="mt-1.5 block h-[2px] w-5 origin-left scale-x-0 rounded-full bg-detail transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-x-100" />
                 </span>
                 <div>
-                  <dt className="text-[1.375rem] font-bold leading-snug tracking-[-0.024em] text-navy transition-colors duration-300 group-hover:text-accent md:text-[1.5rem]">
+                  <dt className="text-[1.375rem] font-bold leading-snug tracking-[-0.024em] text-navy transition-colors duration-300 group-hover:text-detail md:text-[1.5rem]">
                     {f.q}
                   </dt>
-                  <dd className="t-lead mt-2 max-w-[34rem] text-slate transition-colors duration-300 group-hover:text-ink">{f.a}</dd>
+                  <dd className="t-lead mt-2 max-w-[34rem] text-slate">{f.a}</dd>
                 </div>
               </div>
             </Reveal>

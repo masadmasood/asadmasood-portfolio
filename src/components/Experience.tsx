@@ -25,7 +25,7 @@ const IDLE_DOT = 'border-line bg-surface text-muted shadow-[0_6px_14px_-8px_rgb(
 export default function Experience() {
   const [tab, setTab] = useState<Tab>('experience')
   const refs = { experience: useRef<HTMLOListElement>(null), education: useRef<HTMLOListElement>(null) }
-  const [progress, setProgress] = useState(0)
+  const fillRef = useRef<HTMLSpanElement>(null)
   const [active, setActive] = useState(-1)
   const [railEnd, setRailEnd] = useState(0)
 
@@ -43,7 +43,9 @@ export default function Experience() {
       const end = last ? last.offsetTop + DOT_CENTER : rect.height
       const length = Math.max(end - DOT_CENTER, 1)
       setRailEnd(end)
-      setProgress(Math.min(1, Math.max(0, (mark - rect.top - DOT_CENTER) / length)))
+      // the rail fill is written directly (no React re-render on every scroll frame)
+      const progress = Math.min(1, Math.max(0, (mark - rect.top - DOT_CENTER) / length))
+      if (fillRef.current) fillRef.current.style.height = `${Math.round(progress * length)}px`
       let a = -1
       list.querySelectorAll<HTMLElement>('[data-dot]').forEach((d, i) => {
         if (d.getBoundingClientRect().top < mark) a = i
@@ -78,18 +80,14 @@ export default function Experience() {
       tab === key ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-2 opacity-0'
     }`
 
-  const Rail = () => (
+  const rail = (
     <>
       <span
         aria-hidden
         className="absolute left-[21.5px] w-px bg-line"
         style={{ top: DOT_CENTER, height: Math.max(railEnd - DOT_CENTER, 0) }}
       />
-      <span
-        aria-hidden
-        className="absolute left-[21.5px] w-px origin-top bg-navy transition-[height] duration-200"
-        style={{ top: DOT_CENTER, height: Math.round(progress * Math.max(railEnd - DOT_CENTER, 0)) }}
-      />
+      <span ref={fillRef} aria-hidden className="absolute left-[21.5px] w-px bg-navy" style={{ top: DOT_CENTER, height: 0 }} />
     </>
   )
 
@@ -173,7 +171,7 @@ export default function Experience() {
             ref={refs.experience}
             className={panelClass('experience')}
           >
-            {tab === 'experience' && <Rail />}
+            {tab === 'experience' && rail}
             {experience.map((job, i) => {
               const on = tab === 'experience' && i <= active
               return (
@@ -213,7 +211,7 @@ export default function Experience() {
             ref={refs.education}
             className={panelClass('education')}
           >
-            {tab === 'education' && <Rail />}
+            {tab === 'education' && rail}
             {education.map((item, j) => {
               const on = tab === 'education' && j <= active
               return (

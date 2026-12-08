@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowUpRight, FileText } from 'lucide-react'
+import { ArrowUpRight, FileUser } from 'lucide-react'
 import logo from '@/assets/logo-navy.png'
-import { EMAIL, GITHUB, LINKEDIN, RESUME } from '@/data'
-import { useLocalTime } from '@/hooks'
+import { EMAIL, GITHUB, LINKEDIN, RESUME, WHATSAPP } from '@/data'
 import { lockScroll } from '@/lib/smoothScroll'
-import { GitHubIcon, LinkedInIcon } from './BrandIcons'
+import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from './BrandIcons'
+import LiveClock from './LiveClock'
 import ArrowRoll from './ArrowRoll'
 import RollLabel from './RollLabel'
 
@@ -34,7 +34,8 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
   const [activeId, setActiveId] = useState<string | null>('top')
   const [indicator, setIndicator] = useState({ left: 0, right: 0, dir: 1 })
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
-  const time = useLocalTime('Asia/Karachi')
+  // while a nav click is scrolling the page, keep the clicked link active (no flicker through sections)
+  const navLock = useRef<{ id: string; until: number } | null>(null)
   const progressRef = useRef<HTMLSpanElement>(null)
 
   // Scroll state + deterministic scroll-spy: the active section is the last one whose top
@@ -52,6 +53,12 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
         setActiveId(null)
         return
       }
+      const lock = navLock.current
+      if (lock && performance.now() < lock.until) {
+        setActiveId(lock.id)
+        return
+      }
+      navLock.current = null
       const line = window.innerHeight * 0.38
       let current: string | null = 'top'
       for (const id of ['top', 'work', 'process', 'about', 'experience', 'faq']) {
@@ -63,12 +70,20 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
     }
+    // the user taking over the scroll releases the nav lock
+    const release = () => {
+      navLock.current = null
+    }
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
+    window.addEventListener('wheel', release, { passive: true })
+    window.addEventListener('touchstart', release, { passive: true })
     return () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
+      window.removeEventListener('wheel', release)
+      window.removeEventListener('touchstart', release)
       cancelAnimationFrame(raf)
     }
   }, [isCaseStudy])
@@ -111,6 +126,10 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
 
   const go = (e: React.MouseEvent<HTMLAnchorElement>, sectionId?: string) => {
     e.preventDefault()
+    if (sectionId && !isCaseStudy) {
+      navLock.current = { id: sectionId, until: performance.now() + 1300 }
+      setActiveId(sectionId)
+    }
     if (open) {
       lockScroll(false)
       setOpen(false)
@@ -148,7 +167,7 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
           aria-label="Asad Masood, home"
           className={`inline-flex items-center py-2 transition-[opacity,transform] duration-700 ${EASE} ${stepAside}`}
         >
-          <img src={logo} alt="" className="h-9 w-auto md:h-10" />
+          <img src={logo} alt="" className="h-9 w-auto drop-shadow-[0_2px_6px_rgb(22_34_56/0.22)] md:h-10" />
           {/* mobile: current section name rolls in beside the logo */}
           <span
             aria-hidden
@@ -167,15 +186,11 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
 
         {/* links: inline at the top on desktop, a detached floating pill once scrolled */}
         <div className="pointer-events-none absolute inset-x-0 top-0 hidden justify-center pt-4 md:flex">
-          <div
-            className={`pointer-events-auto relative transition-[opacity,transform] duration-700 ${EASE} ${
-              scrolled ? 'translate-y-1' : ''
-            }`}
-          >
+          <div className="pointer-events-auto relative">
             <span
               aria-hidden
-              className={`absolute inset-0 rounded-full bg-white/80 shadow-[0_22px_50px_-22px_rgb(22_34_56/0.45),0_4px_12px_-6px_rgb(22_34_56/0.12),0_0_0_1px_rgb(22_34_56/0.06)] backdrop-blur-xl backdrop-saturate-150 transition-[opacity,transform] duration-700 ${EASE} ${
-                scrolled ? 'scale-100 opacity-100' : 'scale-[0.94] opacity-0'
+              className={`absolute inset-0 rounded-full bg-white/95 shadow-[0_22px_50px_-22px_rgb(22_34_56/0.45),0_4px_12px_-6px_rgb(22_34_56/0.12),0_0_0_1px_rgb(22_34_56/0.06)] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+                scrolled ? 'scale-100 opacity-100' : 'scale-[0.96] opacity-0'
               }`}
             />
             <ul className="relative flex items-center gap-0.5 p-1.5">
@@ -307,7 +322,8 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
               {[
                 { href: LINKEDIN, label: 'LinkedIn', icon: <LinkedInIcon size={17} /> },
                 { href: GITHUB, label: 'GitHub', icon: <GitHubIcon size={17} /> },
-                { href: RESUME, label: 'Resume', icon: <FileText size={17} strokeWidth={1.85} aria-hidden /> },
+                { href: WHATSAPP, label: 'WhatsApp', icon: <WhatsAppIcon size={18} /> },
+                { href: RESUME, label: 'Resume', icon: <FileUser size={18} strokeWidth={1.75} aria-hidden /> },
               ].map((s) => (
                 <a
                   key={s.label}
@@ -316,7 +332,7 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
                   rel="noreferrer"
                   aria-label={s.label}
                   tabIndex={open ? 0 : -1}
-                  className="grid size-11 place-items-center rounded-full bg-stone text-navy transition-colors duration-300 active:bg-stone-deep"
+                  className="grid size-11 place-items-center rounded-full bg-stone text-navy transition-[background-color,color,transform] duration-200 ease-out hover:bg-navy hover:text-white active:scale-[0.92] active:bg-navy active:text-white"
                 >
                   {s.icon}
                 </a>
@@ -325,7 +341,9 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
             <p className="text-right text-[0.8125rem] leading-snug text-muted tabular-nums">
               Gujranwala, Pakistan
               <br />
-              <span className="font-medium text-navy">{time} PKT</span>
+              <span className="inline-flex items-center gap-1.5 font-medium text-navy">
+                <LiveClock /> PKT
+              </span>
             </p>
           </div>
         </div>

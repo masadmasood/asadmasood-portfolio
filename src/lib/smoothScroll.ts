@@ -24,7 +24,8 @@ export function scrollToTarget(target: string | number, immediate = false) {
   const top = typeof target === 'number' ? target : naturalTop(target)
   if (top === null) return
   if (lenis) {
-    lenis.scrollTo(top, { immediate, duration: 1.4 })
+    // force: run even if a previous scroll is mid-flight, so repeated clicks never stall
+    lenis.scrollTo(top, { immediate, duration: 1.2, force: true })
     return
   }
   window.scrollTo({ top, behavior: immediate ? 'instant' : 'smooth' })

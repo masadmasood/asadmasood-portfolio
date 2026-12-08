@@ -3,7 +3,6 @@ import { Code2, Compass, Layers, Rocket } from 'lucide-react'
 import { process } from '@/data'
 import { useInViewOnce } from '@/hooks'
 import Reveal from './Reveal'
-import CapabilityBand from './CapabilityBand'
 import SplitText from './SplitText'
 
 const icons = [Compass, Layers, Code2, Rocket]
@@ -179,8 +178,6 @@ export default function Process() {
             </ol>
           </div>
         </div>
-
-        <CapabilityBand />
       </div>
     </section>
   )

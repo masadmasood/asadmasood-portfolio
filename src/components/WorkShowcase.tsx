@@ -25,33 +25,36 @@ export default function WorkShowcase({ onOpenCaseStudy }: Props) {
       raf = 0
       const vh = window.innerHeight
       const sheets = sheetRefs.current
-      // pinned position per sheet: tall sheets pin by their bottom edge so nothing is hidden
+      // 1) read everything first (one layout pass) ...
       const pins = sheets.map((sheet) => (sheet ? Math.min(0, vh - sheet.offsetHeight) : 0))
+      const tops = sheets.map((sheet) => (sheet ? sheet.getBoundingClientRect().top : 0))
+      // 2) ... then write, touching the DOM only when a value actually changes
+      const set = (el: HTMLElement, prop: 'top' | 'transform' | 'opacity' | 'backgroundColor', value: string) => {
+        if (el.style[prop] !== value) el.style[prop] = value
+      }
       sheets.forEach((sheet, i) => {
         if (!sheet) return
-        sheet.style.top = `${pins[i]}px`
+        set(sheet, 'top', `${pins[i]}px`)
         const surface = sheet.firstElementChild as HTMLElement | null
         const inner = sheet.querySelector<HTMLElement>('[data-sheet-inner]')
         if (!surface || !inner) return
         if (reduce.matches) {
-          inner.style.transform = ''
-          inner.style.opacity = ''
-          surface.style.backgroundColor = ''
+          set(inner, 'transform', '')
+          set(inner, 'opacity', '')
+          set(surface, 'backgroundColor', '')
           return
         }
-        const top = sheet.getBoundingClientRect().top
         // 0 → 1 while this sheet rises from the bottom of the screen into place
-        const enter = i === 0 ? 1 : clamp((vh - top) / (vh - pins[i]))
+        const enter = i === 0 ? 1 : clamp((vh - tops[i]) / (vh - pins[i]))
         // 0 → 1 while the next sheet rises over this one
-        const next = sheets[i + 1]
-        const covered = next ? clamp((vh - next.getBoundingClientRect().top) / (vh - pins[i + 1])) : 0
+        const covered = i + 1 < sheets.length ? clamp((vh - tops[i + 1]) / (vh - pins[i + 1])) : 0
 
         // whole-pixel translate + opacity only (no scaling) keeps text perfectly crisp
         const y = Math.round((1 - enter) * 56 - covered * 28)
-        inner.style.transform = `translate3d(0, ${y}px, 0)`
-        inner.style.opacity = ((0.45 + 0.55 * enter) * (1 - covered * 0.5)).toFixed(3)
+        set(inner, 'transform', `translate3d(0px, ${y}px, 0px)`)
+        set(inner, 'opacity', ((0.45 + 0.55 * enter) * (1 - covered * 0.5)).toFixed(2))
         // the arriving sheet is near-solid from the start and settles into pure white
-        surface.style.backgroundColor = i === 0 ? '' : `rgb(255 255 255 / ${(0.9 + 0.1 * enter).toFixed(3)})`
+        set(surface, 'backgroundColor', i === 0 ? '' : `rgba(255, 255, 255, ${(0.9 + 0.1 * enter).toFixed(2)})`)
       })
     }
     const onScroll = () => {

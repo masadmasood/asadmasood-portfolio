@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Check, Copy } from 'lucide-react'
+import { ArrowUpRight, Copy } from 'lucide-react'
 import logoLight from '@/assets/logo-light.png'
-import { EMAIL, GITHUB, LINKEDIN, RESUME, WHATSAPP, projects } from '@/data'
-import { useLocalTime } from '@/hooks'
+import { EMAIL, GITHUB, LINKEDIN, WHATSAPP, projects } from '@/data'
 import ArrowRoll from './ArrowRoll'
+import LiveClock from './LiveClock'
 import RollLabel from './RollLabel'
 import SplitText from './SplitText'
 
@@ -14,7 +14,6 @@ type Props = {
 
 const navLinks = [
   { id: 'work', label: 'Work' },
-  { id: 'process', label: 'Process' },
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
 ]
@@ -23,13 +22,14 @@ const external = [
   { href: LINKEDIN, label: 'LinkedIn' },
   { href: GITHUB, label: 'GitHub' },
   { href: WHATSAPP, label: 'WhatsApp' },
-  { href: RESUME, label: 'Resume' },
 ]
 
 const labelClass = 'text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-white/40 sm:text-[0.75rem] sm:tracking-[0.14em]'
 const listClass = 'mt-5 space-y-3'
 const linkClass =
-  'group inline-flex items-center gap-1.5 text-[0.875rem] font-medium leading-snug text-white/80 transition-colors duration-300 hover:text-white sm:text-[0.9375rem]'
+  'group inline-flex items-center gap-1.5 text-[0.875rem] font-medium leading-snug text-white/80 transition-[color,opacity] duration-300 hover:text-white active:opacity-60 sm:text-[0.9375rem]'
+// social links: a fine underline draws in from the left on hover
+const socialClass = `${linkClass} relative after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-white/50 after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.19,1,0.22,1)] hover:after:scale-x-100`
 
 /**
  * On large screens the footer sits underneath the page and is revealed as the content
@@ -37,13 +37,13 @@ const linkClass =
  */
 export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
   const [copied, setCopied] = useState(false)
-  const time = useLocalTime('Asia/Karachi', true)
   const footerRef = useRef<HTMLElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let raf = 0
+    let lastReveal = -1
     const update = () => {
       raf = 0
       const footer = footerRef.current
@@ -51,7 +51,9 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
       if (!footer || !main || !innerRef.current) return
       const vh = window.innerHeight
       // how much of the footer is uncovered (0 → 1)
-      const reveal = Math.min(1, Math.max(0, (vh - main.getBoundingClientRect().bottom) / footer.offsetHeight))
+      const reveal = Math.round(Math.min(1, Math.max(0, (vh - main.getBoundingClientRect().bottom) / footer.offsetHeight)) * 1000) / 1000
+      if (reveal === lastReveal) return // still hidden or unchanged: no style writes
+      lastReveal = reveal
       innerRef.current.style.transform = `translate3d(0, ${Math.round((1 - reveal) * 70)}px, 0)`
       innerRef.current.style.opacity = (0.35 + reveal * 0.65).toFixed(3)
     }
@@ -96,7 +98,7 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
 
       <div ref={innerRef} className="shell relative pt-20 will-change-transform md:pt-28">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-7">
+          <div className="text-center sm:text-left lg:col-span-7">
             <a
               href="/"
               onClick={(e) => go(e, 'top')}
@@ -119,10 +121,10 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
             </p>
             <SplitText
               text="Let's Build Something People Actually Use."
-              className="mt-7 max-w-[15ch] text-[clamp(2.3rem,4.8vw,4.25rem)] font-bold leading-[1.1] tracking-[-0.04em] text-white"
+              className="mx-auto mt-7 max-w-[15ch] text-[clamp(2.3rem,4.8vw,4.25rem)] font-bold leading-[1.1] tracking-[-0.04em] text-white sm:mx-0"
             />
 
-            <div className="mt-10 flex flex-wrap items-center gap-3">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
               <a href={`mailto:${EMAIL}?subject=Let%27s%20Connect`} className="btn-light group">
                 <RollLabel>Let&apos;s Connect</RollLabel>
                 <ArrowRoll icon={ArrowUpRight} size={17} strokeWidth={2} />
@@ -130,31 +132,50 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
               <button
                 type="button"
                 onClick={copyEmail}
-                className={`btn-outline-light group ${copied ? 'border-emerald-500 bg-emerald-500 text-white hover:border-emerald-500 hover:bg-emerald-500 hover:text-white' : ''}`}
+                className={`btn-outline-light group ${
+                  copied ? 'border-emerald-400/60 text-emerald-400 hover:border-emerald-400/60 hover:bg-transparent hover:text-emerald-400' : ''
+                }`}
               >
-                <span className="relative inline-flex size-[17px] items-center justify-center" aria-hidden>
-                  <Check
-                    size={17}
-                    strokeWidth={2}
-                    className={`absolute transition-[opacity,filter,scale] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
-                      copied ? 'scale-100 opacity-100 blur-0' : 'scale-[0.25] opacity-0 blur-[4px]'
+                <span className="relative inline-flex size-[18px] items-center justify-center" aria-hidden>
+                  {/* green outlined check: the ring and tick draw themselves in */}
+                  <svg
+                    viewBox="0 0 20 20"
+                    className={`absolute size-[18px] transition-[opacity,transform] duration-300 ease-out ${
+                      copied ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
                     }`}
-                  />
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <circle key={copied ? 'ring-on' : 'ring-off'} cx="10" cy="10" r="8.6" pathLength={1} className={copied ? 'draw-ring' : ''} />
+                    <path key={copied ? 'tick-on' : 'tick-off'} d="M6.4 10.3l2.4 2.4 4.8-5" pathLength={1} className={copied ? 'draw-tick' : ''} />
+                  </svg>
                   <Copy
                     size={16}
                     strokeWidth={1.85}
-                    className={`transition-[opacity,filter,scale] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
-                      copied ? 'scale-[0.25] opacity-0 blur-[4px]' : 'scale-100 opacity-100 blur-0'
-                    }`}
+                    className={`transition-[opacity,transform] duration-300 ease-out ${copied ? 'scale-75 opacity-0' : 'scale-100 opacity-100'}`}
                   />
                 </span>
-                <span aria-live="polite">{copied ? 'Email Copied' : 'Copy Email'}</span>
+                <span aria-live="polite" className="relative block h-[1.3em] overflow-hidden leading-[1.3]">
+                  <span className={`block transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${copied ? '-translate-y-full' : ''}`}>
+                    Copy Email
+                  </span>
+                  <span
+                    className={`absolute inset-x-0 top-full block transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${
+                      copied ? '-translate-y-full' : ''
+                    }`}
+                  >
+                    Copied
+                  </span>
+                </span>
               </button>
             </div>
           </div>
 
           {/* three link columns stay together on every screen size */}
-          <div className="grid grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-10 lg:col-span-5 lg:self-end lg:pb-2">
+          <div className="mx-auto grid w-full max-w-[24rem] grid-cols-3 gap-x-6 text-center sm:mx-0 sm:max-w-none sm:gap-x-10 sm:text-left lg:col-span-5 lg:self-end lg:pb-2">
             <nav aria-label="Navigate">
               <p className={labelClass}>Navigate</p>
               <ul className={listClass}>
@@ -193,7 +214,7 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
               <ul className={listClass}>
                 {external.map(({ href, label }) => (
                   <li key={label}>
-                    <a href={href} target="_blank" rel="noreferrer" className={linkClass}>
+                    <a href={href} target="_blank" rel="noreferrer" className={socialClass}>
                       <RollLabel>{label}</RollLabel>
                     </a>
                   </li>
@@ -204,12 +225,12 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
         </div>
 
         {/* bottom bar */}
-        <div className="mt-20 flex flex-col items-center gap-3 border-t border-white/10 py-7 text-center text-[0.8125rem] text-white/50 sm:flex-row sm:items-baseline sm:justify-between sm:text-left md:mt-24 md:text-[0.875rem]">
+        <div className="mt-20 flex flex-col items-center gap-3 border-t border-white/10 py-7 text-center text-[0.8125rem] text-white/50 sm:flex-row sm:justify-between sm:text-left md:mt-24 md:text-[0.875rem]">
           <p>© 2026 Asad Masood. All rights reserved.</p>
-          <p className="flex flex-wrap items-baseline justify-center gap-x-2.5 gap-y-1">
+          <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
             <span>Gujranwala, Pakistan</span>
             <span aria-hidden className="text-white/25">·</span>
-            <Clock time={time} />
+            <LiveClock className="text-[1.0625rem] font-bold leading-none tracking-[-0.01em] text-white md:text-[1.125rem]" />
             <span>PKT</span>
           </p>
         </div>
@@ -218,45 +239,3 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
   )
 }
 
-/** Live time in white; each digit rolls into place like an odometer when it changes. */
-function Clock({ time }: { time: string }) {
-  return (
-    <span aria-label={time} className="text-[1.0625rem] font-bold leading-none tracking-[-0.01em] text-white md:text-[1.125rem]">
-      {time.split('').map((ch, i) =>
-        /\d/.test(ch) ? (
-          <RollDigit key={i} value={ch} />
-        ) : (
-          <span key={i} aria-hidden>
-            {ch}
-          </span>
-        ),
-      )}
-    </span>
-  )
-}
-
-function RollDigit({ value }: { value: string }) {
-  const last = useRef(value)
-  const [roll, setRoll] = useState({ from: value, to: value, n: 0 })
-
-  useEffect(() => {
-    if (value === last.current) return
-    setRoll((r) => ({ from: last.current, to: value, n: r.n + 1 }))
-    last.current = value
-  }, [value])
-
-  return (
-    <span aria-hidden className="relative inline-block w-[0.6em] overflow-hidden text-center [perspective:200px]">
-      {/* invisible digit keeps the baseline and size */}
-      <span className="invisible">0</span>
-      {roll.n > 0 && (
-        <span key={`out-${roll.n}`} className="clock-out absolute inset-0">
-          {roll.from}
-        </span>
-      )}
-      <span key={`in-${roll.n}`} className={`absolute inset-0 ${roll.n > 0 ? 'clock-in' : ''}`}>
-        {roll.to}
-      </span>
-    </span>
-  )
-}

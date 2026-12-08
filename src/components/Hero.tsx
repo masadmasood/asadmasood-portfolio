@@ -27,11 +27,14 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let raf = 0
+    let lastP = -1
     const update = () => {
       raf = 0
       const section = sectionRef.current
       if (!section || !textRef.current || !visualRef.current) return
-      const p = Math.min(1, Math.max(0, window.scrollY / section.offsetHeight))
+      const p = Math.round(Math.min(1, Math.max(0, window.scrollY / section.offsetHeight)) * 1000) / 1000
+      if (p === lastP) return // off-screen or unchanged: no style writes
+      lastP = p
       textRef.current.style.transform = `translate3d(0, ${Math.round(-p * 90)}px, 0)`
       textRef.current.style.opacity = (1 - p * 0.9).toFixed(3)
       visualRef.current.style.transform = `translate3d(0, ${Math.round(p * 60)}px, 0)`
