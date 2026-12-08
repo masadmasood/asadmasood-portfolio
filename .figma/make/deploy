@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
+
+# Static export: `next build` writes the site to out/ (see output: 'export' in next.config.ts).
 pnpm run build
-figma make deploy --build-dir dist
+[[ -d "out" ]] || {
+  echo "Expected build output at out" >&2
+  exit 1
+}
+figma make deploy --build-dir "out"

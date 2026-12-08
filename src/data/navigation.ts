@@ -1,0 +1,20 @@
+import type { NavLink } from '@/types/content'
+
+/** Sections shown in the main navigation, in page order. */
+export const mainNavigation: NavLink[] = [
+  { id: 'top', label: 'Home' },
+  { id: 'work', label: 'Work' },
+  { id: 'process', label: 'Process' },
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+]
+
+/** Sections listed in the footer's Navigate column. */
+export const footerNavigation: NavLink[] = [
+  { id: 'work', label: 'Work' },
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+]
+
+/** Every section the scroll-spy tracks, including ones without a nav link. */
+export const trackedSections = ['top', 'work', 'process', 'about', 'experience', 'faq'] as const

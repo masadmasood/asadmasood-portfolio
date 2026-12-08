@@ -1,0 +1,214 @@
+import type { Project } from '@/types/content'
+
+/** Selected work, in display order. Slugs double as `/work/[slug]` routes. */
+export const projects: Project[] = [
+  {
+    slug: 'vccs',
+    index: '01',
+    name: 'VCCS',
+    fullName: 'Virtual Career Counselling System',
+    points: [
+      'Designed and engineered the full product, end to end',
+      'Fine-tuned Phi-4 for personalised career guidance',
+      'Launched live for students at vccs.com.pk',
+    ],
+    client: 'My Own Product',
+    isOwnProduct: true,
+    sector: 'EdTech Startup',
+    start: '2024',
+    end: '2025',
+    duration: '1 Year',
+    period: '2024 – 2025',
+    role: 'Product & Full Stack Engineer',
+    statement: 'An AI-powered career and degree guidance platform for students — designed, engineered, and launched end to end.',
+    stack: 'Next.js · FastAPI · MongoDB · NextAuth · Phi-4 · Tailwind CSS',
+    note: { text: 'Live at vccs.com.pk', icon: 'globe' },
+    screenshot: {
+      src: '/mockups/vccs.webp',
+      width: 1536,
+      height: 1024,
+      alt: 'VCCS student dashboard showing a career report with ranked degree matches',
+    },
+    mockup: {
+      src: '/mockups/vccs-float.webp',
+      width: 1112,
+      height: 787,
+      alt: 'VCCS student dashboard showing a career report with ranked degree matches',
+    },
+    liveUrl: 'https://vccs.com.pk',
+    caseStudy: {
+      overview:
+        'VCCS was independently built from scratch — owning frontend (Next.js App Router), backend (FastAPI), MongoDB persistence, AI model fine-tuning, testing, and documentation end to end. It launched as a live platform at vccs.com.pk.',
+      audience:
+        'Intermediate and college students navigating degree and career choices — many visiting a digital career guidance tool for the first time and needing a self-explanatory path.',
+      problem:
+        'Students lacked a clear path from first visit to personalized recommendations and consultation outcomes. Early flows introduced too many decision points up front, causing drop-off before students completed their assessment.',
+      scope: [
+        'Public discovery pages designed to build trust before sign-up',
+        'Student onboarding flow with academic profiling and goal definition',
+        'AI-assisted aptitude assessment and personalized degree recommendations',
+        'Consultation-oriented student dashboard with roadmap and report history',
+        'WCAG-compliant interface with NextAuth authentication',
+      ],
+      challenges: [
+        'Keeping multi-step guidance intuitive for first-time users unfamiliar with digital assessment tools',
+        'Clearly separating discovery, assessment, and report phases so users always know where they stand',
+        'Making profiling feel guided and conversational rather than like repetitive form-filling',
+      ],
+      solution:
+        'Structured the entire experience around a single progressive path: lightweight discovery pages that build trust before sign-up, concise profiling steps, an aptitude engine backed by a Phi-4 model fine-tuned on the O*NET occupational dataset, and a clear report dashboard highlighting the next concrete step.',
+      architecture:
+        'Next.js App Router frontend with Tailwind CSS and NextAuth authentication, FastAPI backend with MongoDB persistence, and a Phi-4 model fine-tuned on O*NET occupational data. Public and authenticated states share reusable layout primitives.',
+      outcome:
+        'Launched publicly at vccs.com.pk with a structured onboarding-to-report journey. Students reach actionable degree recommendations with fewer backtracks, and the modular architecture makes extending new career pathways straightforward.',
+      limitations:
+        'Career guidance platforms require ongoing refinement as regional university programs, labor market trends, and recommendation logic evolve.',
+      learnings: [
+        'Guidance products win on clarity of the next step, not feature density.',
+        'Clear transitions between onboarding, testing, and report phases keep first-time users confident.',
+        'Removing decisions that do not directly serve the student outcome improves completion rates.',
+      ],
+    },
+  },
+  {
+    slug: 'timesheet',
+    index: '02',
+    name: 'Timesheet',
+    fullName: 'Multi-Role Timesheet & Approval ERP',
+    points: [
+      'Removed large-table lag with virtualization',
+      'One source of truth for every approval status',
+      'Shipped Express REST endpoints that unblocked sprints',
+    ],
+    client: 'MindsTek AI',
+    sector: 'Enterprise SaaS',
+    start: 'Sep 2025',
+    end: 'Jan 2026',
+    duration: '5 Months',
+    period: 'Sep 2025 – Jan 2026',
+    role: 'MERN Stack Developer',
+    statement: 'A multi-role ERP for timesheets, approvals, and reporting that replaced spreadsheet tracking with one structured queue.',
+    stack: 'React · TypeScript · TanStack Table · React Hook Form · Node.js · Express · MySQL',
+    note: { text: 'One approval status drives every screen', icon: 'workflow' },
+    screenshot: {
+      src: '/mockups/timesheet.webp',
+      width: 1536,
+      height: 1024,
+      alt: 'Timesheet approval table with an approval drawer open on the right',
+    },
+    mockup: {
+      src: '/mockups/timesheet-float.webp',
+      width: 1175,
+      height: 833,
+      alt: 'Timesheet approval table with an approval drawer open on the right',
+    },
+    caseStudy: {
+      overview:
+        'Built as part of ERP-style delivery at Minds Tek AI Corporation, covering timesheet submissions, multi-step approvals, dashboards, contracts, and reporting across internal teams inside one operational platform.',
+      audience:
+        'Employees submitting weekly hours, reviewers clearing pending approval queues, and managers tracking utilization and operational reports.',
+      problem:
+        'Manual, spreadsheet-heavy timesheet tracking slowed approvals, hid pending items across emails and shared sheets, and left managers without reliable reporting across periods and teams.',
+      scope: [
+        'Employee draft and submission workflows with validation',
+        'Single structured reviewer queue for pending, revised, and approved timesheets',
+        'Role-based dashboards showing each user only what matters to their job',
+        'Virtualized, filterable manager reporting tables built for high row counts',
+        'Node.js / Express REST endpoints and MySQL data integrity fixes',
+      ],
+      challenges: [
+        'Representing draft, submitted, needs-revision, rejected, and approved states clearly without UI noise',
+        'Eliminating rendering bottlenecks on data-heavy ERP tables with thousands of rows',
+        'Supporting manager analytics without cluttering day-to-day operational screens',
+      ],
+      solution:
+        'Treated the approval lifecycle as a finite state machine so every UI action and badge derives from one authoritative status field rather than scattered boolean flags. Migrated the table layer to TanStack Table with virtualization and infinite scroll, standardized forms on React Hook Form, and shipped supporting Express/MySQL fixes to keep sprints moving.',
+      architecture:
+        'React and TypeScript workflow frontend with Tailwind CSS, TanStack Table (virtualized), and React Hook Form, paired with Node.js / Express REST APIs and MySQL data layers. Client repositories remain private under NDA.',
+      outcome:
+        'Replaced spreadsheet chasing with a unified reviewer queue, reduced approval round-trips, kept large operational tables fast at scale, and established reusable patterns carried over to sibling ERP modules.',
+      limitations:
+        'Approval chains mirror real business rules; complex edge cases like delegations, partial approvals, and retroactive edits require tight coordination with operations stakeholders.',
+      learnings: [
+        'Treating approval status as one authoritative state eliminates scattered UI edge-case bugs.',
+        'Reporting belongs inside the workflow from day one rather than bolted on afterward.',
+        'Strict role separation in the interface makes every user faster without sacrificing control.',
+      ],
+    },
+  },
+  {
+    slug: 'worker-connect',
+    index: '03',
+    name: 'Worker Connect',
+    fullName: 'NYC Government Workforce Platform',
+    points: [
+      'Shipped production React modules from sprint one',
+      'Reverse-engineered legacy patterns to prevent regressions',
+      'Made role-based coordinator screens predictable',
+    ],
+    client: 'NYC OTI',
+    sector: 'Government Sector',
+    start: 'Feb 2026',
+    end: 'May 2026',
+    duration: '4 Months',
+    period: 'Feb 2026 – May 2026',
+    role: 'Java & JavaScript Developer',
+    statement: 'Migrating a live New York City government workforce platform from Java to React, module by module, with zero downtime.',
+    stack: 'React · TypeScript · Enterprise REST APIs · Role-Based Workflows',
+    note: { text: 'Zero disruption to live operations', icon: 'shield' },
+    screenshot: {
+      src: '/mockups/worker-connect.webp',
+      width: 1536,
+      height: 1024,
+      alt: 'WorkerConnect case management screen with a worker profile and status stepper',
+    },
+    mockup: {
+      src: '/mockups/worker-connect-float.webp',
+      width: 1099,
+      height: 845,
+      alt: 'WorkerConnect case management screen with a worker profile and status stepper',
+    },
+    caseStudy: {
+      overview:
+        'Contributed as a contract Frontend Engineer with the NYC Office of Technology & Innovation (NYC OTI), helping migrate WorkerConnect — a live New York City government workforce platform — from legacy Java to React.',
+      audience:
+        'Municipal workforce coordinators, supervisors, and operations administrators who depend on screen stability and predictable workflows every day.',
+      problem:
+        'A live government platform relied on aging Java modules with accumulated technical debt. Modernization had to happen incrementally without disrupting active business rules or daily municipal operations.',
+      scope: [
+        'Rebuilding assigned operational modules from Java into modern React.js',
+        'Integrating rebuilt screens cleanly with existing enterprise backend REST APIs',
+        'Debugging production issues and stabilizing inconsistent API response handling',
+        'Delivering ticket-scoped updates inside an active Agile release cycle',
+      ],
+      challenges: [
+        'Shipping production-ready modules from the very first sprint despite minimal onboarding',
+        'Reverse-engineering undocumented legacy enterprise rules and screen behaviors accurately',
+        'Improving API reliability and error states without breaking established operational workflows',
+      ],
+      solution:
+        'Independently mapped legacy module behavior and API contracts before rewriting each screen, kept every PR tightly scoped to approved tickets to control blast radius, and strengthened client-side data handling and state predictability.',
+      architecture:
+        'Production React.js frontend integrated with existing NYC government REST APIs, delivered under strict ticket-scoped regression testing. Source repositories remain private per government NDA.',
+      outcome:
+        'Delivered modernized React modules directly into live New York City operations from sprint one with zero downtime or workflow regressions.',
+      limitations:
+        'Mission-critical public-sector platforms demand disciplined regression testing and conservative release scoping, limiting sweeping architectural rewrites.',
+      learnings: [
+        'Product thinking is just as critical during migrations and maintenance as in greenfield builds.',
+        'Predictability and regression discipline build real trust on mission-critical teams.',
+        'Small workflow stability fixes create outsized daily value for operational users.',
+      ],
+    },
+  },
+]
+
+export const getProject = (slug: string): Project | undefined => projects.find((project) => project.slug === slug)
+
+/** The project after `slug`, wrapping around to the first. */
+export const getNextProject = (slug: string): Project => {
+  const index = projects.findIndex((project) => project.slug === slug)
+  const next = projects[(index + 1) % projects.length]
+  if (!next) throw new Error('No projects configured')
+  return next
+}

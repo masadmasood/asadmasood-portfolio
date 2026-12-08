@@ -1,11 +1,11 @@
-/* Offline support for the portfolio.
- * - Page navigations: network first, falling back to the cached app shell (works for /work/* too).
+/* Offline support for the portfolio (static Next.js export).
+ * - Page navigations: network first, falling back to the cached copy of that page, then the home page.
  * - Same-origin assets and web fonts: served from cache, refreshed in the background.
  * The page sends the URLs it has already loaded, so everything seen on the first visit
  * is available offline straight away. */
-const VERSION = 'am-v1'
+const VERSION = 'am-v2'
 const SCOPE = self.registration.scope
-const SHELL = [SCOPE, `${SCOPE}manifest.webmanifest`, `${SCOPE}icon-192.png`, `${SCOPE}icon-512.png`, `${SCOPE}favicon.png`]
+const SHELL = [SCOPE, `${SCOPE}manifest.webmanifest`, `${SCOPE}icons/icon-192.png`, `${SCOPE}icons/icon-512.png`, `${SCOPE}icons/favicon.png`]
 const FONT_HOSTS = ['api.fontshare.com', 'cdn.fontshare.com']
 
 self.addEventListener('install', (event) => {
@@ -50,11 +50,11 @@ self.addEventListener('fetch', (event) => {
         .then((response) => {
           if (response.ok) {
             const copy = response.clone()
-            caches.open(VERSION).then((cache) => cache.put(SCOPE, copy))
+            caches.open(VERSION).then((cache) => cache.put(request, copy))
           }
           return response
         })
-        .catch(() => caches.match(SCOPE)),
+        .catch(() => caches.match(request).then((cached) => cached || caches.match(SCOPE))),
     )
     return
   }
