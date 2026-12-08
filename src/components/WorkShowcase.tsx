@@ -67,7 +67,7 @@ export default function WorkShowcase({ onOpenCaseStudy }: Props) {
   }, [])
 
   return (
-    <section id="work" aria-labelledby="work-title" className="relative z-10 bg-surface pt-24 shadow-[0_-40px_80px_-40px_rgb(22_34_56/0.28)] md:pt-32">
+    <section id="work" aria-labelledby="work-title" className="relative z-10 bg-surface pt-24 md:pt-32">
       <div className="shell">
         <Reveal>
           <p className="t-eyebrow">Selected Work</p>

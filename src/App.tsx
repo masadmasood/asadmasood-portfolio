@@ -2,11 +2,9 @@ import { useCallback, useEffect, useState } from 'react'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import WorkShowcase from '@/components/WorkShowcase'
-import Intro from '@/components/Intro'
 import CaseStudyPage from '@/components/CaseStudyPage'
 import Process from '@/components/Process'
 import About from '@/components/About'
-import Pinned from '@/components/Pinned'
 import Experience from '@/components/Experience'
 import Footer from '@/components/Footer'
 import Faq from '@/components/Faq'
@@ -30,16 +28,6 @@ export default function App() {
 
 
   useEffect(() => startSmoothScroll(), [])
-
-  // First-visit intro curtain (skipped for reduced motion and repeat visits in a session).
-  const [showIntro, setShowIntro] = useState(() => {
-    try {
-      return !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('am-intro')
-    } catch {
-      return false
-    }
-  })
-  const [heroReady, setHeroReady] = useState(!showIntro)
 
   const openCaseStudy = useCallback((slug: string) => {
     window.history.pushState(null, '', `/work/${slug}`)
@@ -67,15 +55,6 @@ export default function App() {
   return (
     <>
       <Header onNavigateHome={navigateHome} isCaseStudy={!!activeProject} />
-      {showIntro && (
-        <Intro
-          onReveal={() => setHeroReady(true)}
-          onDone={() => {
-            sessionStorage.setItem('am-intro', '1')
-            setShowIntro(false)
-          }}
-        />
-      )}
       <main className="relative z-10 bg-canvas shadow-[0_60px_120px_-40px_rgb(10_17_31/0.5)]">
         {activeProject ? (
           <CaseStudyPage
@@ -85,14 +64,9 @@ export default function App() {
           />
         ) : (
           <>
-            <Pinned>
-              <Hero ready={heroReady} />
-            </Pinned>
+            <Hero />
             <WorkShowcase onOpenCaseStudy={openCaseStudy} />
-
-            <Pinned>
-              <Process />
-            </Pinned>
+            <Process />
             <About />
             <Experience />
             <Faq />

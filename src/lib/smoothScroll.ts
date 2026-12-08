@@ -30,19 +30,10 @@ export function scrollToTarget(target: string | number, immediate = false) {
   window.scrollTo({ top, behavior: immediate ? 'instant' : 'smooth' })
 }
 
-/**
- * Document position of a section. A pinned (sticky) section reports its held position while
- * covered, so derive it from the section that follows it instead.
- */
+/** Document position of a section. */
 function naturalTop(id: string): number | null {
   const el = document.getElementById(id)
-  if (!el) return null
-  const pinned = el.closest<HTMLElement>('[data-pinned]')
-  const next = pinned?.nextElementSibling
-  if (pinned && next) {
-    return next.getBoundingClientRect().top + window.scrollY - pinned.offsetHeight
-  }
-  return el.getBoundingClientRect().top + window.scrollY
+  return el ? el.getBoundingClientRect().top + window.scrollY : null
 }
 
 /** Freeze page scrolling (e.g. while a full-screen menu is open). */

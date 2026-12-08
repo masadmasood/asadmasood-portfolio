@@ -31,7 +31,7 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeId, setActiveId] = useState<string | null>('top')
-  const [indicator, setIndicator] = useState({ left: 0, width: 0 })
+  const [indicator, setIndicator] = useState({ left: 0, right: 0, dir: 1 })
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
   const time = useLocalTime('Asia/Karachi')
 
@@ -85,7 +85,11 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
   useLayoutEffect(() => {
     const measure = () => {
       const el = activeId ? linkRefs.current[activeId] : null
-      if (el) setIndicator({ left: el.offsetLeft, width: el.offsetWidth })
+      const list = el?.offsetParent as HTMLElement | null
+      if (!el || !list) return
+      const left = el.offsetLeft
+      const right = list.offsetWidth - (el.offsetLeft + el.offsetWidth)
+      setIndicator((prev) => ({ left, right, dir: left >= prev.left ? 1 : -1 }))
     }
     measure()
     window.addEventListener('resize', measure)
@@ -148,10 +152,16 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
             <ul className="relative flex items-center gap-0.5 p-1.5">
               <span
                 aria-hidden
-                className={`pointer-events-none absolute bottom-1.5 top-1.5 rounded-full transition-[left,width,opacity,background-color] duration-700 ${EASE} ${
+                className={`pointer-events-none absolute bottom-1.5 top-1.5 rounded-full bg-navy shadow-[0_6px_14px_-6px_rgb(22_34_56/0.6)] transition-[left,right,opacity] ease-[cubic-bezier(0.65,0,0.35,1)] ${
                   activeId ? 'opacity-100' : 'opacity-0'
-                } bg-navy shadow-[0_6px_14px_-6px_rgb(22_34_56/0.6)]`}
-                style={{ left: indicator.left, width: indicator.width }}
+                }`}
+                // drags like the Experience tab: the leading edge moves first, the trailing edge catches up
+                style={{
+                  left: indicator.left,
+                  right: indicator.right,
+                  transitionDuration: indicator.dir > 0 ? '520ms, 380ms, 300ms' : '380ms, 520ms, 300ms',
+                  transitionDelay: indicator.dir > 0 ? '110ms, 0ms, 0ms' : '0ms, 110ms, 0ms',
+                }}
               />
               {links.map((l) => {
                 const active = activeId === l.id

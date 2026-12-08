@@ -13,16 +13,20 @@ function ellipsePoint(cx: number, cy: number, rx: number, ry: number, rot: numbe
   return [cx + x * Math.cos(r) - y * Math.sin(r), cy + x * Math.sin(r) + y * Math.cos(r)] as const
 }
 
-// Orbit: a tilted ring around the portrait. The upper half passes behind the head and
-// shoulders; the lower half is drawn in a second layer so it crosses in front of the body.
-const RING = { cx: 300, cy: 352, rx: 292, ry: 92, rot: -12 }
+// Orbit ring around the portrait. It starts at a dot on the left and rises behind the head;
+// from a dot on the right it sweeps down in front of the shoulders and fades out.
+const RING = { cx: 300, cy: 330, rx: 268, ry: 230, rot: 10 }
 const ringPt = (t: number) => ellipsePoint(RING.cx, RING.cy, RING.rx, RING.ry, RING.rot, t)
-const [L0x, L0y] = ringPt(180) // left extreme
-const [R0x, R0y] = ringPt(0) // right extreme
-const RING_BACK = `M ${L0x.toFixed(1)} ${L0y.toFixed(1)} A ${RING.rx} ${RING.ry} ${RING.rot} 0 1 ${R0x.toFixed(1)} ${R0y.toFixed(1)}`
-const RING_FRONT = `M ${R0x.toFixed(1)} ${R0y.toFixed(1)} A ${RING.rx} ${RING.ry} ${RING.rot} 0 1 ${L0x.toFixed(1)} ${L0y.toFixed(1)}`
-const [D1x, D1y] = ringPt(214) // dot travelling behind, upper left
-const [D2x, D2y] = ringPt(38) // dot in front, lower right
+const arc = (from: number, to: number) => {
+  const [x1, y1] = ringPt(from)
+  const [x2, y2] = ringPt(to)
+  const large = (((to - from) % 360) + 360) % 360 > 180 ? 1 : 0
+  return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${RING.rx} ${RING.ry} ${RING.rot} ${large} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`
+}
+const RING_BACK = arc(180, 264) // left dot → behind the head
+const RING_FRONT = arc(0, 112) // right dot → across the shoulders
+const [LDx, LDy] = ringPt(180)
+const [RDx, RDy] = ringPt(0)
 
 export default function Hero({ ready = true }: { ready?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null)
@@ -110,53 +114,58 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
   )
 }
 
-/** Portrait framed by two soft, overlapping tilted ellipses and an orbit ring around it — all static. */
+/** Portrait on soft layered ellipses with an orbit line passing behind and in front of it — all static. */
 function PortraitStage() {
   return (
     <figure className="relative mx-auto aspect-[1/1.04] w-full max-w-[34rem] lg:max-w-[42rem]">
-      <svg viewBox="0 0 600 624" className="pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden>
+      <svg viewBox="0 0 600 624" className="pointer-events-none absolute inset-0 size-full overflow-visible [clip-path:inset(-40%_-40%_0_-40%)]" aria-hidden>
         <defs>
-          <radialGradient id="ellBack" cx="35%" cy="25%" r="85%">
-            <stop offset="0%" stopColor="#f4f1eb" />
-            <stop offset="60%" stopColor="#e9e4da" />
-            <stop offset="100%" stopColor="#ddd6c8" />
-          </radialGradient>
-          <radialGradient id="ellFront" cx="30%" cy="20%" r="90%">
-            <stop offset="0%" stopColor="#f6f3ee" stopOpacity="0.92" />
-            <stop offset="100%" stopColor="#e3dccf" stopOpacity="0.88" />
-          </radialGradient>
-          <linearGradient id="ringStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#8e7f6b" stopOpacity="0.35" />
-            <stop offset="50%" stopColor="#6d604c" stopOpacity="0.8" />
-            <stop offset="100%" stopColor="#8e7f6b" stopOpacity="0.35" />
+          <linearGradient id="shapeBack" x1="70%" y1="0%" x2="20%" y2="100%">
+            <stop offset="0%" stopColor="#ece7df" />
+            <stop offset="100%" stopColor="#e2dbce" />
           </linearGradient>
-          <filter id="ellShadow" x="-25%" y="-25%" width="150%" height="150%">
-            <feDropShadow dx="0" dy="28" stdDeviation="30" floodColor="#162238" floodOpacity="0.09" />
+          <linearGradient id="shapeRight" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stopColor="#f3efe9" />
+            <stop offset="100%" stopColor="#e3dccf" />
+          </linearGradient>
+          <linearGradient id="shapeBase" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#efebe4" />
+            <stop offset="100%" stopColor="#e5dfd4" />
+          </linearGradient>
+          <linearGradient id="orbitFront" gradientUnits="userSpaceOnUse" x1="570" y1="0" x2="170" y2="0">
+            <stop offset="0%" stopColor="#5f523f" stopOpacity="0.95" />
+            <stop offset="70%" stopColor="#6d604c" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="#6d604c" stopOpacity="0" />
+          </linearGradient>
+          <filter id="shapeShadow" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="26" stdDeviation="28" floodColor="#162238" floodOpacity="0.1" />
           </filter>
         </defs>
 
-        {/* large ellipse, tilted from lower-left to upper-right behind the portrait */}
-        <ellipse cx="290" cy="318" rx="286" ry="200" transform="rotate(-38 290 318)" fill="url(#ellBack)" filter="url(#ellShadow)" />
-        {/* smaller ellipse overlapping on the right */}
-        <ellipse cx="452" cy="360" rx="172" ry="110" transform="rotate(-22 452 360)" fill="url(#ellFront)" filter="url(#ellShadow)" />
-        {/* back half of the orbit ring */}
-        <path d={RING_BACK} fill="none" stroke="url(#ringStroke)" strokeWidth="1.3" strokeLinecap="round" />
-        <circle cx={D1x} cy={D1y} r="4" fill="#8e7f6b" />
+        {/* large shape tilted behind the head */}
+        <ellipse cx="290" cy="330" rx="300" ry="190" transform="rotate(-40 290 330)" fill="url(#shapeBack)" filter="url(#shapeShadow)" />
+        {/* smaller ellipse on the right */}
+        <ellipse cx="468" cy="300" rx="150" ry="98" transform="rotate(-22 468 300)" fill="url(#shapeRight)" filter="url(#shapeShadow)" />
+        {/* pale base the portrait rests on */}
+        <ellipse cx="380" cy="664" rx="350" ry="104" transform="rotate(-4 380 664)" fill="url(#shapeBase)" filter="url(#shapeShadow)" />
+        {/* orbit, back part */}
+        <path d={RING_BACK} fill="none" stroke="#8e7f6b" strokeOpacity="0.75" strokeWidth="1.4" strokeLinecap="round" />
+        <circle cx={LDx} cy={LDy} r="4" fill="#8e7f6b" />
       </svg>
 
-      <div aria-hidden className="absolute left-1/2 top-[18%] size-[44%] -translate-x-1/2 rounded-full bg-white/70 blur-3xl" />
+      <div aria-hidden className="absolute left-1/2 top-[16%] size-[42%] -translate-x-1/2 rounded-full bg-white/70 blur-3xl" />
 
       <img
         src={portrait}
         alt="Portrait of Asad Masood"
         fetchPriority="high"
-        className="relative z-10 block h-full w-full object-contain object-bottom drop-shadow-[0_30px_40px_rgb(22_34_56/0.12)]"
+        className="absolute bottom-0 left-[6%] z-10 block w-[88%] drop-shadow-[0_30px_40px_rgb(22_34_56/0.12)]"
       />
 
-      {/* front half of the ring crosses in front of the portrait */}
-      <svg viewBox="0 0 600 624" className="pointer-events-none absolute inset-0 z-20 size-full overflow-visible" aria-hidden>
-        <path d={RING_FRONT} fill="none" stroke="url(#ringStroke)" strokeWidth="1.5" strokeLinecap="round" />
-        <circle cx={D2x} cy={D2y} r="4.5" fill="#5f523f" />
+      {/* orbit, front part: crosses in front of the shoulders */}
+      <svg viewBox="0 0 600 624" className="pointer-events-none absolute inset-0 z-20 size-full overflow-visible [clip-path:inset(-40%_-40%_0_-40%)]" aria-hidden>
+        <path d={RING_FRONT} fill="none" stroke="url(#orbitFront)" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx={RDx} cy={RDy} r="4.5" fill="#5f523f" />
       </svg>
     </figure>
   )

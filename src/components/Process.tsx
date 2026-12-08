@@ -13,8 +13,8 @@ const STEP_TITLES = ['Understand', 'Prototype', 'Build', 'Deliver']
 const D_PATH = 'M 150 120 C 225 10, 375 10, 450 120 S 675 230, 750 120 S 975 10, 1050 120'
 const D_NODES = [150, 450, 750, 1050]
 
-// Mobile: the same wave turned vertical, bulging right → left → right.
-const M_PATH = 'M 36 44 C 80 76, 80 164, 36 196 S -8 316, 36 348 S 80 468, 36 500'
+// Mobile: the wave turned vertical and mirrored, bulging left → right → left.
+const M_PATH = 'M 36 44 C -8 76, -8 164, 36 196 S 80 316, 36 348 S -8 468, 36 500'
 const M_NODES = [44, 196, 348, 500]
 const M_HEIGHT = 548
 
@@ -122,7 +122,7 @@ export default function Process() {
 
           {/* mobile: the curve runs vertically */}
           <div className="relative mt-14 md:hidden" style={{ height: M_HEIGHT }}>
-            <div className="absolute inset-y-0 left-2 w-[72px]">
+            <div className="absolute inset-y-0 left-3 w-[72px]">
               <svg viewBox={`0 0 72 ${M_HEIGHT}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
                 <path d={M_PATH} fill="none" stroke="var(--color-line)" strokeWidth="1.75" strokeLinecap="round" />
                 <path

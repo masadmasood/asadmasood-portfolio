@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Check, Copy, FileText } from 'lucide-react'
+import { ArrowUpRight, Check, Copy } from 'lucide-react'
 import logoLight from '@/assets/logo-light.png'
 import { EMAIL, GITHUB, LINKEDIN, RESUME, WHATSAPP, projects } from '@/data'
-import { useInViewOnce, useLocalTime } from '@/hooks'
-import { GitHubIcon, LinkedInIcon, WhatsAppIcon, type IconProps } from './BrandIcons'
+import { useLocalTime } from '@/hooks'
 import RollLabel from './RollLabel'
 import SplitText from './SplitText'
 
@@ -20,14 +19,10 @@ const navLinks = [
 ]
 
 const external = [
-  { href: LINKEDIN, label: 'LinkedIn', Icon: LinkedInIcon },
-  { href: GITHUB, label: 'GitHub', Icon: GitHubIcon },
-  { href: WHATSAPP, label: 'WhatsApp', Icon: WhatsAppIcon },
-  {
-    href: RESUME,
-    label: 'Resume',
-    Icon: ({ size, className }: IconProps) => <FileText size={size} strokeWidth={1.85} aria-hidden className={className} />,
-  },
+  { href: LINKEDIN, label: 'LinkedIn' },
+  { href: GITHUB, label: 'GitHub' },
+  { href: WHATSAPP, label: 'WhatsApp' },
+  { href: RESUME, label: 'Resume' },
 ]
 
 const labelClass = 'text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-white/40 sm:text-[0.75rem] sm:tracking-[0.14em]'
@@ -44,7 +39,6 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
   const time = useLocalTime('Asia/Karachi', true)
   const footerRef = useRef<HTMLElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
-  const [signRef, signed] = useInViewOnce<HTMLDivElement>(0.6)
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -124,7 +118,7 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
             </p>
             <SplitText
               text="Let's Build Something People Actually Use."
-              className="mt-5 max-w-[14ch] text-[clamp(2.4rem,5.2vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.045em] text-white"
+              className="mt-7 max-w-[15ch] text-[clamp(2.3rem,4.8vw,4.25rem)] font-bold leading-[1.1] tracking-[-0.04em] text-white"
             />
 
             <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -197,10 +191,9 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
             <nav aria-label="Connect">
               <p className={labelClass}>Connect</p>
               <ul className={listClass}>
-                {external.map(({ href, label, Icon }) => (
+                {external.map(({ href, label }) => (
                   <li key={label}>
-                    <a href={href} target="_blank" rel="noreferrer" className={`${linkClass} gap-2 sm:gap-2.5`}>
-                      <Icon size={15} className="shrink-0 text-white/55 transition-colors duration-300 group-hover:text-white" />
+                    <a href={href} target="_blank" rel="noreferrer" className={linkClass}>
                       <RollLabel>{label}</RollLabel>
                     </a>
                   </li>
@@ -210,49 +203,13 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
           </div>
         </div>
 
-        {/* handwritten signature, written in once it scrolls into view */}
-        <div ref={signRef} className="mt-16 flex items-end justify-between gap-6 md:mt-20">
-          <p
-            aria-label="Asad Masood"
-            className={`signature-write -mb-2 pr-6 font-[family-name:var(--font-signature)] text-[clamp(3.5rem,8vw,6.5rem)] leading-[1.25] text-white/90 ${
-              signed ? 'is-written' : ''
-            }`}
-          >
-            Asad Masood
-          </p>
-        </div>
-
         {/* bottom bar */}
-        <div className="mt-6 flex flex-col gap-4 border-t border-white/10 py-7 sm:flex-row sm:items-end sm:justify-between">
-          <p className="text-[0.8125rem] text-white/50 md:text-[0.875rem]">© 2026 Asad Masood. All rights reserved.</p>
-          <p className="flex flex-col sm:items-end">
-            <span className="text-[0.75rem] font-medium uppercase tracking-[0.12em] text-white/40">Gujranwala, Pakistan</span>
-            <span className="mt-1 text-[1.375rem] font-bold leading-none tracking-[-0.01em] text-white md:text-[1.625rem]">
-              <Clock time={time} />
-              <span className="ml-2 text-[0.8125rem] font-medium tracking-normal text-white/50">PKT</span>
-            </span>
-          </p>
+        <div className="mt-20 flex flex-col gap-3 border-t border-white/10 py-7 text-[0.8125rem] text-white/50 sm:flex-row sm:items-center sm:justify-between md:mt-24 md:text-[0.875rem]">
+          <p>© 2026 Asad Masood. All rights reserved.</p>
+          <p className="tabular-nums">Gujranwala, Pakistan · {time} PKT</p>
         </div>
       </div>
     </footer>
   )
 }
 
-/** Live time with fixed-width digits, so ticking seconds never nudge the layout. */
-function Clock({ time }: { time: string }) {
-  return (
-    <span aria-label={time}>
-      {time.split('').map((ch, i) =>
-        /\d/.test(ch) ? (
-          <span key={i} aria-hidden className="inline-block w-[0.6em] text-center">
-            {ch}
-          </span>
-        ) : (
-          <span key={i} aria-hidden className={ch === ':' ? 'inline-block px-[0.04em] opacity-60' : ''}>
-            {ch}
-          </span>
-        ),
-      )}
-    </span>
-  )
-}
