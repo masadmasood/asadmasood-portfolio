@@ -44,10 +44,11 @@ export default function WorkShowcase({ onOpenCaseStudy }: Props) {
           set(surface, 'backgroundColor', '')
           return
         }
-        // 0 → 1 while this sheet rises from the bottom of the screen into place
-        const enter = i === 0 ? 1 : clamp((vh - tops[i]) / (vh - pins[i]))
-        // 0 → 1 while the next sheet rises over this one
-        const covered = i + 1 < sheets.length ? clamp((vh - tops[i + 1]) / (vh - pins[i + 1])) : 0
+        // 0 → 1 while this sheet rises into view: complete once its top is 30% down the screen,
+        // i.e. by the time the sheet fills the viewport (not after its whole pinned travel)
+        const enter = i === 0 ? 1 : clamp((vh - tops[i]) / (vh * 0.7))
+        // 0 → 1 while the next sheet rises over this one, on the same scale
+        const covered = i + 1 < sheets.length ? clamp((vh - tops[i + 1]) / (vh * 0.7)) : 0
 
         // whole-pixel translate + opacity only (no scaling) keeps text perfectly crisp
         const y = Math.round((1 - enter) * 56 - covered * 28)

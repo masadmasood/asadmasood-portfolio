@@ -35,8 +35,8 @@ export default function Experience() {
       raf = 0
       const list = refs[tab].current
       if (!list) return
-      // checkpoints light up as they pass 75% of the viewport height
-      const mark = window.innerHeight * 0.75
+      // checkpoints light up as soon as they are comfortably on screen (90% of the viewport)
+      const mark = window.innerHeight * 0.9
       const rect = list.getBoundingClientRect()
       // the rail runs from the first icon's centre to the last icon's centre
       const items = list.querySelectorAll<HTMLElement>(':scope > li')

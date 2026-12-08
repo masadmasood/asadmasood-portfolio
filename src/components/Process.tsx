@@ -23,7 +23,6 @@ export default function Process() {
   const mobileRef = useRef<HTMLDivElement>(null)
   const dPathRef = useRef<SVGPathElement>(null)
   const mPathRef = useRef<SVGPathElement>(null)
-  const [reached, setReached] = useState(0) // checkpoints the line has reached (0–4)
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -38,15 +37,13 @@ export default function Process() {
       if (!box || !path) return
       const vh = window.innerHeight
       const rect = box.getBoundingClientRect()
-      // starts as the curve enters the screen; fully drawn once its bottom is ~80% down the viewport
-      const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.92 - rect.top) / (rect.height + vh * 0.12)))
+      // starts as the curve enters the screen and is fully drawn once the whole curve is visible
+      const p = reduce ? 1 : Math.min(1, Math.max(0, (vh - rect.top) / Math.max(rect.height, 1)))
       const offset = (1 - p).toFixed(4)
       if (offset !== lastOffset) {
         path.style.strokeDashoffset = offset
         lastOffset = offset
       }
-      // checkpoints sit at equal steps along the path (0, ⅓, ⅔, 1)
-      setReached(p <= 0.005 ? 0 : Math.min(4, Math.floor((p + 0.015) * 3) + 1))
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
@@ -64,7 +61,6 @@ export default function Process() {
       cancelAnimationFrame(raf)
     }
   }, [])
-  const on = (i: number) => (i < reached ? 'is-on' : '')
   const [hovered, setHovered] = useState<number | null>(null)
   const hoverProps = (i: number) => ({
     onMouseEnter: () => setHovered(i),
@@ -137,7 +133,7 @@ export default function Process() {
               {D_NODES.map((x, i) => (
                 <div
                   key={x}
-                  className={`wave-node absolute ${on(i)}`}
+                  className="absolute -translate-x-1/2 -translate-y-1/2"
                   style={{ left: `${(x / 1200) * 100}%`, top: '50%' }}
                 >
                   {renderNode(i, true)}
@@ -148,18 +144,16 @@ export default function Process() {
             <ol className="grid grid-cols-4 gap-6">
               {process.map((s, i) => (
                 <li key={s.title} {...hoverProps(i)} className={`px-3 text-center ${focusState(i)}`}>
-                  <div className="step-mask">
+                  <div>
                     <h3
-                      className={`step-rise ${on(i)} text-[1.625rem] font-bold leading-tight tracking-[-0.03em] text-navy`}
-                      style={{ transitionDelay: '80ms' }}
+                      className="text-[1.625rem] font-bold leading-tight tracking-[-0.03em] text-navy"
                     >
                       {STEP_TITLES[i]}
                     </h3>
                   </div>
-                  <div className="step-mask mt-2.5">
+                  <div className="mt-2.5">
                     <p
-                      className={`step-rise ${on(i)} t-small mx-auto max-w-[16rem] font-medium ${bodyState(i)}`}
-                      style={{ transitionDelay: '160ms, 0ms' }}
+                      className={`t-small mx-auto max-w-[16rem] font-medium transition-colors duration-300 ${bodyState(i)}`}
                     >
                       {s.body}
                     </p>
@@ -188,7 +182,7 @@ export default function Process() {
               {M_NODES.map((y, i) => (
                 <div
                   key={y}
-                  className={`wave-node absolute ${on(i)}`}
+                  className="absolute -translate-x-1/2 -translate-y-1/2"
                   style={{ left: '50%', top: `${(y / M_HEIGHT) * 100}%` }}
                 >
                   {renderNode(i, false)}
@@ -204,18 +198,16 @@ export default function Process() {
                   className={`absolute left-[6.5rem] right-0 -translate-y-1/2 ${focusState(i)}`}
                   style={{ top: `${(M_NODES[i] / M_HEIGHT) * 100}%` }}
                 >
-                  <div className="step-mask">
+                  <div>
                     <h3
-                      className={`step-rise ${on(i)} text-[1.375rem] font-bold tracking-[-0.025em] text-navy`}
-                      style={{ transitionDelay: '80ms' }}
+                      className="text-[1.375rem] font-bold tracking-[-0.025em] text-navy"
                     >
                       {STEP_TITLES[i]}
                     </h3>
                   </div>
-                  <div className="step-mask mt-1">
+                  <div className="mt-1">
                     <p
-                      className={`step-rise ${on(i)} t-small ${bodyState(i)}`}
-                      style={{ transitionDelay: '160ms, 0ms' }}
+                      className={`t-small transition-colors duration-300 ${bodyState(i)}`}
                     >
                       {s.body}
                     </p>
