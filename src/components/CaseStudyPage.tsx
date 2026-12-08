@@ -77,7 +77,10 @@ export default function CaseStudyPage({ project, onBackToWork, onSelectProject }
           <img
             src={project.image}
             alt={project.imageAlt}
-            className="mx-auto block w-full max-w-5xl object-contain"
+            width={1536}
+            height={1024}
+            decoding="async"
+            className="mx-auto block h-auto w-full max-w-5xl object-contain"
           />
         </div>
       </div>

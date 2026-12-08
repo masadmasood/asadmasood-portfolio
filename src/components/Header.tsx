@@ -42,10 +42,18 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
   // has crossed 38% of the viewport height.
   useEffect(() => {
     let raf = 0
+    // page height is measured only when it changes, not on every scroll frame
+    let maxScroll = document.documentElement.scrollHeight - window.innerHeight
+    const measure = () => {
+      maxScroll = document.documentElement.scrollHeight - window.innerHeight
+    }
+    const ro = new ResizeObserver(measure)
+    ro.observe(document.body)
+    window.addEventListener('resize', measure)
     const update = () => {
       raf = 0
       const y = window.scrollY
-      const max = document.documentElement.scrollHeight - window.innerHeight
+      const max = maxScroll
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max).toFixed(4) : 0})`
       // hysteresis: switch on past 120px, back off only under 40px — no flicker near the top
       setScrolled((prev) => (prev ? y > 40 : y > 120))
@@ -84,6 +92,8 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
       window.removeEventListener('resize', onScroll)
       window.removeEventListener('wheel', release)
       window.removeEventListener('touchstart', release)
+      ro.disconnect()
+      window.removeEventListener('resize', measure)
       cancelAnimationFrame(raf)
     }
   }, [isCaseStudy])
@@ -218,7 +228,7 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
                       href={l.id === 'top' ? '/' : `/#${l.id}`}
                       onClick={(e) => go(e, l.id)}
                       aria-current={active ? 'true' : undefined}
-                      className={`group relative flex h-9 items-center rounded-full px-4 pb-px text-[0.9375rem] font-medium transition-colors duration-500 ${
+                      className={`group relative flex h-9 items-center rounded-full px-3 pb-px text-[0.875rem] font-medium transition-colors duration-500 lg:px-4 lg:text-[0.9375rem] ${
                         active ? 'text-white' : 'text-slate hover:text-navy'
                       }`}
                     >

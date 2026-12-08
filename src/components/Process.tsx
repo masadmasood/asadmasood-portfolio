@@ -38,8 +38,8 @@ export default function Process() {
       if (!box || !path) return
       const vh = window.innerHeight
       const rect = box.getBoundingClientRect()
-      // starts as the curve enters the lower part of the screen, completes as it passes the middle
-      const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.82 - rect.top) / (rect.height + vh * 0.3)))
+      // starts as the curve enters the screen; fully drawn once its bottom is ~80% down the viewport
+      const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.92 - rect.top) / (rect.height + vh * 0.12)))
       const offset = (1 - p).toFixed(4)
       if (offset !== lastOffset) {
         path.style.strokeDashoffset = offset

@@ -88,7 +88,7 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
         </div>
 
         <div className="rise relative lg:col-span-5 lg:self-end [animation-delay:220ms]">
-          <div ref={visualRef} className="lg:-ml-[22%] lg:w-[122%]">
+          <div ref={visualRef} className="will-change-transform lg:-ml-[22%] lg:w-[122%]">
             <PortraitStage />
           </div>
         </div>
@@ -101,6 +101,22 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
 function PortraitStage() {
   // decorative motion is skipped for people who prefer reduced motion
   const [calm] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const motionRef = useRef<SVGSVGElement>(null)
+  const [paused, setPaused] = useState(false)
+
+  // no animation work while the hero is out of view
+  useEffect(() => {
+    const svg = motionRef.current
+    if (!svg || calm) return
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) svg.unpauseAnimations()
+      else svg.pauseAnimations()
+      setPaused(!entry.isIntersecting)
+    })
+    io.observe(svg)
+    return () => io.disconnect()
+  }, [calm])
+
   return (
     <figure className="relative mx-auto aspect-[1/1.04] w-full max-w-[34rem] lg:max-w-[42rem]">
       <svg
@@ -124,6 +140,18 @@ function PortraitStage() {
 
         {/* fine outline arch tracing around the stage */}
         <path d={archPath(OUTLINE_R)} fill="none" stroke="#162238" strokeOpacity="0.16" strokeWidth="1.2" />
+        {/* the arch itself */}
+        <path d={`${archPath(ARCH.r)} Z`} fill="url(#archFill)" filter="url(#archShadow)" />
+        <path d={`${archPath(ARCH.r)} Z`} fill="url(#archGlow)" />
+      </svg>
+
+      {/* moving linework lives on its own light layer (no filters), paused while off-screen */}
+      <svg
+        ref={motionRef}
+        viewBox="0 0 600 624"
+        className={`pointer-events-none absolute inset-0 size-full overflow-visible ${paused ? 'motion-paused' : ''}`}
+        aria-hidden
+      >
         {calm ? (
           <>
             <circle cx={DOT1x} cy={DOT1y} r="4.5" fill="#162238" />
@@ -157,9 +185,6 @@ function PortraitStage() {
           </>
         )}
 
-        {/* the arch itself */}
-        <path d={`${archPath(ARCH.r)} Z`} fill="url(#archFill)" filter="url(#archShadow)" />
-        <path d={`${archPath(ARCH.r)} Z`} fill="url(#archGlow)" />
         {/* concentric arcs in the crown */}
         {[150, 96].map((r) => (
           <path
@@ -178,8 +203,11 @@ function PortraitStage() {
       <img
         src={portrait}
         alt="Portrait of Asad Masood"
+        width={1236}
+        height={1311}
         fetchPriority="high"
-        className="absolute bottom-0 left-[6%] z-10 block w-[88%] drop-shadow-[0_30px_40px_rgb(22_34_56/0.14)]"
+        decoding="async"
+        className="absolute bottom-0 left-[6%] z-10 block h-auto w-[88%] drop-shadow-[0_30px_40px_rgb(22_34_56/0.14)]"
       />
     </figure>
   )

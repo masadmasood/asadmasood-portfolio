@@ -18,8 +18,9 @@ export function useScrollLight(ref: RefObject<HTMLElement | null>, dim = 0.22, d
       raf = 0
       const vh = window.innerHeight
       const rect = el.getBoundingClientRect()
-      // starts when the element's top reaches 85% of the viewport, completes by 45%
-      const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.4 + rect.height)))
+      // starts as the text enters the bottom of the screen and is fully lit by the time its
+      // top reaches about 60% of the viewport — no long scroll before it can be read
+      const progress = Math.min(1, Math.max(0, (vh * 0.95 - rect.top) / (vh * 0.35)))
       const lit = progress * words.length
       words.forEach((w, i) => {
         w.style.opacity = (dim + (1 - dim) * Math.min(1, Math.max(0, lit - i))).toFixed(3)

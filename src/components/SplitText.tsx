@@ -40,7 +40,7 @@ export default function SplitText({
           io.disconnect()
         }
       },
-      { threshold: 0.3 },
+      { threshold: 0, rootMargin: '0px 0px -4% 0px' },
     )
     io.observe(el)
     return () => io.disconnect()
@@ -52,7 +52,7 @@ export default function SplitText({
       {words.map((word, i) => (
         <span key={i} aria-hidden>
           <span className="inline-block overflow-hidden pb-[0.1em] -mb-[0.1em] align-top">
-            <span className="split-word" style={{ transitionDelay: `${delay + i * 70}ms` }}>
+            <span className="split-word" style={{ transitionDelay: `${delay + i * 45}ms` }}>
               {word}
             </span>
           </span>

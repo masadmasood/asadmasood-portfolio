@@ -28,7 +28,10 @@ export default function About() {
               <img
                 src={portrait}
                 alt="Portrait of Asad Masood"
+                width={1236}
+                height={1311}
                 loading="lazy"
+                decoding="async"
                 className="relative z-10 mx-auto block h-full w-[98%] object-contain object-bottom transition-transform duration-[1200ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.03]"
               />
             </div>
@@ -55,7 +58,7 @@ export default function About() {
           <Reveal delay={240}>
             <div className="mt-11 flex items-center gap-6">
               {/* logo matches the full height of the three-line text block */}
-              <img src={logo} alt="" className="h-[5.3rem] w-auto shrink-0" />
+              <img src={logo} alt="" width={400} height={341} loading="lazy" className="h-[5.3rem] w-auto shrink-0" />
               <span aria-hidden className="w-px self-stretch bg-navy/15" />
               <span className="leading-tight">
                 <span className="block text-lg font-bold tracking-[-0.02em] text-navy">Asad Masood</span>
@@ -64,7 +67,7 @@ export default function About() {
                   href={RESUME}
                   target="_blank"
                   rel="noreferrer"
-                  className="group mt-2.5 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium leading-none text-navy"
+                  className="group -mb-2 mt-0.5 inline-flex items-center gap-1.5 py-2 text-[0.9375rem] font-medium leading-none text-navy"
                 >
                   <RollLabel>View Resume</RollLabel>
                   <ArrowRoll icon={ArrowUpRight} size={14} strokeWidth={2} />

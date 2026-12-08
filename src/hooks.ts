@@ -25,7 +25,7 @@ export function useHideOnScroll(threshold = 120) {
 }
 
 /** True once the element has entered the viewport. */
-export function useInViewOnce<T extends Element>(threshold = 0.35) {
+export function useInViewOnce<T extends Element>(threshold = 0.1) {
   const ref = useRef<T>(null)
   const [inView, setInView] = useState(false)
   useEffect(() => {

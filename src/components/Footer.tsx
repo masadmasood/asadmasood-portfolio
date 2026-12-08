@@ -24,12 +24,13 @@ const external = [
   { href: WHATSAPP, label: 'WhatsApp' },
 ]
 
-const labelClass = 'text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-white/40 sm:text-[0.75rem] sm:tracking-[0.14em]'
+const labelClass = 'text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-white/55 sm:text-[0.75rem] sm:tracking-[0.14em]'
 const listClass = 'mt-5 space-y-3'
+// -my-2/py-2 gives every link a ~36px tap area without changing the visual spacing
 const linkClass =
-  'group inline-flex items-center gap-1.5 text-[0.875rem] font-medium leading-snug text-white/80 transition-[color,opacity] duration-300 hover:text-white active:opacity-60 sm:text-[0.9375rem]'
+  'group -my-2 inline-flex items-center gap-1.5 py-2 text-[0.875rem] font-medium leading-snug text-white/80 transition-[color,opacity] duration-300 hover:text-white active:opacity-60 sm:text-[0.9375rem]'
 // social links: a fine underline draws in from the left on hover
-const socialClass = `${linkClass} relative after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-white/50 after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.19,1,0.22,1)] hover:after:scale-x-100`
+const socialClass = `${linkClass} relative after:absolute after:bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-white/50 after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.19,1,0.22,1)] hover:after:scale-x-100`
 
 /**
  * On large screens the footer sits underneath the page and is revealed as the content
@@ -225,7 +226,7 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
         </div>
 
         {/* bottom bar */}
-        <div className="mt-20 flex flex-col items-start gap-3 border-t border-white/10 py-7 text-[0.8125rem] text-white/50 sm:flex-row sm:items-center sm:justify-between md:mt-24 md:text-[0.875rem]">
+        <div className="mt-20 flex flex-col items-start gap-3 border-t border-white/10 py-7 text-[0.8125rem] text-white/65 sm:flex-row sm:items-center sm:justify-between md:mt-24 md:text-[0.875rem]">
           <p>© 2026 Asad Masood. All rights reserved.</p>
           <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <span>Gujranwala, Pakistan</span>

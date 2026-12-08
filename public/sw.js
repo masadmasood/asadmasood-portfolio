@@ -1,0 +1,78 @@
+/* Offline support for the portfolio.
+ * - Page navigations: network first, falling back to the cached app shell (works for /work/* too).
+ * - Same-origin assets and web fonts: served from cache, refreshed in the background.
+ * The page sends the URLs it has already loaded, so everything seen on the first visit
+ * is available offline straight away. */
+const VERSION = 'am-v1'
+const SCOPE = self.registration.scope
+const SHELL = [SCOPE, `${SCOPE}manifest.webmanifest`, `${SCOPE}icon-192.png`, `${SCOPE}icon-512.png`, `${SCOPE}favicon.png`]
+const FONT_HOSTS = ['api.fontshare.com', 'cdn.fontshare.com']
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()))
+})
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((key) => key !== VERSION).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim()),
+  )
+})
+
+// URLs the page already loaded before the worker took control
+self.addEventListener('message', (event) => {
+  if (event.data?.type !== 'CACHE_URLS' || !Array.isArray(event.data.urls)) return
+  event.waitUntil(
+    caches.open(VERSION).then((cache) =>
+      Promise.all(event.data.urls.filter(cacheable).map((url) => cache.add(url).catch(() => undefined))),
+    ),
+  )
+})
+
+function cacheable(url) {
+  try {
+    const u = new URL(url)
+    return (u.origin === self.location.origin && u.href.startsWith(SCOPE)) || FONT_HOSTS.includes(u.hostname)
+  } catch {
+    return false
+  }
+}
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event
+  if (request.method !== 'GET') return
+
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone()
+            caches.open(VERSION).then((cache) => cache.put(SCOPE, copy))
+          }
+          return response
+        })
+        .catch(() => caches.match(SCOPE)),
+    )
+    return
+  }
+
+  if (!cacheable(request.url)) return
+
+  // stale-while-revalidate
+  event.respondWith(
+    caches.open(VERSION).then((cache) =>
+      cache.match(request).then((cached) => {
+        const network = fetch(request)
+          .then((response) => {
+            if (response.ok || response.type === 'opaque') cache.put(request, response.clone())
+            return response
+          })
+          .catch(() => cached)
+        return cached || network
+      }),
+    ),
+  )
+})

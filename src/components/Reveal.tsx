@@ -9,7 +9,7 @@ type Props = {
   mask?: boolean
 }
 
-/** Fades, de-blurs and lifts its content into place the first time it scrolls into view. */
+/** Fades and lifts its content into place the first time it scrolls into view. */
 export default function Reveal({ children, delay = 0, className = '', style, mask = false }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(false)
@@ -24,7 +24,8 @@ export default function Reveal({ children, delay = 0, className = '', style, mas
           io.disconnect()
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+      // fire as soon as the element peeks in, so it is fully shown shortly after entering
+      { threshold: 0, rootMargin: '0px 0px -4% 0px' },
     )
     io.observe(el)
     return () => io.disconnect()

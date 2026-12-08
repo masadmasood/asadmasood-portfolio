@@ -70,6 +70,10 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
+  /* keep the keyboard focus ring visible on the navy footer */
+  footer :focus-visible {
+    outline-color: #fff;
+  }
 }
 
 @layer components {
@@ -198,7 +202,6 @@
   /* cinematic image reveal: the frame opens from a smaller window */
   .reveal.reveal-mask {
     opacity: 1;
-    filter: none;
     transform: none;
     clip-path: inset(12% 9% 12% 9% round 1.75rem);
     transition-property: clip-path;
@@ -250,21 +253,17 @@
   /* ---------- Scroll reveal ---------- */
   .reveal {
     opacity: 0;
-    transform: translate3d(0, 28px, 0);
-    filter: blur(6px);
-    transition-property: opacity, transform, filter;
-    transition-duration: 1s;
+    transform: translate3d(0, 24px, 0);
+    transition-property: opacity, transform;
+    transition-duration: 0.9s;
     transition-timing-function: var(--ease-expo);
   }
   .reveal.is-visible {
     opacity: 1;
     transform: none;
-    /* `none` (not blur(0)) so no filter layer lingers to soften hairlines and small text */
-    filter: none;
   }
   /* large product images: no blur or clip (heavy to paint), just a calm fade, rise and settle */
   .reveal.reveal-soft {
-    filter: none;
     transform: translate3d(0, 40px, 0) scale(0.97);
     transition-property: opacity, transform;
     transition-duration: 1.2s;
@@ -278,7 +277,7 @@
   .split-word {
     display: inline-block;
     transform: translate3d(0, 108%, 0);
-    transition: transform 1.1s var(--ease-expo);
+    transition: transform 0.9s var(--ease-expo);
   }
   .is-split-shown .split-word {
     transform: none;
@@ -312,6 +311,9 @@
   /* hero arch: the inner arcs breathe gently */
   .arc-breathe {
     animation: arc-breathe 7s ease-in-out infinite;
+  }
+  .motion-paused .arc-breathe {
+    animation-play-state: paused;
   }
 
   /* scroll-driven curve: offset is written from the scroll position, so no transition */
@@ -447,7 +449,6 @@
   from {
     opacity: 0;
     transform: translateY(22px);
-    filter: blur(6px);
   }
 }
 @keyframes float {
