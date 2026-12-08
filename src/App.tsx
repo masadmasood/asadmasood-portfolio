@@ -5,7 +5,6 @@ import WorkShowcase from '@/components/WorkShowcase'
 import CaseStudyPage from '@/components/CaseStudyPage'
 import Process from '@/components/Process'
 import About from '@/components/About'
-import CapabilityBand from '@/components/CapabilityBand'
 import Experience from '@/components/Experience'
 import Footer from '@/components/Footer'
 import Faq from '@/components/Faq'
@@ -67,7 +66,6 @@ export default function App() {
           <>
             <Hero />
             <WorkShowcase onOpenCaseStudy={openCaseStudy} />
-            <CapabilityBand />
             <Process />
             <About />
             <Experience />

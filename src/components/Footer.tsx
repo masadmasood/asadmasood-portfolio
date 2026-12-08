@@ -204,9 +204,9 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
         </div>
 
         {/* bottom bar */}
-        <div className="mt-20 flex flex-col gap-3 border-t border-white/10 py-7 text-[0.8125rem] text-white/50 sm:flex-row sm:items-baseline sm:justify-between md:mt-24 md:text-[0.875rem]">
+        <div className="mt-20 flex flex-col items-center gap-3 border-t border-white/10 py-7 text-center text-[0.8125rem] text-white/50 sm:flex-row sm:items-baseline sm:justify-between sm:text-left md:mt-24 md:text-[0.875rem]">
           <p>© 2026 Asad Masood. All rights reserved.</p>
-          <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+          <p className="flex flex-wrap items-baseline justify-center gap-x-2.5 gap-y-1">
             <span>Gujranwala, Pakistan</span>
             <span aria-hidden className="text-white/25">·</span>
             <Clock time={time} />
@@ -218,21 +218,45 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
   )
 }
 
-/** Live time, about 50% larger and in white, with fixed-width digits so ticking seconds never shift it. */
+/** Live time in white; each digit rolls into place like an odometer when it changes. */
 function Clock({ time }: { time: string }) {
   return (
-    <span aria-label={time} className="text-[1.375rem] font-bold leading-none tracking-[-0.01em] text-white md:text-[1.5rem]">
+    <span aria-label={time} className="text-[1.0625rem] font-bold leading-none tracking-[-0.01em] text-white md:text-[1.125rem]">
       {time.split('').map((ch, i) =>
         /\d/.test(ch) ? (
-          <span key={i} aria-hidden className="inline-block w-[0.6em] text-center">
-            {ch}
-          </span>
+          <RollDigit key={i} value={ch} />
         ) : (
           <span key={i} aria-hidden>
             {ch}
           </span>
         ),
       )}
+    </span>
+  )
+}
+
+function RollDigit({ value }: { value: string }) {
+  const last = useRef(value)
+  const [roll, setRoll] = useState({ from: value, to: value, n: 0 })
+
+  useEffect(() => {
+    if (value === last.current) return
+    setRoll((r) => ({ from: last.current, to: value, n: r.n + 1 }))
+    last.current = value
+  }, [value])
+
+  return (
+    <span aria-hidden className="relative inline-block w-[0.6em] overflow-hidden text-center [perspective:200px]">
+      {/* invisible digit keeps the baseline and size */}
+      <span className="invisible">0</span>
+      {roll.n > 0 && (
+        <span key={`out-${roll.n}`} className="clock-out absolute inset-0">
+          {roll.from}
+        </span>
+      )}
+      <span key={`in-${roll.n}`} className={`absolute inset-0 ${roll.n > 0 ? 'clock-in' : ''}`}>
+        {roll.to}
+      </span>
     </span>
   )
 }

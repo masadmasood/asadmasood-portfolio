@@ -120,7 +120,7 @@ function PortraitStage() {
         {/* fine outline arch tracing around the stage */}
         <path d={archPath(OUTLINE_R)} fill="none" stroke="#162238" strokeOpacity="0.16" strokeWidth="1.2" />
         <circle cx={DOT1x} cy={DOT1y} r="4.5" fill="#162238" />
-        <circle cx={DOT2x} cy={DOT2y} r="3.5" fill="#5a6a82" />
+        <circle cx={DOT2x} cy={DOT2y} r="3.5" fill="#8e7f6b" />
 
         {/* the arch itself */}
         <path d={`${archPath(ARCH.r)} Z`} fill="url(#archFill)" filter="url(#archShadow)" />

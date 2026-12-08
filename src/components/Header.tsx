@@ -35,6 +35,7 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
   const [indicator, setIndicator] = useState({ left: 0, right: 0, dir: 1 })
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
   const time = useLocalTime('Asia/Karachi')
+  const progressRef = useRef<HTMLSpanElement>(null)
 
   // Scroll state + deterministic scroll-spy: the active section is the last one whose top
   // has crossed 38% of the viewport height.
@@ -43,6 +44,8 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
     const update = () => {
       raf = 0
       const y = window.scrollY
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max).toFixed(4) : 0})`
       // hysteresis: switch on past 120px, back off only under 40px — no flicker near the top
       setScrolled((prev) => (prev ? y > 40 : y > 120))
       if (isCaseStudy) {
@@ -115,6 +118,8 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
     onNavigateHome(sectionId)
   }
 
+  const sectionLabel = links.find((l) => l.id === activeId && l.id !== 'top')?.label ?? (activeId === null && !isCaseStudy ? 'FAQ' : '')
+
   // desktop only: logo and CTA glide away once the pill takes over
   const stepAside = scrolled ? 'md:pointer-events-none md:-translate-y-4 md:opacity-0' : 'md:translate-y-0 md:opacity-100'
 
@@ -126,7 +131,16 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
         className={`absolute inset-0 bg-canvas transition-shadow duration-500 md:hidden ${
           scrolled && !open ? 'shadow-[0_1px_0_rgb(22_34_56/0.06),0_14px_30px_-20px_rgb(22_34_56/0.35)]' : ''
         }`}
-      />
+      >
+        {/* reading progress along the bottom edge */}
+        <span
+          ref={progressRef}
+          className={`absolute inset-x-0 bottom-0 h-[2px] origin-left bg-navy transition-opacity duration-300 ${
+            scrolled && !open ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={{ transform: 'scaleX(0)' }}
+        />
+      </span>
       <nav aria-label="Main" className="shell relative flex h-[4.5rem] items-center justify-between md:h-20">
         <a
           href="/"
@@ -135,6 +149,20 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
           className={`inline-flex items-center py-2 transition-[opacity,transform] duration-700 ${EASE} ${stepAside}`}
         >
           <img src={logo} alt="" className="h-9 w-auto md:h-10" />
+          {/* mobile: current section name rolls in beside the logo */}
+          <span
+            aria-hidden
+            className={`ml-3.5 flex items-center gap-3.5 transition-opacity duration-500 md:hidden ${
+              scrolled && !open && sectionLabel ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            <span className="h-5 w-px bg-navy/15" />
+            <span className="relative block h-[1.3em] overflow-hidden text-[0.9375rem] font-medium leading-[1.3] text-navy">
+              <span key={sectionLabel} className="section-roll block">
+                {sectionLabel}
+              </span>
+            </span>
+          </span>
         </a>
 
         {/* links: inline at the top on desktop, a detached floating pill once scrolled */}

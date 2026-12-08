@@ -64,7 +64,7 @@ export default function About() {
                   href={RESUME}
                   target="_blank"
                   rel="noreferrer"
-                  className="group mt-2.5 inline-flex items-center gap-1.5 border-b border-navy/25 pb-1 text-[0.9375rem] font-medium leading-none text-navy transition-colors duration-300 hover:border-navy"
+                  className="group mt-2.5 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium leading-none text-navy"
                 >
                   <RollLabel>View Resume</RollLabel>
                   <ArrowRoll icon={ArrowUpRight} size={14} strokeWidth={2} />

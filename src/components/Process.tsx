@@ -3,6 +3,7 @@ import { Code2, Compass, Layers, Rocket } from 'lucide-react'
 import { process } from '@/data'
 import { useInViewOnce } from '@/hooks'
 import Reveal from './Reveal'
+import CapabilityBand from './CapabilityBand'
 import SplitText from './SplitText'
 
 const icons = [Compass, Layers, Code2, Rocket]
@@ -57,7 +58,7 @@ export default function Process() {
   }
 
   return (
-    <section id="process" aria-labelledby="process-title" className="bg-canvas pb-28 pt-20 md:pb-44 md:pt-28">
+    <section id="process" aria-labelledby="process-title" className="bg-canvas py-28 md:py-44">
       <div className="shell">
         <div className="max-w-[40rem]">
           <Reveal>
@@ -178,6 +179,8 @@ export default function Process() {
             </ol>
           </div>
         </div>
+
+        <CapabilityBand />
       </div>
     </section>
   )

@@ -108,6 +108,13 @@ export default function WorkShowcase({ onOpenCaseStudy }: Props) {
   )
 }
 
+// intrinsic sizes of the product visuals, so space is reserved before they load (no layout jump)
+const FLOAT_SIZE: Record<string, [number, number]> = {
+  vccs: [1112, 787],
+  timesheet: [1175, 833],
+  'worker-connect': [1099, 845],
+}
+
 function Scene({
   project,
   imageLeft,
@@ -225,11 +232,18 @@ function Scene({
       <div className={`relative lg:col-span-5 ${imageLeft ? 'lg:order-1' : ''}`}>
         <Reveal
           delay={100}
-          mask
-          className={`w-[112%] max-w-none sm:w-full lg:w-[165%] ${imageLeft ? '-ml-[6%] sm:ml-0 lg:-ml-[65%]' : '-ml-[6%] sm:ml-0'}`}
+          className={`reveal-soft w-[112%] max-w-none sm:w-full lg:w-[165%] ${imageLeft ? '-ml-[6%] sm:ml-0 lg:-ml-[65%]' : '-ml-[6%] sm:ml-0'}`}
         >
           <div className="relative">
-            <img src={project.floatImage} alt={project.imageAlt} loading="lazy" className="block w-full" />
+            <img
+              src={project.floatImage}
+              alt={project.imageAlt}
+              width={FLOAT_SIZE[project.id]?.[0]}
+              height={FLOAT_SIZE[project.id]?.[1]}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full"
+            />
             <p
               className={`float-a absolute bottom-[4%] inline-flex items-center gap-2.5 rounded-full bg-white/90 px-4 py-2.5 text-[0.8125rem] font-medium text-navy shadow-[0_16px_36px_-16px_rgb(22_34_56/0.4)] backdrop-blur-md ${
                 imageLeft ? 'right-2 lg:right-4' : 'left-2 lg:left-4'

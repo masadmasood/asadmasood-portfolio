@@ -28,7 +28,7 @@ export default function Faq() {
           </div>
         </div>
 
-        <dl className="md:col-span-7">
+        <dl className="cursor-default md:col-span-7">
           {faqs.map((f, i) => (
             <Reveal key={f.q}>
               <div

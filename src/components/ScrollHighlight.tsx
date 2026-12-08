@@ -1,12 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type RefObject } from 'react'
 
 /**
- * Paragraph whose words brighten one by one as it scrolls through the viewport, so long text
- * reads like it is being narrated. Only opacity changes, so nothing shifts or shimmers.
+ * Brightens the `[data-word]` children of `ref` one after another as the element scrolls
+ * through the viewport. Only opacity changes, so nothing shifts or shimmers.
  */
-export default function ScrollHighlight({ text, className = '' }: { text: string; className?: string }) {
-  const ref = useRef<HTMLParagraphElement>(null)
-
+export function useScrollLight(ref: RefObject<HTMLElement | null>, dim = 0.22, deps: unknown[] = []) {
   useEffect(() => {
     const el = ref.current
     if (!el) return
@@ -20,11 +18,11 @@ export default function ScrollHighlight({ text, className = '' }: { text: string
       raf = 0
       const vh = window.innerHeight
       const rect = el.getBoundingClientRect()
-      // starts when the paragraph's top reaches 85% of the viewport, completes by 45%
+      // starts when the element's top reaches 85% of the viewport, completes by 45%
       const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.4 + rect.height)))
       const lit = progress * words.length
       words.forEach((w, i) => {
-        w.style.opacity = (0.22 + 0.78 * Math.min(1, Math.max(0, lit - i))).toFixed(3)
+        w.style.opacity = (dim + (1 - dim) * Math.min(1, Math.max(0, lit - i))).toFixed(3)
       })
     }
     const onScroll = () => {
@@ -38,7 +36,14 @@ export default function ScrollHighlight({ text, className = '' }: { text: string
       window.removeEventListener('resize', onScroll)
       cancelAnimationFrame(raf)
     }
-  }, [text])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps)
+}
+
+/** Paragraph whose words brighten one by one as it scrolls through, so long text reads like narration. */
+export default function ScrollHighlight({ text, className = '' }: { text: string; className?: string }) {
+  const ref = useRef<HTMLParagraphElement>(null)
+  useScrollLight(ref, 0.22, [text])
 
   return (
     <p ref={ref} className={className} aria-label={text}>
