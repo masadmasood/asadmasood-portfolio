@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import portrait from '@/assets/portrait.webp'
 import RollLabel from './RollLabel'
@@ -34,15 +35,43 @@ const TRI_FRONT = roundedTriangle(372, 392, 178, 52, -30)
 const TRI_ORBIT = roundedTriangle(300, 330, 312, 92)
 
 export default function Hero({ ready = true }: { ready?: boolean }) {
+  const sectionRef = useRef<HTMLElement>(null)
+  const textRef = useRef<HTMLDivElement>(null)
+  const visualRef = useRef<HTMLDivElement>(null)
+
+  // Opening shot drifts away as the story begins: text lifts and fades, portrait sinks slower.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const section = sectionRef.current
+      if (!section || !textRef.current || !visualRef.current) return
+      const p = Math.min(1, Math.max(0, window.scrollY / section.offsetHeight))
+      textRef.current.style.transform = `translate3d(0, ${Math.round(-p * 90)}px, 0)`
+      textRef.current.style.opacity = (1 - p * 0.9).toFixed(3)
+      visualRef.current.style.transform = `translate3d(0, ${Math.round(p * 60)}px, 0)`
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
+
   return (
-    <section id="top" className={`relative overflow-hidden bg-canvas ${ready ? '' : 'hero-wait'}`}>
+    <section id="top" ref={sectionRef} className={`relative overflow-hidden bg-canvas ${ready ? '' : 'hero-wait'}`}>
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute -right-[12%] top-[4%] size-[50rem] rounded-full bg-[radial-gradient(closest-side,#ece8e0,transparent)]" />
         <div className="absolute -left-[18%] bottom-[-30%] size-[40rem] rounded-full bg-[radial-gradient(closest-side,#f2efe9,transparent)]" />
       </div>
 
       <div className="shell relative grid items-center gap-y-10 pt-28 md:pt-32 lg:min-h-[48rem] lg:grid-cols-12 lg:gap-x-6">
-        <div className="relative z-10 lg:col-span-6 lg:pb-24">
+        <div ref={textRef} className="relative z-10 lg:col-span-7 lg:pb-24">
           <p className="t-eyebrow rise">Software &amp; Product Engineer</p>
 
           <SplitText
@@ -51,7 +80,7 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
             play={ready}
             delay={120}
             text="I design and build digital products people actually use."
-            className="t-display mt-6 max-w-[15ch]"
+            className="t-display mt-6 max-w-[16ch]"
           />
 
           <p className="t-lead rise mt-7 max-w-[33rem] text-slate [animation-delay:420ms]">
@@ -81,15 +110,17 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
           </div>
         </div>
 
-        <div className="rise relative lg:col-span-6 lg:self-end [animation-delay:220ms]">
-          <PortraitStage />
+        <div className="rise relative lg:col-span-5 lg:self-end [animation-delay:220ms]">
+          <div ref={visualRef} className="lg:-ml-[22%] lg:w-[122%]">
+            <PortraitStage />
+          </div>
         </div>
       </div>
     </section>
   )
 }
 
-/** Portrait framed by two overlapping rounded triangles and a slowly rotating triangular orbit. */
+/** Portrait framed by two overlapping rounded triangles and a fine triangular outline — all static. */
 function PortraitStage() {
   return (
     <figure className="relative mx-auto aspect-[1/1.04] w-full max-w-[34rem] lg:max-w-[42rem]">
@@ -108,13 +139,13 @@ function PortraitStage() {
           </filter>
         </defs>
 
-        <g className="tri-sway" style={{ transformOrigin: '300px 340px', transformBox: 'view-box' }}>
+        <g>
           <path d={TRI_BACK} fill="url(#triBack)" filter="url(#triShadow)" />
         </g>
-        <g className="tri-sway-rev" style={{ transformOrigin: '372px 392px', transformBox: 'view-box' }}>
+        <g>
           <path d={TRI_FRONT} fill="url(#triFront)" />
         </g>
-        <g className="orbit" style={{ transformOrigin: '300px 330px', transformBox: 'view-box' }}>
+        <g>
           <path d={TRI_ORBIT} fill="none" stroke="#162238" strokeOpacity="0.16" strokeWidth="1.1" />
           <circle cx="300" cy="110" r="4.5" fill="#162238" />
           <circle cx="435.1" cy="252" r="3.5" fill="#8e7f6b" />

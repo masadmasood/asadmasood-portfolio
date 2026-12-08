@@ -5,7 +5,7 @@ let lenis: Lenis | null = null
 /** Start Lenis smooth scrolling (skipped when the user prefers reduced motion). */
 export function startSmoothScroll() {
   if (lenis || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {}
-  lenis = new Lenis({ lerp: 0.09, smoothWheel: true, anchors: true })
+  lenis = new Lenis({ lerp: 0.12, smoothWheel: true, anchors: true })
   let raf = 0
   const loop = (time: number) => {
     lenis?.raf(time)

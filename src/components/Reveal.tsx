@@ -5,10 +5,12 @@ type Props = {
   delay?: number
   className?: string
   style?: CSSProperties
+  /** Open the content from a smaller window instead of fading it in. */
+  mask?: boolean
 }
 
 /** Fades, de-blurs and lifts its content into place the first time it scrolls into view. */
-export default function Reveal({ children, delay = 0, className = '', style }: Props) {
+export default function Reveal({ children, delay = 0, className = '', style, mask = false }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(false)
 
@@ -31,7 +33,7 @@ export default function Reveal({ children, delay = 0, className = '', style }: P
   return (
     <div
       ref={ref}
-      className={`reveal ${shown ? 'is-visible' : ''} ${className}`}
+      className={`reveal ${mask ? 'reveal-mask' : ''} ${shown ? 'is-visible' : ''} ${className}`}
       style={{ transitionDelay: `${delay}ms`, ...style }}
     >
       {children}

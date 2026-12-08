@@ -3,12 +3,13 @@ import logo from '@/assets/logo-navy.png'
 import portrait from '@/assets/portrait.webp'
 import Reveal from './Reveal'
 import RollLabel from './RollLabel'
+import SplitText from './SplitText'
 
 export default function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="bg-surface py-24 md:py-36">
       <div className="shell grid items-center gap-14 md:grid-cols-12 md:gap-12 lg:gap-16">
-        <Reveal className="md:col-span-5">
+        <Reveal className="md:col-span-5" mask>
           <figure className="group relative mx-auto max-w-[28rem]">
             <span
               aria-hidden
@@ -30,11 +31,11 @@ export default function About() {
           <Reveal>
             <p className="t-eyebrow">About Me</p>
           </Reveal>
-          <Reveal delay={80}>
-            <h2 id="about-title" className="t-h2 mt-4 max-w-[20ch]">
-              A Product-Focused Engineer Who Enjoys Design and Engineering.
-            </h2>
-          </Reveal>
+          <SplitText
+            id="about-title"
+            text="A Product-Focused Engineer Who Enjoys Design and Engineering."
+            className="t-h2 mt-4 max-w-[20ch]"
+          />
           <Reveal delay={160}>
             <div className="t-lead mt-7 max-w-[36rem] space-y-5 text-slate">
               <p>

@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import WorkShowcase from '@/components/WorkShowcase'
-import BackToTop from '@/components/BackToTop'
 import Intro from '@/components/Intro'
 import CaseStudyPage from '@/components/CaseStudyPage'
 import Process from '@/components/Process'
@@ -97,7 +96,6 @@ export default function App() {
         )}
       </main>
       <Footer onNavigateHome={navigateHome} onOpenCaseStudy={openCaseStudy} />
-      <BackToTop />
     </>
   )
 }

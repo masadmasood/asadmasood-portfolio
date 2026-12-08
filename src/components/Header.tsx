@@ -38,7 +38,8 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
     const update = () => {
       raf = 0
       const y = window.scrollY
-      setScrolled(y > 80)
+      // hysteresis: switch on past 120px, back off only under 40px — no flicker near the top
+      setScrolled((prev) => (prev ? y > 40 : y > 120))
       if (isCaseStudy) {
         setActiveId(null)
         return
@@ -141,7 +142,7 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
                       href={l.id === 'top' ? '/' : `/#${l.id}`}
                       onClick={(e) => go(e, l.id)}
                       aria-current={active ? 'true' : undefined}
-                      className={`group relative block rounded-full px-2.5 py-1.5 text-[0.8125rem] font-medium transition-colors duration-500 sm:px-3.5 md:px-4 md:py-2 md:text-[0.9375rem] ${
+                      className={`group relative flex h-8 items-center rounded-full px-2.5 pb-px text-[0.8125rem] font-medium transition-colors duration-500 sm:px-3.5 md:h-9 md:px-4 md:text-[0.9375rem] ${
                         active ? (scrolled ? 'text-white' : 'text-navy') : 'text-slate hover:text-navy'
                       }`}
                     >
@@ -170,7 +171,7 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="grid size-11 cursor-pointer place-items-center rounded-full bg-white/85 text-navy shadow-[0_8px_20px_-10px_rgb(22_34_56/0.35),0_0_0_1px_rgb(22_34_56/0.08)] md:hidden"
+            className="grid size-11 place-items-center rounded-full bg-white/85 text-navy shadow-[0_8px_20px_-10px_rgb(22_34_56/0.35),0_0_0_1px_rgb(22_34_56/0.08)] md:hidden"
           >
             {open ? <X size={20} strokeWidth={1.8} aria-hidden /> : <Menu size={20} strokeWidth={1.8} aria-hidden />}
           </button>

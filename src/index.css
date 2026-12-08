@@ -38,6 +38,19 @@
     font-size: 1.0625rem;
     line-height: 1.65;
   }
+  @media (pointer: fine) {
+    html,
+    a,
+    button,
+    summary,
+    [role='tab'] {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M5 3.2 5.2 20.4 9.7 16.2 12.6 22.6 15.7 21.2 12.9 14.9 19 14.6Z' fill='%2310192b' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, auto;
+    }
+    input,
+    textarea {
+      cursor: text;
+    }
+  }
   ::selection {
     background: var(--color-navy);
     color: #fff;
@@ -98,12 +111,14 @@
     background: currentColor;
   }
 
-  /* ---------- Buttons: calm, tactile, no fill effects ---------- */
+  /* ---------- Buttons: water fills the button like a bucket on hover ---------- */
   .btn-primary,
   .btn-outline,
   .btn-light,
   .btn-outline-light {
     position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     gap: 0.625rem;
@@ -114,11 +129,38 @@
     font-size: 0.9375rem;
     font-weight: 500;
     white-space: nowrap;
-    cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition-property: background-color, color, border-color, box-shadow, transform;
-    transition-duration: 0.45s;
+    transition-property: color, border-color, box-shadow, transform;
+    transition-duration: 0.5s, 0.5s, 0.4s, 0.18s;
     transition-timing-function: var(--ease-expo);
+  }
+  .btn-primary::before,
+  .btn-outline::before,
+  .btn-light::before,
+  .btn-outline-light::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: calc(100% + 14px);
+    background: var(--liquid);
+    -webkit-mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 14'%3E%3Cpath d='M0 7 Q12 0 24 7 T48 7 V14 H0 Z'/%3E%3C/svg%3E") repeat-x 0 0 / 2.5rem 14px,
+      linear-gradient(#000 0 0) no-repeat 0 13px / 100% 100%;
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 14'%3E%3Cpath d='M0 7 Q12 0 24 7 T48 7 V14 H0 Z'/%3E%3C/svg%3E") repeat-x 0 0 / 2.5rem 14px,
+      linear-gradient(#000 0 0) no-repeat 0 13px / 100% 100%;
+    pointer-events: none;
+    transition: top 0.85s var(--ease-expo);
+    animation: wave-drift 1.6s linear infinite;
+  }
+  .btn-primary:hover::before,
+  .btn-outline:hover::before,
+  .btn-light:hover::before,
+  .btn-outline-light:hover::before {
+    top: -14px;
   }
   .btn-primary:active,
   .btn-outline:active,
@@ -127,6 +169,7 @@
     transform: scale(0.97);
   }
   .btn-primary {
+    --liquid: #0a1220;
     background: var(--color-navy);
     color: #fff;
     box-shadow:
@@ -134,39 +177,51 @@
       0 10px 24px -12px rgb(22 34 56 / 0.55);
   }
   .btn-primary:hover {
-    background: var(--color-ink);
     box-shadow:
       0 1px 2px rgb(16 25 43 / 0.18),
       0 18px 36px -14px rgb(22 34 56 / 0.6);
   }
   .btn-outline {
+    --liquid: var(--color-navy);
     border: 1px solid rgb(22 34 56 / 0.2);
     background: rgb(255 255 255 / 0.6);
     color: var(--color-navy);
-    box-shadow: 0 1px 2px rgb(16 25 43 / 0.04);
   }
   .btn-outline:hover {
+    color: #fff;
     border-color: var(--color-navy);
-    background: #fff;
-    box-shadow: 0 14px 30px -16px rgb(22 34 56 / 0.35);
+    box-shadow: 0 14px 30px -16px rgb(22 34 56 / 0.45);
   }
   .btn-light {
+    --liquid: #e9e4da;
     background: #fff;
     color: var(--color-navy);
     font-weight: 600;
     box-shadow: 0 10px 28px -12px rgb(0 0 0 / 0.45);
   }
-  .btn-light:hover {
-    background: var(--color-stone);
-  }
   .btn-outline-light {
+    --liquid: #fff;
     border: 1px solid rgb(255 255 255 / 0.28);
     background: transparent;
     color: #fff;
   }
   .btn-outline-light:hover {
-    border-color: rgb(255 255 255 / 0.75);
-    background: rgb(255 255 255 / 0.08);
+    color: var(--color-navy);
+    border-color: #fff;
+  }
+
+  /* cinematic image reveal: the frame opens from a smaller window */
+  .reveal.reveal-mask {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    clip-path: inset(12% 9% 12% 9% round 1.75rem);
+    transition-property: clip-path;
+    transition-duration: 1.6s;
+  }
+  .reveal.reveal-mask.is-visible {
+    /* settles slightly outside the box so shadows and decorative corners are never cut */
+    clip-path: inset(-3rem -3rem -3rem -3rem round 0);
   }
 
   /* water surface used by the scroll-progress arrow */
@@ -270,6 +325,16 @@
   }
 }
 
+@keyframes wave-drift {
+  to {
+    -webkit-mask-position:
+      2.5rem 0,
+      0 13px;
+    mask-position:
+      2.5rem 0,
+      0 13px;
+  }
+}
 @keyframes water-drift {
   to {
     -webkit-mask-position: 1.75rem 0;
@@ -335,6 +400,13 @@
     animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
+  }
+  .btn-primary::before,
+  .btn-outline::before,
+  .btn-light::before,
+  .btn-outline-light::before,
+  .reveal.reveal-mask {
+    clip-path: none !important;
   }
   .btn-primary::before,
   .btn-outline::before,

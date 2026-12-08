@@ -1,21 +1,18 @@
 import { faqs, EMAIL } from '@/data'
 import Reveal from './Reveal'
+import SplitText from './SplitText'
 
 /** Always-open answers; the heading stays pinned while the answers scroll past. */
 export default function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="bg-surface py-24 md:py-36">
-      <div className="shell grid gap-12 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-4">
+      <div className="shell grid gap-12 md:grid-cols-12 md:gap-0">
+        <div className="md:col-span-5 md:pr-10">
           <div className="md:sticky md:top-32">
             <Reveal>
               <p className="t-eyebrow">FAQ</p>
             </Reveal>
-            <Reveal delay={80}>
-              <h2 id="faq-title" className="t-h2 mt-4">
-                Questions, Answered.
-              </h2>
-            </Reveal>
+            <SplitText id="faq-title" text="Questions, Answered." className="t-h2 mt-4" />
             <Reveal delay={160}>
               <p className="t-lead mt-5 max-w-[22rem] text-slate">
                 What founders and studios usually ask before we start. Anything else,{' '}
@@ -31,15 +28,23 @@ export default function Faq() {
           </div>
         </div>
 
-        <dl className="md:col-span-7 md:col-start-6">
-          {faqs.map((f) => (
+        <dl className="md:col-span-7">
+          {faqs.map((f, i) => (
             <Reveal key={f.q}>
-              <div className="relative border-b border-line py-9 pl-8 md:py-11">
-                <span aria-hidden className="absolute left-0 top-[3rem] h-px w-4 bg-bronze md:top-[3.5rem]" />
+              <div
+                className={`relative grid grid-cols-[2.75rem_1fr] py-9 md:grid-cols-[3.5rem_1fr] md:py-11 ${
+                  i < faqs.length - 1 ? 'border-b border-line' : ''
+                } ${i === 0 ? 'pt-0 md:pt-0' : ''}`}
+              >
+                <span aria-hidden className="pt-1.5 text-[0.875rem] font-bold tabular-nums text-bronze md:pt-2">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
                 <dt className="text-[1.375rem] font-bold leading-snug tracking-[-0.024em] text-navy md:text-[1.5rem]">
                   {f.q}
                 </dt>
-                <dd className="t-lead mt-3 max-w-[36rem] text-slate">{f.a}</dd>
+                <dd className="t-lead mt-3 max-w-[34rem] text-slate">{f.a}</dd>
+                </div>
               </div>
             </Reveal>
           ))}

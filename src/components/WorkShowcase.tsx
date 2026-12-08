@@ -45,11 +45,12 @@ export default function WorkShowcase({ onOpenCaseStudy }: Props) {
         const next = sheets[i + 1]
         const covered = next ? clamp((vh - next.getBoundingClientRect().top) / (vh - pins[i + 1])) : 0
 
-        const y = (1 - enter) * 80 - covered * 36
-        inner.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${(1 - covered * 0.06).toFixed(4)})`
-        inner.style.opacity = ((0.2 + 0.8 * enter) * (1 - covered * 0.65)).toFixed(3)
-        // the arriving sheet starts see-through and settles into solid white
-        surface.style.backgroundColor = i === 0 ? '' : `rgb(255 255 255 / ${(0.5 + 0.5 * enter).toFixed(3)})`
+        // whole-pixel translate + opacity only (no scaling) keeps text perfectly crisp
+        const y = Math.round((1 - enter) * 56 - covered * 28)
+        inner.style.transform = `translate3d(0, ${y}px, 0)`
+        inner.style.opacity = ((0.45 + 0.55 * enter) * (1 - covered * 0.5)).toFixed(3)
+        // the arriving sheet is near-solid from the start and settles into pure white
+        surface.style.backgroundColor = i === 0 ? '' : `rgb(255 255 255 / ${(0.9 + 0.1 * enter).toFixed(3)})`
       })
     }
     const onScroll = () => {
@@ -95,7 +96,7 @@ export default function WorkShowcase({ onOpenCaseStudy }: Props) {
                 i > 0 ? 'shadow-[0_-40px_80px_-40px_rgb(22_34_56/0.3)]' : ''
               }`}
             >
-              <div data-sheet-inner className="w-full origin-top pb-16 pt-24 will-change-transform lg:pb-24 lg:pt-28">
+              <div data-sheet-inner className="w-full pb-16 pt-24 lg:pb-24 lg:pt-28">
                 <Scene project={project} imageLeft={i % 2 === 1} onOpenCaseStudy={onOpenCaseStudy} />
               </div>
             </div>
@@ -159,10 +160,19 @@ function Scene({
               <dd className="mt-1 text-[1rem] font-bold leading-snug text-navy">{project.role}</dd>
             </div>
             <div>
+              <dt className="text-[0.8125rem] font-medium text-muted">Duration</dt>
+              <dd className="mt-1 text-[1rem] font-bold leading-snug text-accent">{project.duration}</dd>
+            </div>
+            <div className="col-span-2">
               <dt className="text-[0.8125rem] font-medium text-muted">Timeline</dt>
-              <dd className="mt-1 text-[1rem] font-bold leading-snug text-accent tabular-nums">
-                <span className="block">{project.start}</span>
-                <span className="block text-navy/55">to {project.end}</span>
+              <dd className="mt-2.5 flex items-center gap-4 text-[0.9375rem] font-bold text-navy tabular-nums">
+                <span>{project.start}</span>
+                <span aria-hidden className="relative h-px w-full max-w-[9rem] flex-1 bg-navy/12">
+                  <span className="absolute inset-y-0 left-0 w-full origin-left bg-accent/70" />
+                  <span className="absolute left-0 top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent ring-4 ring-accent/10" />
+                  <span className="absolute right-0 top-1/2 size-2 -translate-y-1/2 translate-x-1/2 rounded-full border-2 border-accent bg-surface" />
+                </span>
+                <span>{project.end}</span>
               </dd>
             </div>
             <div className="col-span-2">
@@ -207,16 +217,13 @@ function Scene({
 
       {/* 5 columns: floating product visual bleeding off the page edge */}
       <div className={`relative lg:col-span-5 ${imageLeft ? 'lg:order-1' : ''}`}>
-        <Reveal delay={100}>
+        <Reveal
+          delay={100}
+          mask
+          className={`w-[112%] max-w-none sm:w-full lg:w-[165%] ${imageLeft ? '-ml-[6%] sm:ml-0 lg:-ml-[65%]' : '-ml-[6%] sm:ml-0'}`}
+        >
           <div className="relative">
-            <img
-              src={project.floatImage}
-              alt={project.imageAlt}
-              loading="lazy"
-              className={`block w-[112%] max-w-none sm:w-full lg:w-[165%] ${
-                imageLeft ? '-ml-[6%] sm:ml-0 lg:-ml-[65%]' : '-ml-[6%] sm:ml-0'
-              }`}
-            />
+            <img src={project.floatImage} alt={project.imageAlt} loading="lazy" className="block w-full" />
             <p
               className={`float-a absolute bottom-[4%] inline-flex items-center gap-2.5 rounded-full bg-white/90 px-4 py-2.5 text-[0.8125rem] font-medium text-navy shadow-[0_16px_36px_-16px_rgb(22_34_56/0.4)] backdrop-blur-md ${
                 imageLeft ? 'right-2 lg:right-4' : 'left-2 lg:left-4'

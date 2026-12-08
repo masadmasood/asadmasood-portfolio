@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { BriefcaseBusiness, GraduationCap } from 'lucide-react'
 import { education, experience } from '@/data'
 import Reveal from './Reveal'
+import SplitText from './SplitText'
 
 type Tab = 'experience' | 'education'
 
 const ACTIVE_DOT = 'border-navy bg-navy text-white shadow-[0_0_0_6px_rgb(22_34_56/0.09),0_10px_22px_-8px_rgb(22_34_56/0.55)]'
+const DOT_CENTER = 22 // size-11 dot → 44px / 2
 const IDLE_DOT = 'border-line bg-surface text-muted shadow-[0_6px_14px_-8px_rgb(22_34_56/0.25)]'
 
 /**
@@ -18,6 +20,7 @@ export default function Experience() {
   const refs = { experience: useRef<HTMLOListElement>(null), education: useRef<HTMLOListElement>(null) }
   const [progress, setProgress] = useState(0)
   const [active, setActive] = useState(-1)
+  const [railEnd, setRailEnd] = useState(0)
 
   useEffect(() => {
     let raf = 0
@@ -27,7 +30,13 @@ export default function Experience() {
       if (!list) return
       const mark = window.innerHeight * 0.6
       const rect = list.getBoundingClientRect()
-      setProgress(Math.min(1, Math.max(0, (mark - rect.top) / Math.max(rect.height, 1))))
+      // the rail runs from the first icon's centre to the last icon's centre
+      const items = list.querySelectorAll<HTMLElement>(':scope > li')
+      const last = items[items.length - 1]
+      const end = last ? last.offsetTop + DOT_CENTER : rect.height
+      const length = Math.max(end - DOT_CENTER, 1)
+      setRailEnd(end)
+      setProgress(Math.min(1, Math.max(0, (mark - rect.top - DOT_CENTER) / length)))
       let a = -1
       list.querySelectorAll<HTMLElement>('[data-dot]').forEach((d, i) => {
         if (d.getBoundingClientRect().top < mark) a = i
@@ -64,28 +73,28 @@ export default function Experience() {
 
   const Rail = () => (
     <>
-      <span aria-hidden className="absolute bottom-4 left-[21.5px] top-4 w-px bg-line" />
       <span
         aria-hidden
-        className="absolute left-[21.5px] top-4 w-px origin-top bg-navy transition-[height] duration-200"
-        style={{ height: `calc(${progress * 100}% - 2rem)` }}
+        className="absolute left-[21.5px] w-px bg-line"
+        style={{ top: DOT_CENTER, height: Math.max(railEnd - DOT_CENTER, 0) }}
+      />
+      <span
+        aria-hidden
+        className="absolute left-[21.5px] w-px origin-top bg-navy transition-[height] duration-200"
+        style={{ top: DOT_CENTER, height: Math.round(progress * Math.max(railEnd - DOT_CENTER, 0)) }}
       />
     </>
   )
 
   return (
     <section id="experience" aria-labelledby="exp-title" className="bg-canvas py-24 md:py-36">
-      <div className="shell grid gap-12 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-4">
+      <div className="shell grid gap-12 md:grid-cols-12 md:gap-0">
+        <div className="md:col-span-5 md:pr-10">
           <div className="md:sticky md:top-28">
             <Reveal>
               <p className="t-eyebrow">Background</p>
             </Reveal>
-            <Reveal delay={80}>
-              <h2 id="exp-title" className="t-h2 mt-4">
-                Experience &amp; Education
-              </h2>
-            </Reveal>
+            <SplitText id="exp-title" text="Experience & Education" className="t-h2 mt-4" />
             <Reveal delay={160}>
               <p className="t-lead mt-5 max-w-[22rem] text-slate">
                 From on-site UI engineering to owning production software for teams in New York and Vancouver.
@@ -115,7 +124,7 @@ export default function Experience() {
                     aria-controls={`panel-${key}`}
                     tabIndex={tab === key ? 0 : -1}
                     onClick={() => setTab(key)}
-                    className={`relative z-10 inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300 ${
+                    className={`relative z-10 inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300 ${
                       tab === key ? 'text-white' : 'text-slate hover:text-navy'
                     }`}
                   >
@@ -133,7 +142,7 @@ export default function Experience() {
         </div>
 
         {/* Both panels occupy the same cell; the cell keeps the taller height so nothing jumps */}
-        <div className="grid min-h-[30rem] md:col-span-7 md:col-start-6">
+        <div className="grid min-h-[30rem] md:col-span-7">
           <ol
             id="panel-experience"
             role="tabpanel"
@@ -146,7 +155,7 @@ export default function Experience() {
             {experience.map((job, i) => {
               const on = tab === 'experience' && i <= active
               return (
-                <li key={job.org} className="relative pb-14 pl-[4.25rem] last:pb-0">
+                <li key={job.org} className="relative pb-16 pl-[4.25rem] last:pb-0 md:pb-20">
                   <span
                     data-dot
                     aria-hidden
@@ -186,7 +195,7 @@ export default function Experience() {
             {education.map((item, j) => {
               const on = tab === 'education' && j <= active
               return (
-                <li key={item.degree} className="relative pb-14 pl-[4.25rem] last:pb-0">
+                <li key={item.degree} className="relative pb-16 pl-[4.25rem] last:pb-0 md:pb-20">
                   <span
                     data-dot
                     aria-hidden

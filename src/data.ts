@@ -18,6 +18,7 @@ export type Project = {
   sector: string
   start: string
   end: string
+  duration: string
   period: string
   role: string
   statement: string
@@ -53,6 +54,7 @@ export const projects: Project[] = [
     sector: 'EdTech Startup',
     start: '2024',
     end: '2025',
+    duration: '1 Year',
     period: '2024 – 2025',
     role: 'Product & Full Stack Engineer',
     statement: 'An AI-powered career and degree guidance platform for students — designed, engineered, and launched end to end.',
@@ -112,6 +114,7 @@ export const projects: Project[] = [
     sector: 'Enterprise SaaS',
     start: 'Sep 2025',
     end: 'Jan 2026',
+    duration: '5 Months',
     period: 'Sep 2025 – Jan 2026',
     role: 'MERN Stack Developer',
     statement: 'A multi-role ERP for timesheets, approvals, and reporting that replaced spreadsheet tracking with one structured queue.',
@@ -170,6 +173,7 @@ export const projects: Project[] = [
     sector: 'Government Sector',
     start: 'Feb 2026',
     end: 'May 2026',
+    duration: '4 Months',
     period: 'Feb 2026 – May 2026',
     role: 'Java & JavaScript Developer',
     statement: 'Migrating a live New York City government workforce platform from Java to React, module by module, with zero downtime.',
@@ -294,18 +298,18 @@ export const education = [
 export const faqs = [
   {
     q: 'Do You Work Remotely With International Teams?',
-    a: "Yes. I'm based in Gujranwala, Pakistan (PKT, UTC+5) and work fully remotely. I've shipped production work with teams in New York and Vancouver, and I'm comfortable working async with clear written updates, plus scheduled overlap for calls and reviews.",
+    a: "Yes. I work fully remotely from Pakistan (UTC+5) and have shipped with teams in New York and Vancouver, with clear async updates and overlap for calls.",
   },
   {
     q: 'What Kind of Products Do You Build Best?',
-    a: "Workflow-driven business software — SaaS platforms, ERP-style internal tools, multi-role approval dashboards, reporting systems, and workforce platforms. I'm strongest where real business rules, user roles, and data-heavy screens need to come together in one clear interface.",
+    a: 'Workflow-driven business software: SaaS platforms, internal tools, multi-role dashboards and reporting, where real rules and data meet one clear interface.',
   },
   {
     q: 'Which Technologies Do You Use?',
-    a: 'React and Next.js on the frontend; Node.js, Express, and FastAPI on the backend; MongoDB or MySQL for data. I write TypeScript, style with Tailwind CSS, rely on TanStack Table and React Hook Form for data-heavy interfaces, and deploy on Vercel.',
+    a: 'React and Next.js, Node.js and FastAPI, MongoDB or MySQL, all in TypeScript with Tailwind CSS, deployed on Vercel.',
   },
   {
     q: 'Do You Take Freelance or Contract Projects?',
-    a: "Yes. I'm open to freelance projects, short-term contracts, and full-time roles. Send a short note with what you're building, your timeline, and where you need help, and I'll reply personally with how I'd approach it.",
+    a: "Yes, freelance, contract and full-time. Send a short note on what you're building and I'll reply personally.",
   },
 ]
