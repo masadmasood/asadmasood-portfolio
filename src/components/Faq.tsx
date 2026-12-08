@@ -18,7 +18,7 @@ export default function Faq() {
                 The things founders and teams usually ask first. Anything else,{' '}
                 <a
                   href={`mailto:${EMAIL}?subject=Question`}
-                  className="font-medium text-navy underline decoration-bronze/70 underline-offset-4"
+                  className="font-medium text-navy underline decoration-detail/70 underline-offset-4"
                 >
                   just ask
                 </a>
@@ -32,18 +32,21 @@ export default function Faq() {
           {faqs.map((f, i) => (
             <Reveal key={f.q}>
               <div
-                className={`relative grid grid-cols-[2.75rem_1fr] py-6 md:grid-cols-[3.5rem_1fr] md:py-7 ${
+                className={`group relative grid grid-cols-[2.75rem_1fr] py-6 md:grid-cols-[3.5rem_1fr] md:py-7 ${
                   i < faqs.length - 1 ? 'border-b border-line' : ''
                 } ${i === 0 ? 'pt-0 md:pt-0' : ''}`}
               >
-                <span aria-hidden className="pt-1.5 text-[0.875rem] font-bold tabular-nums text-bronze md:pt-2">
-                  {String(i + 1).padStart(2, '0')}
+                <span aria-hidden className="pt-1.5 md:pt-2">
+                  <span className="block text-[0.875rem] font-bold tabular-nums text-detail transition-colors duration-300 group-hover:text-navy">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="mt-1.5 block h-[2px] w-5 origin-left scale-x-0 rounded-full bg-navy transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-x-100" />
                 </span>
                 <div>
-                <dt className="text-[1.375rem] font-bold leading-snug tracking-[-0.024em] text-navy md:text-[1.5rem]">
-                  {f.q}
-                </dt>
-                <dd className="t-lead mt-2 max-w-[34rem] text-slate">{f.a}</dd>
+                  <dt className="text-[1.375rem] font-bold leading-snug tracking-[-0.024em] text-navy transition-colors duration-300 group-hover:text-accent md:text-[1.5rem]">
+                    {f.q}
+                  </dt>
+                  <dd className="t-lead mt-2 max-w-[34rem] text-slate transition-colors duration-300 group-hover:text-ink">{f.a}</dd>
                 </div>
               </div>
             </Reveal>

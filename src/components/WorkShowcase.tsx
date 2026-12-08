@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { ArrowUpRight, Globe, ShieldCheck, Workflow } from 'lucide-react'
 import { EMAIL, projects, type Project } from '@/data'
 import Reveal from './Reveal'
+import ArrowRoll from './ArrowRoll'
 import RollLabel from './RollLabel'
 import SplitText from './SplitText'
 
@@ -157,7 +158,7 @@ function Scene({
           <ul className="mt-5 max-w-[34rem] space-y-2">
             {project.points.map((point) => (
               <li key={point} className="flex items-baseline gap-3 text-[0.9375rem] leading-relaxed text-slate">
-                <span aria-hidden className="relative -top-[0.2em] h-px w-3.5 shrink-0 bg-bronze" />
+                <span aria-hidden className="relative -top-[0.2em] h-px w-3.5 shrink-0 bg-detail" />
                 {point}
               </li>
             ))}
@@ -203,22 +204,17 @@ function Scene({
               className="btn-primary group"
             >
               <RollLabel>View Case Study</RollLabel>
-              <ArrowUpRight
-                size={17}
-                strokeWidth={2}
-                aria-hidden
-                className="transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
+              <ArrowRoll icon={ArrowUpRight} size={17} strokeWidth={2} />
             </a>
             {project.liveUrl ? (
               <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn-outline group">
                 <RollLabel>Visit Live Site</RollLabel>
-                <ArrowUpRight size={16} strokeWidth={1.85} aria-hidden />
+                <ArrowRoll icon={ArrowUpRight} size={16} strokeWidth={1.85} />
               </a>
             ) : (
               <a href={`mailto:${EMAIL}?subject=Project%20Inquiry`} className="btn-outline group">
                 <RollLabel>Start a Similar Project</RollLabel>
-                <ArrowUpRight size={16} strokeWidth={1.85} aria-hidden />
+                <ArrowRoll icon={ArrowUpRight} size={16} strokeWidth={1.85} />
               </a>
             )}
           </div>

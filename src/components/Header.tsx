@@ -5,6 +5,7 @@ import { EMAIL, GITHUB, LINKEDIN, RESUME } from '@/data'
 import { useLocalTime } from '@/hooks'
 import { lockScroll } from '@/lib/smoothScroll'
 import { GitHubIcon, LinkedInIcon } from './BrandIcons'
+import ArrowRoll from './ArrowRoll'
 import RollLabel from './RollLabel'
 
 const links = [
@@ -190,12 +191,7 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
         <div className={`flex items-center gap-3 transition-[opacity,transform] duration-700 ${EASE} ${stepAside}`}>
           <a href={`mailto:${EMAIL}?subject=Let%27s%20Connect`} className="btn-primary group hidden h-11 md:inline-flex">
             <RollLabel>Let&apos;s Connect</RollLabel>
-            <ArrowUpRight
-              size={16}
-              strokeWidth={2}
-              aria-hidden
-              className="transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:rotate-45"
-            />
+            <ArrowRoll icon={ArrowUpRight} size={16} strokeWidth={2} />
           </a>
           <button
             type="button"
@@ -256,7 +252,7 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
                 >
                   <span className="w-6 text-[0.75rem] font-bold tabular-nums text-muted">{String(i + 1).padStart(2, '0')}</span>
                   <span className="text-[2rem] font-bold leading-tight tracking-[-0.035em] text-navy">{l.label}</span>
-                  {active && <span aria-hidden className="ml-auto size-2 rounded-full bg-bronze" />}
+                  {active && <span aria-hidden className="ml-auto size-2 rounded-full bg-detail" />}
                 </a>
               </li>
             )
@@ -276,7 +272,7 @@ export default function Header({ onNavigateHome, isCaseStudy }: Props) {
             className="btn-primary group mt-5 w-full justify-center"
           >
             <RollLabel>Let&apos;s Connect</RollLabel>
-            <ArrowUpRight size={17} strokeWidth={2} aria-hidden />
+            <ArrowRoll icon={ArrowUpRight} size={17} strokeWidth={2} />
           </a>
           <div className="mt-6 flex items-center justify-between">
             <div className="flex gap-2">

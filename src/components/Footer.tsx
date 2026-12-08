@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, Copy } from 'lucide-react'
 import logoLight from '@/assets/logo-light.png'
 import { EMAIL, GITHUB, LINKEDIN, RESUME, WHATSAPP, projects } from '@/data'
 import { useLocalTime } from '@/hooks'
+import ArrowRoll from './ArrowRoll'
 import RollLabel from './RollLabel'
 import SplitText from './SplitText'
 
@@ -124,14 +125,13 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <a href={`mailto:${EMAIL}?subject=Let%27s%20Connect`} className="btn-light group">
                 <RollLabel>Let&apos;s Connect</RollLabel>
-                <ArrowUpRight
-                  size={17}
-                  strokeWidth={2}
-                  aria-hidden
-                  className="transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:rotate-45"
-                />
+                <ArrowRoll icon={ArrowUpRight} size={17} strokeWidth={2} />
               </a>
-              <button type="button" onClick={copyEmail} className="btn-outline-light group">
+              <button
+                type="button"
+                onClick={copyEmail}
+                className={`btn-outline-light group ${copied ? 'border-emerald-500 bg-emerald-500 text-white hover:border-emerald-500 hover:bg-emerald-500 hover:text-white' : ''}`}
+              >
                 <span className="relative inline-flex size-[17px] items-center justify-center" aria-hidden>
                   <Check
                     size={17}
@@ -204,12 +204,35 @@ export default function Footer({ onNavigateHome, onOpenCaseStudy }: Props) {
         </div>
 
         {/* bottom bar */}
-        <div className="mt-20 flex flex-col gap-3 border-t border-white/10 py-7 text-[0.8125rem] text-white/50 sm:flex-row sm:items-center sm:justify-between md:mt-24 md:text-[0.875rem]">
+        <div className="mt-20 flex flex-col gap-3 border-t border-white/10 py-7 text-[0.8125rem] text-white/50 sm:flex-row sm:items-baseline sm:justify-between md:mt-24 md:text-[0.875rem]">
           <p>© 2026 Asad Masood. All rights reserved.</p>
-          <p className="tabular-nums">Gujranwala, Pakistan · {time} PKT</p>
+          <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+            <span>Gujranwala, Pakistan</span>
+            <span aria-hidden className="text-white/25">·</span>
+            <Clock time={time} />
+            <span>PKT</span>
+          </p>
         </div>
       </div>
     </footer>
   )
 }
 
+/** Live time, about 50% larger and in white, with fixed-width digits so ticking seconds never shift it. */
+function Clock({ time }: { time: string }) {
+  return (
+    <span aria-label={time} className="text-[1.375rem] font-bold leading-none tracking-[-0.01em] text-white md:text-[1.5rem]">
+      {time.split('').map((ch, i) =>
+        /\d/.test(ch) ? (
+          <span key={i} aria-hidden className="inline-block w-[0.6em] text-center">
+            {ch}
+          </span>
+        ) : (
+          <span key={i} aria-hidden>
+            {ch}
+          </span>
+        ),
+      )}
+    </span>
+  )
+}

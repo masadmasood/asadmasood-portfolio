@@ -29,7 +29,10 @@ export default function Process() {
   const iconState = (i: number) =>
     hovered === i
       ? 'bg-navy text-white shadow-[0_18px_34px_-14px_rgb(22_34_56/0.6),0_0_0_1px_rgb(22_34_56/0.9)]'
-      : 'bg-surface text-navy shadow-[0_16px_32px_-14px_rgb(22_34_56/0.45),0_0_0_1px_rgb(22_34_56/0.06)]'
+      : hovered !== null
+        ? // stepped back: the circle stays solid (so the curve stays cut out), only the icon fades
+          'bg-surface text-navy/25 shadow-[0_10px_24px_-16px_rgb(22_34_56/0.3),0_0_0_1px_rgb(22_34_56/0.05)]'
+        : 'bg-surface text-navy shadow-[0_16px_32px_-14px_rgb(22_34_56/0.45),0_0_0_1px_rgb(22_34_56/0.06)]'
   const bodyState = (i: number) => (hovered === i ? 'text-navy' : 'text-slate')
   // the hovered step stays in focus while the others step back
   const focusState = (i: number) =>
@@ -40,7 +43,7 @@ export default function Process() {
     return (
       <span
         {...hoverProps(i)}
-        className={`grid place-items-center rounded-full bg-canvas ${focusState(i)} ${big ? 'size-[4.5rem]' : 'size-12'}`}
+        className={`grid place-items-center rounded-full bg-canvas ${big ? 'size-[4.5rem]' : 'size-12'}`}
       >
         <span
           className={`grid place-items-center rounded-full transition-[background-color,color,box-shadow] duration-300 ease-out ${iconState(i)} ${
@@ -54,7 +57,7 @@ export default function Process() {
   }
 
   return (
-    <section id="process" aria-labelledby="process-title" className="bg-canvas py-28 md:py-44">
+    <section id="process" aria-labelledby="process-title" className="bg-canvas pb-28 pt-20 md:pb-44 md:pt-28">
       <div className="shell">
         <div className="max-w-[40rem]">
           <Reveal>

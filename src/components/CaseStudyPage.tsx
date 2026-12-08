@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import { EMAIL, projects, type Project } from '@/data'
+import ArrowRoll from './ArrowRoll'
 import RollLabel from './RollLabel'
 
 type Props = {
@@ -25,12 +26,7 @@ export default function CaseStudyPage({ project, onBackToWork, onSelectProject }
           }}
           className="group inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors duration-150 hover:text-navy"
         >
-          <ArrowLeft
-            size={16}
-            strokeWidth={1.85}
-            aria-hidden
-            className="transition-transform duration-200 ease-out group-hover:-translate-x-0.5"
-          />
+          <ArrowRoll icon={ArrowLeft} size={16} strokeWidth={1.85} />
           <span>Back to Selected Work</span>
         </a>
 
@@ -48,22 +44,12 @@ export default function CaseStudyPage({ project, onBackToWork, onSelectProject }
             {project.liveUrl && (
               <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn-primary group">
                 <RollLabel>Visit Live Site</RollLabel>
-                <ArrowUpRight
-                  size={17}
-                  strokeWidth={2}
-                  aria-hidden
-                  className="transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
+                <ArrowRoll icon={ArrowUpRight} size={17} strokeWidth={2} />
               </a>
             )}
             <a href={`mailto:${EMAIL}?subject=Project%20Inquiry`} className="btn-outline group">
               <RollLabel>Start a Project</RollLabel>
-              <ArrowUpRight
-                size={16}
-                strokeWidth={1.85}
-                aria-hidden
-                className="transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
+              <ArrowRoll icon={ArrowUpRight} size={16} strokeWidth={1.85} />
             </a>
           </div>
         </div>
@@ -126,7 +112,7 @@ export default function CaseStudyPage({ project, onBackToWork, onSelectProject }
           <ul className="mt-3 space-y-2.5">
             {project.caseStudy.challenges.map((c) => (
               <li key={c} className="flex items-start gap-3 text-slate">
-                <span aria-hidden className="mt-[0.65rem] h-px w-4 shrink-0 bg-bronze" />
+                <span aria-hidden className="mt-[0.65rem] h-px w-4 shrink-0 bg-detail" />
                 <span>{c}</span>
               </li>
             ))}
@@ -172,12 +158,7 @@ export default function CaseStudyPage({ project, onBackToWork, onSelectProject }
             className="btn-primary group self-start sm:self-center"
           >
             <RollLabel>Read Next Case Study</RollLabel>
-            <ArrowRight
-              size={17}
-              strokeWidth={2}
-              aria-hidden
-              className="transition-transform duration-200 ease-out group-hover:translate-x-0.5"
-            />
+            <ArrowRoll icon={ArrowRight} size={17} strokeWidth={2} />
           </a>
         </div>
       </div>

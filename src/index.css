@@ -17,10 +17,10 @@
   --color-ink: #10192b;
   --color-slate: #474f5e;
   --color-muted: #68707f;
-  /* 10: royal-slate accent + stone-bronze detail */
+  /* 10: royal-slate accent + cool steel detail (eyebrows, numbers, ticks) */
   --color-accent: #274472;
   --color-accent-soft: #9bb1d1;
-  --color-bronze: #8e7f6b;
+  --color-detail: #5a6a82;
 
   --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
 }
@@ -99,7 +99,7 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-bronze);
+    color: var(--color-detail);
   }
   .t-eyebrow::before {
     content: '';
@@ -284,6 +284,11 @@
     transition-duration: 0.5s, 0.35s;
     transition-timing-function: cubic-bezier(0.25, 1.25, 0.5, 1), ease-out;
   }
+  /* capability band drifts slowly from right to left */
+  .marquee-track {
+    animation: marquee 48s linear infinite;
+  }
+
   /* process labels rise from behind a mask as their checkpoint appears */
   .step-mask {
     overflow: hidden;
@@ -305,6 +310,11 @@
   }
 }
 
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
 @keyframes water-drift {
   to {
     -webkit-mask-position: 1.75rem 0;
@@ -374,6 +384,7 @@
   .reveal.reveal-mask {
     clip-path: none !important;
   }
+  .marquee-track,
   .float-a,
   .float-b,
   .orbit,
