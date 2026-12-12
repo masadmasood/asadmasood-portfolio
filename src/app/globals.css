@@ -298,6 +298,225 @@
   .curve-tip {
     transition: opacity 0.3s ease-out;
   }
+  /* ---------- Brand intro: the mark writes itself, then flies into the navbar ---------- */
+  .brand-intro {
+    display: none;
+  }
+  html[data-intro='active'] .brand-intro,
+  html[data-intro='leaving'] .brand-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: block;
+    pointer-events: none;
+  }
+  /* failsafe: if scripts never take over, the curtain still clears itself */
+  html[data-intro='active'] .brand-intro {
+    pointer-events: auto;
+    animation: intro-failsafe 0.6s ease 7s forwards;
+  }
+  html[data-intro='active'] [data-brand-logo],
+  html[data-intro='leaving'] [data-brand-logo] {
+    opacity: 0;
+  }
+  html[data-intro='active'] [data-brand-logo] {
+    animation: intro-logo-failsafe 0.01s linear 7.2s forwards;
+  }
+  html[data-intro='active'] .rise {
+    animation-play-state: paused;
+  }
+
+  .brand-intro-curtain {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(55% 50% at 50% 44%, #fff 0%, rgb(255 255 255 / 0) 72%),
+      radial-gradient(80% 60% at 50% 115%, rgb(142 127 107 / 0.12), transparent 70%), var(--color-canvas);
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1s cubic-bezier(0.76, 0, 0.24, 1) 60ms;
+  }
+  html[data-intro='leaving'] .brand-intro-curtain {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .brand-intro-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.5rem, 4vh, 2.5rem);
+  }
+  .brand-intro-orbit {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(12.5rem, 24vw, 17rem);
+    aspect-ratio: 1;
+  }
+  .brand-intro-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transform: rotate(-90deg);
+    transition:
+      opacity 0.45s ease,
+      transform 1s var(--ease-expo);
+  }
+  .brand-intro-ring circle {
+    fill: none;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  .brand-intro-ring-track {
+    stroke: rgb(22 34 56 / 0.07);
+  }
+  .brand-intro-ring-draw {
+    stroke: rgb(142 127 107 / 0.6);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: intro-ring 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards;
+  }
+  /* a bronze satellite rides the tip of the ring as it draws, then keeps a slow orbit */
+  .brand-intro-satellite {
+    position: absolute;
+    inset: 0;
+    animation:
+      intro-satellite-draw 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both,
+      intro-satellite-orbit 9s linear 1.6s infinite;
+    transition: opacity 0.4s ease;
+  }
+  .brand-intro-satellite > span {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    border-radius: 9999px;
+    background: var(--color-detail);
+    box-shadow:
+      0 0 0 4px rgb(142 127 107 / 0.16),
+      0 0 14px rgb(142 127 107 / 0.55);
+    animation: intro-fade 0.4s ease 0.1s both;
+  }
+
+  .brand-intro-mark {
+    position: relative;
+    z-index: 1;
+    transform-origin: center;
+    transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
+    will-change: transform;
+  }
+  html.intro-fade-mark .brand-intro-mark {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .brand-intro-logo {
+    position: relative;
+    animation: intro-logo-in 1.6s var(--ease-expo) 0.15s both;
+  }
+  /* the signature is written left to right through a feathered mask */
+  .brand-intro-logo img {
+    display: block;
+    width: auto;
+    height: clamp(4.5rem, 8.5vw, 6.5rem);
+    filter: drop-shadow(0 1px 1px rgb(22 34 56 / 0.06)) drop-shadow(0 6px 14px rgb(22 34 56 / 0.12));
+    -webkit-mask-image: linear-gradient(100deg, #000 45%, transparent 55%);
+    mask-image: linear-gradient(100deg, #000 45%, transparent 55%);
+    -webkit-mask-size: 260% 100%;
+    mask-size: 260% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    animation: intro-write 1.3s cubic-bezier(0.55, 0, 0.25, 1) 0.2s forwards;
+  }
+  /* a fine bronze glint travels with the edge of the writing */
+  .brand-intro-ink {
+    position: absolute;
+    top: 4%;
+    bottom: 4%;
+    left: -30%;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(transparent, var(--color-detail) 30%, var(--color-detail) 70%, transparent);
+    box-shadow: 0 0 14px rgb(142 127 107 / 0.6);
+    opacity: 0;
+    animation:
+      intro-ink-move 1.3s cubic-bezier(0.55, 0, 0.25, 1) 0.2s forwards,
+      intro-ink-fade 1.3s linear 0.2s forwards;
+  }
+  /* the full stop lands with a bronze ripple */
+  .brand-intro-ripple {
+    position: absolute;
+    top: 55.7%;
+    left: 95.5%;
+    width: 12%;
+    aspect-ratio: 1;
+    border: 1.5px solid var(--color-detail);
+    border-radius: 9999px;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+    animation: intro-ripple 1s var(--ease-expo) 1.3s forwards;
+  }
+
+  .brand-intro-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    transition:
+      opacity 0.35s ease,
+      transform 0.5s var(--ease-expo);
+  }
+  .brand-intro-name {
+    margin-right: -0.42em;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--color-navy);
+    animation: intro-name 1.4s var(--ease-expo) 0.6s both;
+  }
+  .brand-intro-progress {
+    display: block;
+    width: 7.5rem;
+    height: 1px;
+    overflow: hidden;
+    background: rgb(22 34 56 / 0.1);
+    animation: intro-fade 0.6s ease 0.35s both;
+  }
+  .brand-intro-progress > span {
+    display: block;
+    height: 100%;
+    background: var(--color-detail);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: intro-progress 1.55s cubic-bezier(0.65, 0, 0.35, 1) 0.35s forwards;
+  }
+  .brand-intro-role {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--color-muted);
+    animation: intro-rise 1s var(--ease-expo) 0.95s both;
+  }
+  html[data-intro='leaving'] .brand-intro-meta,
+  html[data-intro='leaving'] .brand-intro-ring,
+  html[data-intro='leaving'] .brand-intro-satellite {
+    opacity: 0;
+  }
+  html[data-intro='leaving'] .brand-intro-meta {
+    transform: translateY(0.5rem);
+  }
+  html[data-intro='leaving'] .brand-intro-ring {
+    transform: rotate(-90deg) scale(1.08);
+  }
+
   /* ---------- Hero entrance + gentle float ---------- */
   .rise {
     animation: rise 0.9s var(--ease-expo) both;
@@ -372,6 +591,103 @@
     opacity: 0;
   }
 }
+@keyframes intro-write {
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+@keyframes intro-ink-move {
+  to {
+    left: 130%;
+  }
+}
+@keyframes intro-ink-fade {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  32%,
+  70% {
+    opacity: 1;
+  }
+  84%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes intro-logo-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+}
+@keyframes intro-ring {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes intro-satellite-draw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes intro-satellite-orbit {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(720deg);
+  }
+}
+@keyframes intro-ripple {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+@keyframes intro-name {
+  from {
+    opacity: 0;
+    letter-spacing: 0.8em;
+    filter: blur(4px);
+  }
+}
+@keyframes intro-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes intro-logo-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;

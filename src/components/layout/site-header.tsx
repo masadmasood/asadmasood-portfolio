@@ -211,6 +211,7 @@ export default function SiteHeader() {
             width={images.logo.width}
             height={images.logo.height}
             loading="eager"
+            data-brand-logo
             className="h-9 w-auto [filter:drop-shadow(0_1px_1px_rgb(22_34_56/0.06))_drop-shadow(0_6px_14px_rgb(22_34_56/0.12))] [transform:translateZ(0)] md:h-10"
           />
           {/* mobile: current section name rolls in beside the logo */}

@@ -6,6 +6,8 @@ import { images, site } from '@/data/site'
 import { satoshi } from '@/lib/fonts'
 import { siteConfig } from '@/lib/site-config'
 import { absoluteUrl, defaultDescription, defaultTitle, structuredData } from '@/lib/seo'
+import { INTRO_BOOT_SCRIPT } from '@/lib/brand-intro'
+import BrandIntro from '@/components/layout/brand-intro'
 import ServiceWorkerRegistration from '@/components/layout/service-worker-registration'
 import SiteFooter from '@/components/layout/site-footer'
 import SiteHeader from '@/components/layout/site-header'
@@ -54,11 +56,17 @@ const NO_SCRIPT_CSS =
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang={siteConfig.language} className={satoshi.variable}>
+    // the boot script sets data-intro on <html> before hydration
+    <html lang={siteConfig.language} className={satoshi.variable} suppressHydrationWarning>
+      <head>
+        {/* decides before first paint whether the brand intro plays, so it never flashes */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
+      </head>
       <body>
         <SkipLink />
         <SmoothScrollProvider />
         <SiteHeader />
+        <BrandIntro />
         <main id="main" tabIndex={-1} className="relative z-10 bg-canvas shadow-[0_60px_120px_-40px_rgb(10_17_31/0.5)] outline-none">
           {children}
         </main>

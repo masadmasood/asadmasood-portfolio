@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useInViewOnce } from '@/hooks/use-in-view-once'
+import { whenIntroReleased } from '@/lib/brand-intro'
 import { cn } from '@/lib/cn'
 
 type Props = {
@@ -23,8 +24,15 @@ export default function SplitText({ text, as: Tag = 'h2', className, delay = 0, 
 
   useEffect(() => {
     if (!onMount) return
-    const timer = window.setTimeout(() => setMounted(true), 30)
-    return () => window.clearTimeout(timer)
+    let timer = 0
+    // above-the-fold headlines wait for the brand intro to hand the page over
+    const stopWaiting = whenIntroReleased(() => {
+      timer = window.setTimeout(() => setMounted(true), 30)
+    })
+    return () => {
+      stopWaiting()
+      window.clearTimeout(timer)
+    }
   }, [onMount])
 
   const shown = onMount ? mounted : inView
