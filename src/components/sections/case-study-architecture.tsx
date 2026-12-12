@@ -18,7 +18,7 @@ export default function CaseStudyArchitecture({ layers }: { layers: CaseStudy['l
         <p className="t-lead mt-3 max-w-[36rem] text-slate">{copy.architectureLead}</p>
       </Reveal>
       <Reveal delay={120}>
-        <div className="mt-10 flex flex-col items-stretch gap-3 rounded-[1.75rem] bg-navy p-3 md:flex-row md:p-4">
+        <div className="glass-smoke mt-10 flex flex-col items-stretch gap-3 rounded-[1.75rem] bg-navy p-3 md:flex-row md:p-4">
           {layers.map((layer, index) => {
             const Icon = LAYER_ICONS[index] ?? Layers
             return (

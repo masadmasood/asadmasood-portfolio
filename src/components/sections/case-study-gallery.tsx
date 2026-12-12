@@ -23,7 +23,7 @@ export default function CaseStudyGallery({ project }: { project: Project }) {
       </Reveal>
       <div className="mt-10 grid gap-4 md:grid-cols-12 md:gap-5">
         <Reveal variant="soft" className="md:col-span-8">
-          <figure className="flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-[linear-gradient(180deg,#efece6,#e3ded4)] px-[6%] pt-[8%]">
+          <figure className="flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-[linear-gradient(180deg,#efece6,#e3ded4)] glass-panel glass-fill px-[6%] pt-[8%]">
             <LaptopFrame>
               <ScaledScreen {...SCREEN_SIZE.desktop} label={project.visuals.detail}>
                 <Detail />
@@ -35,7 +35,7 @@ export default function CaseStudyGallery({ project }: { project: Project }) {
           </figure>
         </Reveal>
         <Reveal variant="soft" delay={120} className="md:col-span-4">
-          <figure className="flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-navy px-[12%] pt-[12%]">
+          <figure className="glass-smoke flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-navy px-[12%] pt-[12%]">
             <PhoneFrame className="mx-auto w-full max-w-[16rem]">
               <ScaledScreen {...SCREEN_SIZE.mobile} label={project.visuals.mobile}>
                 <Mobile />

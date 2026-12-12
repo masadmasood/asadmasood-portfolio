@@ -13,7 +13,7 @@ const copy = sectionCopy.about
 /** Portrait, story paragraphs that light up as they are read, and a signature sign-off. */
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative z-10 bg-surface py-24 md:py-36">
+    <section id="about" aria-labelledby="about-title" className="glass-clear relative z-10 bg-surface py-24 md:py-36">
       <div className="shell grid items-center gap-14 md:grid-cols-12 md:gap-12 lg:gap-16">
         <Reveal variant="mask" className="md:col-span-5">
           <figure className="group relative mx-auto max-w-[28rem]">
@@ -25,7 +25,7 @@ export default function About() {
               aria-hidden
               className="pointer-events-none absolute -bottom-3.5 -right-3.5 h-1/3 w-2/5 rounded-br-[2rem] border-b border-r border-detail/50"
             />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-[linear-gradient(180deg,#f3f1ec_0%,#e3ddd1_100%)]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-[linear-gradient(180deg,#f3f1ec_0%,#e3ddd1_100%)] glass-frame">
               <div aria-hidden className="absolute left-1/2 top-[14%] size-[60%] -translate-x-1/2 rounded-full bg-white/70 blur-3xl" />
               <Image
                 src={images.portrait.src}

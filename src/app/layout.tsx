@@ -7,6 +7,8 @@ import { satoshi } from '@/lib/fonts'
 import { siteConfig } from '@/lib/site-config'
 import { absoluteUrl, defaultDescription, defaultTitle, structuredData } from '@/lib/seo'
 import { INTRO_BOOT_SCRIPT } from '@/lib/brand-intro'
+import { THEME_BOOT_SCRIPT } from '@/lib/theme'
+import GlassBackdrop from '@/components/layout/glass-backdrop'
 import BrandIntro from '@/components/layout/brand-intro'
 import ServiceWorkerRegistration from '@/components/layout/service-worker-registration'
 import SiteFooter from '@/components/layout/site-footer'
@@ -59,8 +61,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     // the boot script sets data-intro on <html> before hydration
     <html lang={siteConfig.language} className={satoshi.variable} suppressHydrationWarning>
       <head>
-        {/* decides before first paint whether the brand intro plays, so it never flashes */}
-        <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
+        {/* applies a saved theme and decides whether the brand intro plays, before first paint */}
+        <script dangerouslySetInnerHTML={{ __html: `${THEME_BOOT_SCRIPT};${INTRO_BOOT_SCRIPT}` }} />
       </head>
       <body>
         <SkipLink />
@@ -68,6 +70,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteHeader />
         <BrandIntro />
         <main id="main" tabIndex={-1} className="relative z-10 bg-canvas shadow-[0_60px_120px_-40px_rgb(10_17_31/0.5)] outline-none">
+          <GlassBackdrop />
           {children}
         </main>
         <SiteFooter />

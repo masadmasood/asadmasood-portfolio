@@ -27,7 +27,7 @@ export default function Resume() {
   const { labels } = resume
 
   return (
-    <div className="bg-canvas pb-24 pt-28 md:pb-32 md:pt-36">
+    <div className="glass-clear bg-canvas pb-24 pt-28 md:pb-32 md:pt-36">
       <div className="shell">
         <div className="mx-auto max-w-[70rem]">
           <Link
@@ -39,7 +39,7 @@ export default function Resume() {
           </Link>
 
           <Reveal variant="soft" className="mt-8">
-            <article className="overflow-hidden rounded-[2rem] bg-surface shadow-[0_0_0_1px_rgb(22_34_56/0.06),0_40px_90px_-50px_rgb(22_34_56/0.4)]">
+            <article className="glass-panel overflow-hidden rounded-[2rem] bg-surface shadow-[0_0_0_1px_rgb(22_34_56/0.06),0_40px_90px_-50px_rgb(22_34_56/0.4)]">
               <header className="border-b border-line px-6 pb-9 pt-10 sm:px-10 md:px-14 md:pb-11 md:pt-14">
                 <p className="t-eyebrow">{resume.eyebrow}</p>
                 <h1 className="mt-4 text-[clamp(2.5rem,5vw,4rem)] font-bold leading-[1.02] tracking-[-0.04em] text-navy">{site.name}</h1>
@@ -90,7 +90,10 @@ export default function Resume() {
                     <ol className="mt-6 space-y-8">
                       {experience.map((item) => (
                         <li key={item.org} className="relative border-l border-line pl-6">
-                          <span aria-hidden className="absolute -left-[5px] top-2 size-[9px] rounded-full border-2 border-surface bg-navy" />
+                          <span
+                            aria-hidden
+                            className="absolute -left-[5px] top-2 size-[9px] rounded-full border-2 border-surface bg-navy"
+                          />
                           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                             <h3 className="text-lg font-bold tracking-[-0.02em] text-navy">{item.role}</h3>
                             <p className="text-sm font-medium tabular-nums text-muted">{item.period}</p>
@@ -108,7 +111,10 @@ export default function Resume() {
                     <Heading>{labels.projects}</Heading>
                     <ul className="mt-6 space-y-5">
                       {projects.map((project) => (
-                        <li key={project.slug} className="rounded-[1.25rem] bg-canvas p-5 shadow-[inset_0_0_0_1px_rgb(22_34_56/0.06)] md:p-6">
+                        <li
+                          key={project.slug}
+                          className="rounded-[1.25rem] bg-canvas p-5 shadow-[inset_0_0_0_1px_rgb(22_34_56/0.06)] md:p-6"
+                        >
                           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                             <h3 className="text-lg font-bold tracking-[-0.02em] text-navy">
                               {project.name} <span className="font-medium text-slate">— {project.fullName}</span>
@@ -153,7 +159,10 @@ export default function Resume() {
                           <h3 className="text-sm font-bold text-navy">{skill.group}</h3>
                           <ul className="mt-2.5 flex flex-wrap gap-1.5">
                             {skill.items.map((item) => (
-                              <li key={item} className="rounded-full bg-surface px-3 py-1 text-[0.8125rem] font-medium text-ink/85 shadow-[inset_0_0_0_1px_rgb(22_34_56/0.08)]">
+                              <li
+                                key={item}
+                                className="rounded-full bg-surface px-3 py-1 text-[0.8125rem] font-medium text-ink/85 shadow-[inset_0_0_0_1px_rgb(22_34_56/0.08)]"
+                              >
                                 {item}
                               </li>
                             ))}

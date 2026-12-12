@@ -13,7 +13,7 @@ export default function CaseStudyStage({ project }: { project: Project }) {
   if (!screens) return null
   const { Desktop, Mobile } = screens
   return (
-    <div className="relative overflow-hidden bg-[linear-gradient(180deg,#ece8e0_0%,#e2ddd3_100%)] pb-10 pt-12 md:pb-14 md:pt-20">
+    <div className="relative overflow-hidden bg-[linear-gradient(180deg,#ece8e0_0%,#e2ddd3_100%)] glass-panel glass-fill pb-10 pt-12 md:pb-14 md:pt-20">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-[8%] size-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.7),transparent)]"

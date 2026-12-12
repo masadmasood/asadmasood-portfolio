@@ -48,7 +48,7 @@ export default function HeroPortrait() {
   }, [calm])
 
   return (
-    <figure className="relative mx-auto aspect-[1/1.04] w-full max-w-[34rem] lg:max-w-[42rem]">
+    <figure className="glass-fade-bottom relative mx-auto aspect-[1/1.04] w-full max-w-[34rem] lg:max-w-[42rem]">
       <svg
         viewBox="0 0 600 624"
         className="pointer-events-none absolute inset-0 size-full overflow-visible [clip-path:inset(-40%_-40%_0_-40%)]"

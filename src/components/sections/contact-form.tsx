@@ -17,7 +17,7 @@ const MESSAGE_MAX = 1500
 const ORDER: FieldName[] = ['name', 'email', 'message']
 
 const INPUT =
-  'w-full rounded-xl border bg-canvas px-4 text-[1rem] text-navy placeholder:text-muted/70 transition-[border-color,background-color,box-shadow] duration-200 hover:border-navy/30 focus:border-navy focus:bg-surface focus:shadow-[0_0_0_4px_rgb(22_34_56/0.08)] focus:outline-none'
+  'glass-field w-full rounded-xl border bg-canvas px-4 text-[1rem] text-navy placeholder:text-muted/70 transition-[border-color,background-color,box-shadow] duration-200 hover:border-navy/30 focus:border-navy focus:bg-surface focus:shadow-[0_0_0_4px_rgb(22_34_56/0.08)] focus:outline-none'
 
 function validate(fields: Fields): Errors {
   const errors: Errors = {}
@@ -85,7 +85,7 @@ export default function ContactForm() {
   const describedBy = (name: FieldName) => (errors[name] ? `${fieldId(name)}-error` : undefined)
 
   return (
-    <div className="relative overflow-hidden rounded-[1.75rem] bg-surface p-6 shadow-[0_0_0_1px_rgb(22_34_56/0.06),0_40px_80px_-48px_rgb(22_34_56/0.35)] sm:p-8 md:p-10">
+    <div className="glass-panel relative overflow-hidden rounded-[1.75rem] bg-surface p-6 shadow-[0_0_0_1px_rgb(22_34_56/0.06),0_40px_80px_-48px_rgb(22_34_56/0.35)] sm:p-8 md:p-10">
       <div
         className={cn(
           'transition-[opacity,transform,translate,scale,rotate] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]',
@@ -144,7 +144,7 @@ export default function ContactForm() {
                     onChange={() => update('topic', topic)}
                     className="peer absolute inset-0 cursor-pointer opacity-0"
                   />
-                  <span className="pointer-events-none flex h-10 items-center rounded-full border border-line bg-canvas px-4 text-[0.875rem] font-medium text-navy/80 transition-[background-color,border-color,color] duration-200 peer-hover:border-navy/35 peer-checked:border-navy peer-checked:bg-navy peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-navy">
+                  <span className="glass-chip pointer-events-none flex h-10 items-center rounded-full border border-line bg-canvas px-4 text-[0.875rem] font-medium text-navy/80 transition-[background-color,border-color,color] duration-200 peer-hover:border-navy/35 peer-checked:border-navy peer-checked:bg-navy peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-navy">
                     {topic}
                   </span>
                 </label>

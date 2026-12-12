@@ -22,7 +22,7 @@ export default function CaseStudy({ project }: { project: Project }) {
   const { caseStudy } = project
 
   return (
-    <article className="bg-canvas pt-28 md:pt-36">
+    <article className="glass-clear bg-canvas pt-28 md:pt-36">
       <header className="shell pb-12 md:pb-16">
         <Link
           href={routes.section('work')}
@@ -54,7 +54,7 @@ export default function CaseStudy({ project }: { project: Project }) {
           </div>
         </div>
 
-        <dl className="mt-12 grid gap-6 rounded-[1.5rem] bg-stone/70 px-6 py-6 sm:grid-cols-3 sm:px-8">
+        <dl className="glass-panel mt-12 grid gap-6 rounded-[1.5rem] bg-stone/70 px-6 py-6 sm:grid-cols-3 sm:px-8">
           <div>
             <dt className={META_LABEL}>Role</dt>
             <dd className="mt-1.5 font-medium text-navy">{project.role}</dd>
@@ -79,7 +79,7 @@ export default function CaseStudy({ project }: { project: Project }) {
         <section aria-label={sectionCopy.caseStudy.highlights} className="grid gap-4 pb-6 sm:grid-cols-3 md:gap-5">
           {project.points.map((point, index) => (
             <Reveal key={point} delay={index * 90} className="h-full">
-              <div className="h-full rounded-[1.25rem] border border-line bg-surface p-6">
+              <div className="glass-panel h-full rounded-[1.25rem] border border-line bg-surface p-6">
                 <span className="text-[0.8125rem] font-bold tabular-nums text-detail">{String(index + 1).padStart(2, '0')}</span>
                 <p className="mt-3 text-[1.0625rem] font-bold leading-snug tracking-[-0.015em] text-navy">{point}</p>
               </div>
@@ -127,7 +127,7 @@ export default function CaseStudy({ project }: { project: Project }) {
 
         <Chapter title="Outcome & Reflections">
           <p className="t-lead text-navy/90">{caseStudy.outcome}</p>
-          <div className="mt-7 rounded-2xl bg-stone/70 px-5 py-4">
+          <div className="glass-panel mt-7 rounded-2xl bg-stone/70 px-5 py-4">
             <h3 className={SUBHEADING}>Limitations</h3>
             <p className="t-small mt-1.5 text-slate">{caseStudy.limitations}</p>
           </div>
@@ -139,7 +139,7 @@ export default function CaseStudy({ project }: { project: Project }) {
         </Chapter>
       </div>
 
-      <nav aria-label="Next case study" className="bg-surface pb-8 pt-16 md:pt-20">
+      <nav aria-label="Next case study" className="glass-clear bg-surface pb-8 pt-16 md:pt-20">
         <div className="shell flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
           <div>
             <p className="t-eyebrow tabular-nums">Next Case Study · {nextProject.index}</p>

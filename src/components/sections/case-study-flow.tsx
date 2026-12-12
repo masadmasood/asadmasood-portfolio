@@ -18,9 +18,9 @@ export default function CaseStudyFlow({ flow }: { flow: CaseStudy['flow'] }) {
         {flow.steps.map((step, index) => (
           <li key={step.title}>
             <Reveal delay={index * 90} className="h-full">
-              <div className="group relative flex h-full flex-col rounded-[1.25rem] bg-surface p-6 shadow-[0_0_0_1px_rgb(22_34_56/0.06),0_18px_40px_-28px_rgb(22_34_56/0.35)] transition-[box-shadow,transform,translate,scale,rotate] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-1 hover:shadow-[0_0_0_1px_rgb(22_34_56/0.1),0_26px_50px_-28px_rgb(22_34_56/0.45)]">
+              <div className="glass-panel group relative flex h-full flex-col rounded-[1.25rem] bg-surface p-6 shadow-[0_0_0_1px_rgb(22_34_56/0.06),0_18px_40px_-28px_rgb(22_34_56/0.35)] transition-[box-shadow,transform,translate,scale,rotate] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-1 hover:shadow-[0_0_0_1px_rgb(22_34_56/0.1),0_26px_50px_-28px_rgb(22_34_56/0.45)]">
                 <div className="flex items-center gap-3">
-                  <span className="grid size-9 place-items-center rounded-full bg-navy text-[0.8125rem] font-bold tabular-nums text-white">
+                  <span className="glass-gloss grid size-9 place-items-center rounded-full bg-navy text-[0.8125rem] font-bold tabular-nums text-white">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   {index < flow.steps.length - 1 && (

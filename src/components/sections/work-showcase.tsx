@@ -56,7 +56,7 @@ export default function WorkShowcase() {
   })
 
   return (
-    <section id="work" aria-labelledby="work-title" className="relative z-10 bg-surface pt-24 md:pt-32">
+    <section id="work" aria-labelledby="work-title" className="glass-clear relative z-10 bg-surface pt-24 md:pt-32">
       <SectionHeading
         className="shell"
         eyebrow={copy.eyebrow}
@@ -80,7 +80,7 @@ export default function WorkShowcase() {
             style={{ zIndex: index + 1 }}
           >
             <div
-              className={`relative flex min-h-screen items-center overflow-hidden bg-surface ${
+              className={`glass-sheet relative flex min-h-screen items-center overflow-hidden bg-surface ${
                 index > 0 ? 'shadow-[0_-40px_80px_-40px_rgb(22_34_56/0.3)]' : ''
               }`}
             >

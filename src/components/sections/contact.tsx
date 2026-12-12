@@ -21,7 +21,11 @@ const METHODS: Method[] = [
 export default function Contact() {
   const copy = sectionCopy.contact
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative z-10 border-t border-line bg-canvas py-24 md:py-32">
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className="glass-clear relative z-10 border-t border-line bg-canvas py-24 md:py-32"
+    >
       <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <SectionHeading
@@ -40,7 +44,7 @@ export default function Contact() {
                     {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
                     className="group -mx-3 flex items-center gap-4 rounded-2xl px-3 py-4 transition-colors duration-300 hover:bg-stone/80 focus-visible:bg-stone/80 active:bg-stone"
                   >
-                    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface text-navy shadow-[0_0_0_1px_rgb(22_34_56/0.08)] transition-[background-color,color,box-shadow] duration-300 group-hover:bg-navy group-hover:text-white group-hover:shadow-none">
+                    <span className="glass-chip grid size-11 shrink-0 place-items-center rounded-xl bg-surface text-navy shadow-[0_0_0_1px_rgb(22_34_56/0.08)] transition-[background-color,color,box-shadow] duration-300 group-hover:bg-navy group-hover:text-white group-hover:shadow-none">
                       {icon}
                     </span>
                     <span className="min-w-0 flex-1">
@@ -59,7 +63,7 @@ export default function Contact() {
             </ul>
           </Reveal>
           <Reveal delay={160}>
-            <div className="mt-8 flex items-center gap-4 rounded-[1.25rem] bg-stone/70 px-5 py-4">
+            <div className="glass-panel mt-8 flex items-center gap-4 rounded-[1.25rem] bg-stone/70 px-5 py-4">
               <span aria-hidden className="relative flex size-2.5 shrink-0">
                 <span className="absolute inset-0 animate-ping rounded-full bg-[#2f9e62]/50" />
                 <span className="relative size-2.5 rounded-full bg-[#2f9e62]" />

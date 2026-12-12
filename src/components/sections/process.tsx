@@ -90,7 +90,7 @@ export default function Process() {
       <span {...hoverHandlers(index)} className={cn('grid place-items-center rounded-full bg-canvas', large ? 'size-[4.5rem]' : 'size-12')}>
         <span
           className={cn(
-            'grid place-items-center rounded-full transition-[background-color,color,box-shadow] duration-300 ease-out',
+            'glass-chip grid place-items-center rounded-full transition-[background-color,color,box-shadow] duration-300 ease-out',
             iconTone(index),
             large ? 'size-[3.75rem]' : 'size-10',
           )}
@@ -128,7 +128,7 @@ export default function Process() {
   )
 
   return (
-    <section id="process" aria-labelledby="process-title" className="bg-canvas py-28 md:py-44">
+    <section id="process" aria-labelledby="process-title" className="glass-clear bg-canvas py-28 md:py-44">
       <div className="shell">
         <SectionHeading className="max-w-[40rem]" eyebrow={copy.eyebrow} title={copy.title} titleId="process-title" lead={copy.lead} />
 

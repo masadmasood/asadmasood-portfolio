@@ -10,7 +10,7 @@ const copy = sectionCopy.faq
 /** Always-open answers; the heading stays pinned while the answers scroll past. */
 export default function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="relative z-10 bg-surface py-24 md:py-36">
+    <section id="faq" aria-labelledby="faq-title" className="glass-clear relative z-10 bg-surface py-24 md:py-36">
       <div className="shell grid gap-12 md:grid-cols-12 md:gap-0">
         <div className="md:col-span-5 md:pr-10">
           <SectionHeading
