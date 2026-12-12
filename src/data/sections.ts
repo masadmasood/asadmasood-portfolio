@@ -48,11 +48,6 @@ export const sectionCopy = {
   caseStudy: {
     disclaimer:
       'Illustrative recreations with placeholder data. Real interfaces, client data and source code remain confidential, so nothing here is an actual product screenshot.',
-    highlights: 'Highlights',
-    architecture: 'System Architecture',
-    architectureLead: 'How the pieces fit together, from the interface down to the data.',
-    gallery: 'Interface Highlights',
-    galleryLead: 'Key moments of the experience, recreated to show the thinking without exposing confidential work.',
   },
   footer: {
     title: "Let's Build Something People Actually Use.",

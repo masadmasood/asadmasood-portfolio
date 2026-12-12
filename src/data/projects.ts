@@ -31,6 +31,27 @@ export const projects: Project[] = [
       mobileCaption: 'On the phone: the fit score, the trend behind it and the next step.',
     },
     liveUrl: 'https://vccs.com.pk',
+    identity: {
+      palette: { accent: '#1e293b', soft: '#64748b', tint: '#f1f5f9', deep: '#0f172a', tone: 'dark' },
+      heroImage: {
+        src: '/images/case-studies/vccs.webp',
+        width: 1536,
+        height: 864,
+        alt: 'A quiet university library atrium with tall concrete arches in soft slate light',
+      },
+      kicker: 'From uncertainty to a confident degree choice',
+      story: {
+        mode: 'journey',
+        title: 'One Student, Five Moments',
+        lead: 'Follow a student through VCCS. Each step changes what the product shows, from first visit to a booked consultation.',
+      },
+      hotspots: [
+        { x: 60, y: 11, title: 'The answer first', body: 'Overall fit and the student’s context lead the report, before any detail.' },
+        { x: 36, y: 42, title: 'Explainable interests', body: 'Six RIASEC areas as simple bars, so students see why a field fits them.' },
+        { x: 78, y: 42, title: 'Ranked, not overwhelming', body: 'Five degrees, ordered by fit, each with its field and a single score.' },
+        { x: 56, y: 84, title: 'Progress that motivates', body: 'Practice results as a gentle area chart that shows readiness over time.' },
+      ],
+    },
     caseStudy: {
       overview:
         'VCCS was independently built from scratch — owning frontend (Next.js App Router), backend (FastAPI), MongoDB persistence, AI model fine-tuning, testing, and documentation end to end. It launched as a live platform at vccs.com.pk.',
@@ -107,6 +128,33 @@ export const projects: Project[] = [
       detailCaption: 'Weekly entry: a project-by-day grid where gaps are flagged before submission, not after a rejection.',
       mobileCaption: 'On the phone: the same week as a compact table, with short days in red.',
     },
+    identity: {
+      palette: { accent: '#d7263d', soft: '#f08a97', tint: '#fff1f2', deep: '#111111', tone: 'light' },
+      heroImage: {
+        src: '/images/case-studies/timesheet.webp',
+        width: 1536,
+        height: 864,
+        alt: 'A bright white desk with a red mug and the grid-like shadow of window blinds',
+      },
+      kicker: 'Spreadsheet chaos, replaced by one approval queue',
+      story: {
+        mode: 'lifecycle',
+        title: 'Run the Approval Lifecycle',
+        lead: 'One status drives every screen. Push a timesheet through the real workflow and watch the queue, the row and the audit trail respond.',
+        actions: [
+          { label: 'Submit timesheet', from: 0, to: 1, log: 'Emma submitted 37.5 hours for review' },
+          { label: 'Request changes', from: 1, to: 2, log: 'Hannah requested changes: Wednesday below policy' },
+          { label: 'Resubmit', from: 2, to: 1, log: 'Emma added a note and resubmitted' },
+          { label: 'Approve', from: 1, to: 3, log: 'Hannah approved the timesheet; it is now locked' },
+        ],
+      },
+      hotspots: [
+        { x: 52, y: 27, title: 'Project-by-day grid', body: 'Hours entered like a spreadsheet, but validated as they are typed.' },
+        { x: 60, y: 55, title: 'Live daily totals', body: 'Short days turn red immediately, long before an approver sees them.' },
+        { x: 46, y: 70, title: 'Policy check', body: 'Rules are explained in plain language with the fix right next to them.' },
+        { x: 90, y: 94, title: 'One clear action', body: 'Save or submit; the status changes once and every role sees it.' },
+      ],
+    },
     caseStudy: {
       overview:
         'Built as part of ERP-style delivery at Minds Tek AI Corporation, covering timesheet submissions, multi-step approvals, dashboards, contracts, and reporting across internal teams inside one operational platform.',
@@ -181,6 +229,30 @@ export const projects: Project[] = [
       mobile: 'Illustrative Worker Connect mobile portal with search, a service notice and service links',
       detailCaption: 'Search results: filters on the left, clear listings on the right; familiar, accessible and official.',
       mobileCaption: 'On the phone: search first, then plain service links that work for every resident.',
+    },
+    identity: {
+      palette: { accent: '#162e51', soft: '#005ea2', tint: '#e7f2f8', deep: '#0b1a30', tone: 'dark' },
+      heroImage: {
+        src: '/images/case-studies/worker-connect.webp',
+        width: 1536,
+        height: 864,
+        alt: 'A civic plaza at blue hour in front of a columned public building and a city skyline',
+      },
+      kicker: 'A public service rebuilt while residents kept using it',
+      story: {
+        mode: 'migration',
+        title: 'Legacy In, React Out',
+        lead: 'Drag across the screen to compare a legacy Java page with its rebuilt React module. Every module went through the same careful path.',
+        legacyLabel: 'Legacy Java',
+        modernLabel: 'Rebuilt in React',
+        modules: ['Search & listings', 'Applications', 'Service directory', 'Profiles', 'Notifications', 'Reporting'],
+      },
+      hotspots: [
+        { x: 24, y: 18, title: 'Familiar navigation', body: 'A government masthead and plain primary navigation residents already trust.' },
+        { x: 42, y: 30, title: 'Search first', body: 'What and where, side by side, with one obvious action.' },
+        { x: 11, y: 52, title: 'Plain filters', body: 'Large checkboxes and clear groups that work with a keyboard and screen reader.' },
+        { x: 55, y: 58, title: 'Accessible listings', body: 'Underlined titles, readable metadata and tags instead of dense cards.' },
+      ],
     },
     caseStudy: {
       overview:

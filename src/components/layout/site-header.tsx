@@ -176,7 +176,7 @@ export default function SiteHeader() {
   const stepAside = scrolled ? 'md:pointer-events-none md:-translate-y-4 md:opacity-0' : 'md:translate-y-0 md:opacity-100'
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header data-top={!scrolled} className="fixed inset-x-0 top-0 z-50">
       {/* mobile: solid bar, never transparent, with reading progress along its bottom edge */}
       <span
         aria-hidden
@@ -275,7 +275,7 @@ export default function SiteHeader() {
                       onClick={(event) => goTo(event, link.id)}
                       aria-current={active ? 'true' : undefined}
                       className={cn(
-                        'group relative flex h-9 items-center rounded-full px-3 pb-px text-[0.875rem] font-medium transition-colors duration-500 lg:px-4 lg:text-[0.9375rem]',
+                        'nav-link group relative flex h-9 items-center rounded-full px-3 pb-px text-[0.875rem] font-medium transition-colors duration-500 lg:px-4 lg:text-[0.9375rem]',
                         active ? 'text-white' : 'text-slate hover:text-navy',
                         // before the sliding pill is measured, the active link wears the pill itself
                         active && !indicator && 'bg-navy shadow-[0_6px_14px_-6px_rgb(22_34_56/0.6)]',
@@ -295,7 +295,11 @@ export default function SiteHeader() {
         </div>
 
         <div className={cn('flex items-center gap-3 transition-[opacity,transform,translate,scale,rotate] duration-700', EASE, stepAside)}>
-          <ButtonLink href={routes.section('contact')} onClick={(event) => goTo(event, 'contact')} className="hidden h-11 md:inline-flex">
+          <ButtonLink
+            href={routes.section('contact')}
+            onClick={(event) => goTo(event, 'contact')}
+            className="header-cta hidden h-11 md:inline-flex"
+          >
             Let&apos;s Connect
           </ButtonLink>
           <ThemeToggle className="md:hidden" />
