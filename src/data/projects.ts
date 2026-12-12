@@ -23,17 +23,12 @@ export const projects: Project[] = [
     statement: 'An AI-powered career and degree guidance platform for students — designed, engineered, and launched end to end.',
     stack: 'Next.js · FastAPI · MongoDB · NextAuth · Phi-4 · Tailwind CSS',
     note: { text: 'Live at vccs.com.pk', icon: 'globe' },
-    screenshot: {
-      src: '/mockups/vccs.webp',
-      width: 1536,
-      height: 1024,
-      alt: 'VCCS student dashboard showing a career report with ranked degree matches',
-    },
-    mockup: {
-      src: '/mockups/vccs-float.webp',
-      width: 1112,
-      height: 787,
-      alt: 'VCCS student dashboard showing a career report with ranked degree matches',
+    visuals: {
+      desktop: 'Illustrative VCCS student dashboard with ranked degree matches, an aptitude profile and a career roadmap',
+      detail: 'Illustrative VCCS assessment screen with a progress stepper and multiple-choice interest question',
+      mobile: 'Illustrative VCCS career report on a phone with a fit score and top degree matches',
+      detailCaption: 'Assessment: one question at a time, with a clear sense of progress through each phase.',
+      mobileCaption: 'Career report: the fit score and next step, readable at a glance on any phone.',
     },
     liveUrl: 'https://vccs.com.pk',
     caseStudy: {
@@ -68,6 +63,21 @@ export const projects: Project[] = [
         'Clear transitions between onboarding, testing, and report phases keep first-time users confident.',
         'Removing decisions that do not directly serve the student outcome improves completion rates.',
       ],
+      flow: {
+        title: 'The Student Journey',
+        steps: [
+          { title: 'Discover', detail: 'Public pages explain the method and build trust before sign-up.' },
+          { title: 'Profile', detail: 'Academic background and goals, captured in short guided steps.' },
+          { title: 'Assess', detail: 'An AI-assisted aptitude and interest assessment.' },
+          { title: 'Report', detail: 'Ranked degree matches with the reasoning behind each.' },
+          { title: 'Consult', detail: 'A roadmap and consultation to turn the report into action.' },
+        ],
+      },
+      layers: [
+        { name: 'Interface', items: ['Next.js App Router', 'Tailwind CSS', 'NextAuth'] },
+        { name: 'Services', items: ['FastAPI', 'REST endpoints', 'Assessment scoring'] },
+        { name: 'Data & AI', items: ['MongoDB', 'Phi-4 (fine-tuned)', 'O*NET dataset'] },
+      ],
     },
   },
   {
@@ -90,17 +100,12 @@ export const projects: Project[] = [
     statement: 'A multi-role ERP for timesheets, approvals, and reporting that replaced spreadsheet tracking with one structured queue.',
     stack: 'React · TypeScript · TanStack Table · React Hook Form · Node.js · Express · MySQL',
     note: { text: 'One approval status drives every screen', icon: 'workflow' },
-    screenshot: {
-      src: '/mockups/timesheet.webp',
-      width: 1536,
-      height: 1024,
-      alt: 'Timesheet approval table with an approval drawer open on the right',
-    },
-    mockup: {
-      src: '/mockups/timesheet-float.webp',
-      width: 1175,
-      height: 833,
-      alt: 'Timesheet approval table with an approval drawer open on the right',
+    visuals: {
+      desktop: 'Illustrative timesheet approval queue with status badges and a review drawer',
+      detail: 'Illustrative weekly timesheet entry grid with validation and an approval lifecycle',
+      mobile: 'Illustrative weekly hours summary on a phone with a submit action',
+      detailCaption: 'Weekly entry: validation surfaces before submission, not after a rejection.',
+      mobileCaption: 'This week: hours, gaps and status in a single responsive view.',
     },
     caseStudy: {
       overview:
@@ -134,6 +139,20 @@ export const projects: Project[] = [
         'Reporting belongs inside the workflow from day one rather than bolted on afterward.',
         'Strict role separation in the interface makes every user faster without sacrificing control.',
       ],
+      flow: {
+        title: 'One Approval Lifecycle',
+        steps: [
+          { title: 'Draft', detail: 'Employees log hours with inline validation.' },
+          { title: 'Submitted', detail: 'The timesheet enters a single reviewer queue.' },
+          { title: 'Needs Revision', detail: 'Returned with notes, corrected and resubmitted.' },
+          { title: 'Approved', detail: 'Locked, then flows straight into reporting.' },
+        ],
+      },
+      layers: [
+        { name: 'Interface', items: ['React + TypeScript', 'TanStack Table (virtualized)', 'React Hook Form'] },
+        { name: 'Services', items: ['Node.js', 'Express REST APIs', 'Role-based access'] },
+        { name: 'Data', items: ['MySQL', 'Single approval status', 'Reporting queries'] },
+      ],
     },
   },
   {
@@ -156,17 +175,12 @@ export const projects: Project[] = [
     statement: 'Migrating a live New York City government workforce platform from Java to React, module by module, with zero downtime.',
     stack: 'React · TypeScript · Enterprise REST APIs · Role-Based Workflows',
     note: { text: 'Zero disruption to live operations', icon: 'shield' },
-    screenshot: {
-      src: '/mockups/worker-connect.webp',
-      width: 1536,
-      height: 1024,
-      alt: 'WorkerConnect case management screen with a worker profile and status stepper',
-    },
-    mockup: {
-      src: '/mockups/worker-connect-float.webp',
-      width: 1099,
-      height: 845,
-      alt: 'WorkerConnect case management screen with a worker profile and status stepper',
+    visuals: {
+      desktop: 'Illustrative case queue for workforce coordinators with status filters and a case summary panel',
+      detail: 'Illustrative case detail screen with a status stepper, activity log and employment details',
+      mobile: 'Illustrative responsive coordinator view listing assigned cases',
+      detailCaption: 'Case detail: a predictable status stepper and audit trail on every rebuilt screen.',
+      mobileCaption: 'Responsive layouts keep coordinator screens usable on smaller displays.',
     },
     caseStudy: {
       overview:
@@ -198,6 +212,21 @@ export const projects: Project[] = [
         'Product thinking is just as critical during migrations and maintenance as in greenfield builds.',
         'Predictability and regression discipline build real trust on mission-critical teams.',
         'Small workflow stability fixes create outsized daily value for operational users.',
+      ],
+      flow: {
+        title: 'Module-by-Module Migration',
+        steps: [
+          { title: 'Map', detail: 'Document legacy Java behaviour and business rules.' },
+          { title: 'Contract', detail: 'Confirm REST API contracts and edge cases.' },
+          { title: 'Rebuild', detail: 'Recreate the module in React, scoped to its ticket.' },
+          { title: 'Verify', detail: 'Regression-test against the legacy behaviour.' },
+          { title: 'Release', detail: 'Ship into live operations with zero downtime.' },
+        ],
+      },
+      layers: [
+        { name: 'Interface', items: ['React modules', 'TypeScript', 'Role-based screens'] },
+        { name: 'Integration', items: ['Enterprise REST APIs', 'Response handling', 'Error states'] },
+        { name: 'Delivery', items: ['Ticket-scoped PRs', 'Regression testing', 'Agile releases'] },
       ],
     },
   },

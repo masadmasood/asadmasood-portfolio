@@ -1,3 +1,4 @@
+import Contact from '@/components/sections/contact'
 import About from '@/components/sections/about'
 import Experience from '@/components/sections/experience'
 import Faq from '@/components/sections/faq'
@@ -14,6 +15,7 @@ export default function HomePage() {
       <About />
       <Experience />
       <Faq />
+      <Contact />
     </>
   )
 }

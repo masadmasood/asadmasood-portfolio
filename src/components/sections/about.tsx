@@ -52,7 +52,7 @@ export default function About() {
           </Reveal>
 
           <Reveal delay={240}>
-            <div className="mt-11 flex items-center gap-6">
+            <div className="name-trigger mt-11 flex w-fit items-center gap-6">
               {/* logo matches the full height of the three-line text block */}
               <Image
                 src={images.logo.src}
@@ -63,7 +63,7 @@ export default function About() {
               />
               <span aria-hidden className="w-px self-stretch bg-navy/15" />
               <span className="leading-tight">
-                <span className="block text-lg font-bold tracking-[-0.02em] text-navy">{site.name}</span>
+                <span className="name-fill block w-fit pr-[0.04em] text-lg font-bold tracking-[-0.02em]">{site.name}</span>
                 <span className="mt-1 block text-[0.9375rem] text-muted">
                   {site.title}, {site.location.city}
                 </span>

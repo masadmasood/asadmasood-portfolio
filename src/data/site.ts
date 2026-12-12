@@ -23,10 +23,15 @@ export const site = {
 } as const
 
 export const contact = {
-  email: 'muhammadasadmasood.work@gmail.com',
+  email: 'contact@asadmasood.com',
+  /** Display format and dialable `tel:` form of the same number (also used for WhatsApp). */
+  phone: '+92 330 4623227',
+  phoneHref: 'tel:+923304623227',
   linkedin: 'https://www.linkedin.com/in/masadmasood/',
   github: 'https://github.com/masadmasood',
   whatsapp: 'https://wa.me/923304623227',
+  instagram: 'https://www.instagram.com/masadmasood/',
+  instagramHandle: '@masadmasood',
   resume: 'https://asadmasood.com/resume',
 } as const
 
@@ -41,6 +46,7 @@ export const socialLinks: ExternalLink[] = [
   { label: 'LinkedIn', href: contact.linkedin },
   { label: 'GitHub', href: contact.github },
   { label: 'WhatsApp', href: contact.whatsapp },
+  { label: 'Instagram', href: contact.instagram },
 ]
 
 export const images = {

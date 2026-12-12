@@ -22,12 +22,13 @@ Start with task-relevant files below. Only follow imports or inspect other files
 - `src/app/` — routes: `layout.tsx` (metadata, header/footer shell, structured data), `page.tsx` (home), `work/[slug]/page.tsx` (case studies via `generateStaticParams`), `not-found.tsx`, plus generated `manifest.ts`, `robots.ts`, `sitemap.ts`; global styles in `globals.css`
 - `src/components/sections/` — one file per page section (hero, work showcase, process, about, experience, FAQ, case study)
 - `src/components/layout/` — shared structure: site header, mobile menu, footer, skip link, smooth-scroll provider, service-worker registration
+- `src/components/visuals/` — illustrative device mockups: `laptop-frame`, `desktop-frame`, `phone-frame`, `scaled-screen` (renders a screen at its design size and scales it to the frame), `device-showcase`, and `screens/` (code-built interface recreations per project, registered in `screens/index.ts`). Client work is under NDA, so these use invented placeholder data that lives with the visuals and are labelled as recreations, never screenshots
 - `src/components/ui/` — reusable primitives: `ButtonLink`, `RollLabel`, `ArrowRoll`, `Reveal`, `SplitText`, `SectionHeading`, `ScrollHighlight`, `LiveClock`, `CopyEmailButton`, `icons/`
 - `src/data/` — all content and configuration (site/contact, navigation, projects, process, career, FAQs, section copy). Components read from here; do not hardcode content in components
 - `src/hooks/` — reusable hooks (`useScrollFrame`, `useInViewOnce`, `useScrollLight`, `useLocalTime`, `usePrefersReducedMotion`, `useSectionNavigation`)
 - `src/lib/` — integrations and utilities: Lenis smooth scrolling, shared scroll ticker, fonts, SEO/structured data, routes, Make site settings, `cn`
 - `src/types/content.ts` — content types
-- `public/` — static assets: `images/`, `logos/`, `mockups/`, `icons/`, `fonts/`, and the offline service worker `sw.js`
+- `public/` — static assets: `images/`, `logos/`, `icons/`, `fonts/`, and the offline service worker `sw.js`
 - `.figma/make/site.json` — Figma Make site settings (indexing, title, description, language), read at build time by `src/lib/site-config.ts`; managed by the user, do not edit
 
 ## Conventions

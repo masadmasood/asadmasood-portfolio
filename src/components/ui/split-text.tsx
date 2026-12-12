@@ -34,7 +34,7 @@ export default function SplitText({ text, as: Tag = 'h2', className, delay = 0, 
     <Tag ref={ref} id={id} aria-label={text} className={cn(className, shown && 'is-split-shown')}>
       {words.map((word, index) => (
         <span key={`${word}-${index}`} aria-hidden>
-          <span className="-mb-[0.1em] inline-block overflow-hidden pb-[0.1em] align-top">
+          <span className="split-mask">
             <span className="split-word" style={{ transitionDelay: `${delay + index * WORD_STAGGER_MS}ms` }}>
               {word}
             </span>

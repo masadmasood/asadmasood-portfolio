@@ -4,11 +4,12 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import type { SectionId } from '@/types/content'
-import { mainNavigation, trackedSections } from '@/data/navigation'
-import { images, mailto, site } from '@/data/site'
+import { extraSectionLabels, mainNavigation, trackedSections } from '@/data/navigation'
+import { images, site } from '@/data/site'
 import { useScrollFrame } from '@/hooks/use-scroll-frame'
 import { useSectionNavigation } from '@/hooks/use-section-navigation'
 import { lockScroll } from '@/lib/smooth-scroll'
+import { routes } from '@/lib/routes'
 import { cn } from '@/lib/cn'
 import ButtonLink from '@/components/ui/button-link'
 import RollLabel from '@/components/ui/roll-label'
@@ -19,6 +20,14 @@ const EASE = 'ease-[cubic-bezier(0.19,1,0.22,1)]'
 const NAV_LOCK_MS = 1300
 /** Scroll-spy line: the active section is the last one whose top has crossed it. */
 const SPY_LINE = 0.38
+/** Active-link changes during the first moments after load snap instead of sliding. */
+const SETTLE_MS = 450
+
+/**
+ * `instant` places the pill with no transition (first paint, resizes, font swaps), `appear`
+ * fades it in where it lands, `slide` drags it from the previous link.
+ */
+type Indicator = { left: number; right: number; direction: 1 | -1; mode: 'instant' | 'appear' | 'slide' }
 
 /**
  * Desktop: logo, links and Let's Connect at the top; on scroll the logo and button glide
@@ -30,8 +39,13 @@ export default function SiteHeader() {
   const { navigateToSection } = useSectionNavigation()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [activeId, setActiveId] = useState<SectionId | null>(onHome ? 'top' : null)
-  const [indicator, setIndicator] = useState({ left: 0, right: 0, direction: 1 })
+  const [section, setSection] = useState<SectionId | null>(onHome ? 'top' : null)
+  const activeId = section && mainNavigation.some((link) => link.id === section) ? section : null
+  const [indicator, setIndicator] = useState<Indicator | null>(null)
+  const activeRef = useRef(activeId)
+  const settleUntil = useRef(0)
+  const reappear = useRef(false)
+  const listRef = useRef<HTMLUListElement>(null)
   const linkRefs = useRef<Partial<Record<SectionId, HTMLAnchorElement | null>>>({})
   const navLock = useRef<{ id: SectionId; until: number } | null>(null)
   const progressRef = useRef<HTMLSpanElement>(null)
@@ -67,12 +81,12 @@ export default function SiteHeader() {
     // hysteresis: switch on past 120px, back off only under 40px — no flicker near the top
     setScrolled((previous) => (previous ? y > 40 : y > 120))
     if (!onHome) {
-      setActiveId(null)
+      setSection(null)
       return
     }
     const lock = navLock.current
     if (lock && performance.now() < lock.until) {
-      setActiveId(lock.id)
+      setSection(lock.id)
       return
     }
     navLock.current = null
@@ -82,7 +96,7 @@ export default function SiteHeader() {
       const section = document.getElementById(id)
       if (section && section.getBoundingClientRect().top <= line) current = id
     }
-    setActiveId(current === 'faq' ? null : current)
+    setSection(current)
   }, [onHome])
 
   // freeze the page behind the mobile menu; close it if the viewport grows to desktop
@@ -105,32 +119,58 @@ export default function SiteHeader() {
   useEffect(() => setOpen(false), [pathname])
 
   // the active pill drags between links: the leading edge moves first, the trailing edge follows
+  const placeIndicator = (motion: 'instant' | 'auto') => {
+    const id = activeRef.current
+    const link = id ? linkRefs.current[id] : null
+    const list = link?.offsetParent
+    if (!link || !(list instanceof HTMLElement)) return
+    const left = link.offsetLeft
+    const right = list.offsetWidth - (left + link.offsetWidth)
+    const appear = reappear.current
+    reappear.current = false
+    setIndicator((previous) => {
+      if (previous && previous.left === left && previous.right === right) return previous
+      const mode: Indicator['mode'] = motion === 'instant' || !previous ? 'instant' : appear ? 'appear' : 'slide'
+      return { left, right, direction: previous && left < previous.left ? -1 : 1, mode }
+    })
+  }
+
+  // first paint: the pill is placed directly on the active link, then re-placed instantly
+  // whenever the link row resizes (viewport changes, the web font swapping in)
   useLayoutEffect(() => {
-    const measure = () => {
-      const link = activeId ? linkRefs.current[activeId] : null
-      const list = link?.offsetParent
-      if (!link || !(list instanceof HTMLElement)) return
-      const left = link.offsetLeft
-      const right = list.offsetWidth - (link.offsetLeft + link.offsetWidth)
-      setIndicator((previous) => ({ left, right, direction: left >= previous.left ? 1 : -1 }))
+    settleUntil.current = performance.now() + SETTLE_MS
+    const instant = () => placeIndicator('instant')
+    instant()
+    const observer = new ResizeObserver(instant)
+    if (listRef.current) observer.observe(listRef.current)
+    void document.fonts?.ready.then(instant)
+    return () => observer.disconnect()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // the active link changed: slide, or fade in place when the pill was hidden (e.g. back from the FAQ)
+  useLayoutEffect(() => {
+    activeRef.current = activeId
+    if (!activeId) {
+      reappear.current = true
+      return
     }
-    measure()
-    window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
-  }, [activeId, scrolled])
+    placeIndicator(performance.now() < settleUntil.current ? 'instant' : 'auto')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeId])
 
   const goTo = (event: MouseEvent<HTMLAnchorElement>, id: SectionId) => {
     event.preventDefault()
     if (onHome) {
       navLock.current = { id, until: performance.now() + NAV_LOCK_MS }
-      setActiveId(id)
+      setSection(id)
     }
     setOpen(false)
     navigateToSection(id)
   }
 
   const sectionLabel =
-    mainNavigation.find((link) => link.id === activeId && link.id !== 'top')?.label ?? (activeId === null && onHome ? 'FAQ' : '')
+    section && section !== 'top' ? (mainNavigation.find((link) => link.id === section)?.label ?? extraSectionLabels[section] ?? '') : ''
   // desktop only: logo and call to action glide away once the pill takes over
   const stepAside = scrolled ? 'md:pointer-events-none md:-translate-y-4 md:opacity-0' : 'md:translate-y-0 md:opacity-100'
 
@@ -159,7 +199,11 @@ export default function SiteHeader() {
           href="/"
           onClick={(event) => goTo(event, 'top')}
           aria-label={`${site.name}, home`}
-          className={cn('inline-flex items-center py-2 transition-[opacity,transform] duration-700', EASE, stepAside)}
+          className={cn(
+            'inline-flex items-center py-2 transition-[opacity,transform,translate,scale,rotate] duration-700',
+            EASE,
+            stepAside,
+          )}
         >
           <Image
             src={images.logo.src}
@@ -192,24 +236,31 @@ export default function SiteHeader() {
             <span
               aria-hidden
               className={cn(
-                'absolute inset-0 rounded-full bg-white/95 shadow-[0_22px_50px_-22px_rgb(22_34_56/0.45),0_4px_12px_-6px_rgb(22_34_56/0.12),0_0_0_1px_rgb(22_34_56/0.06)] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform]',
+                'absolute inset-0 rounded-full bg-white/95 shadow-[0_22px_50px_-22px_rgb(22_34_56/0.45),0_4px_12px_-6px_rgb(22_34_56/0.12),0_0_0_1px_rgb(22_34_56/0.06)] transition-[opacity,transform,translate,scale,rotate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform]',
                 scrolled ? 'scale-100 opacity-100' : 'scale-[0.96] opacity-0',
               )}
             />
-            <ul className="relative flex items-center gap-0.5 p-1.5">
-              <span
-                aria-hidden
-                className={cn(
-                  'pointer-events-none absolute bottom-1.5 top-1.5 rounded-full bg-navy shadow-[0_6px_14px_-6px_rgb(22_34_56/0.6)] transition-[left,right,opacity] ease-[cubic-bezier(0.65,0,0.35,1)]',
-                  activeId ? 'opacity-100' : 'opacity-0',
-                )}
-                style={{
-                  left: indicator.left,
-                  right: indicator.right,
-                  transitionDuration: indicator.direction > 0 ? '520ms, 380ms, 300ms' : '380ms, 520ms, 300ms',
-                  transitionDelay: indicator.direction > 0 ? '110ms, 0ms, 0ms' : '0ms, 110ms, 0ms',
-                }}
-              />
+            <ul ref={listRef} className="relative flex items-center gap-0.5 p-1.5">
+              {indicator && (
+                <span
+                  aria-hidden
+                  className={cn(
+                    'pointer-events-none absolute bottom-1.5 top-1.5 rounded-full bg-navy shadow-[0_6px_14px_-6px_rgb(22_34_56/0.6)] ease-[cubic-bezier(0.65,0,0.35,1)]',
+                    activeId ? 'opacity-100' : 'opacity-0',
+                  )}
+                  style={{
+                    left: indicator.left,
+                    right: indicator.right,
+                    ...(indicator.mode === 'slide'
+                      ? {
+                          transitionProperty: 'left, right, opacity',
+                          transitionDuration: indicator.direction > 0 ? '520ms, 380ms, 300ms' : '380ms, 520ms, 300ms',
+                          transitionDelay: indicator.direction > 0 ? '110ms, 0ms, 0ms' : '0ms, 110ms, 0ms',
+                        }
+                      : { transitionProperty: indicator.mode === 'appear' ? 'opacity' : 'none', transitionDuration: '300ms' }),
+                  }}
+                />
+              )}
               {mainNavigation.map((link) => {
                 const active = activeId === link.id
                 return (
@@ -224,6 +275,8 @@ export default function SiteHeader() {
                       className={cn(
                         'group relative flex h-9 items-center rounded-full px-3 pb-px text-[0.875rem] font-medium transition-colors duration-500 lg:px-4 lg:text-[0.9375rem]',
                         active ? 'text-white' : 'text-slate hover:text-navy',
+                        // before the sliding pill is measured, the active link wears the pill itself
+                        active && !indicator && 'bg-navy shadow-[0_6px_14px_-6px_rgb(22_34_56/0.6)]',
                       )}
                     >
                       <RollLabel>{link.label}</RollLabel>
@@ -235,8 +288,8 @@ export default function SiteHeader() {
           </div>
         </div>
 
-        <div className={cn('flex items-center gap-3 transition-[opacity,transform] duration-700', EASE, stepAside)}>
-          <ButtonLink href={mailto.connect} className="hidden h-11 md:inline-flex">
+        <div className={cn('flex items-center gap-3 transition-[opacity,transform,translate,scale,rotate] duration-700', EASE, stepAside)}>
+          <ButtonLink href={routes.section('contact')} onClick={(event) => goTo(event, 'contact')} className="hidden h-11 md:inline-flex">
             Let&apos;s Connect
           </ButtonLink>
           <MenuToggle open={open} onToggle={() => setOpen((value) => !value)} />
@@ -274,7 +327,7 @@ function MenuToggle({ open, onToggle }: { open: boolean; onToggle: () => void })
         />
         <span
           className={cn(
-            'absolute left-0 h-[1.5px] rounded-full bg-current transition-[transform,width] duration-500',
+            'absolute left-0 h-[1.5px] rounded-full bg-current transition-[transform,translate,scale,rotate,width] duration-500',
             EASE,
             open ? 'top-[5px] w-full -rotate-45' : 'top-[8px] w-[12px]',
           )}

@@ -27,14 +27,18 @@ const MOBILE = {
 }
 
 /**
- * The four-step process along a curve. Checkpoints and labels are always visible; only the
- * connecting line is drawn, driven directly by the scroll position (and retracts on the way up).
+ * The four-step process along a curve. Checkpoints and labels are always visible; the line
+ * starts as a grey track and is drawn over in navy, driven directly by the scroll position.
  */
 export default function Process() {
   const desktopCurveRef = useRef<HTMLDivElement>(null)
   const mobileCurveRef = useRef<HTMLDivElement>(null)
   const desktopPathRef = useRef<SVGPathElement>(null)
   const mobilePathRef = useRef<SVGPathElement>(null)
+  const desktopTrackRef = useRef<SVGPathElement>(null)
+  const mobileTrackRef = useRef<SVGPathElement>(null)
+  const desktopTipRef = useRef<SVGGElement>(null)
+  const mobileTipRef = useRef<SVGGElement>(null)
   const [hovered, setHovered] = useState<number | null>(null)
 
   useScrollFrame(() => {
@@ -42,13 +46,26 @@ export default function Process() {
     const showDesktop = desktopCurve !== null && desktopCurve.offsetParent !== null
     const curve = showDesktop ? desktopCurve : mobileCurveRef.current
     const path = showDesktop ? desktopPathRef.current : mobilePathRef.current
+    const track = showDesktop ? desktopTrackRef.current : mobileTrackRef.current
+    const tip = showDesktop ? desktopTipRef.current : mobileTipRef.current
     if (!curve || !path) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const rect = curve.getBoundingClientRect()
-    // 0 as the curve's top enters the viewport → 1 the moment the whole curve is visible
-    const progress = reduce ? 1 : Math.min(1, Math.max(0, (window.innerHeight - rect.top) / Math.max(rect.height, 1)))
+    const vh = window.innerHeight
+    // starts as the curve's top passes 85% of the viewport, completes once its middle reaches
+    // 45%, so the whole draw happens while the curve is comfortably in view (and rewinds upward)
+    const start = vh * 0.85
+    const end = vh * 0.45 - rect.height / 2
+    const progress = reduce ? 1 : Math.min(1, Math.max(0, (start - rect.top) / Math.max(start - end, 1)))
     const offset = (1 - progress).toFixed(4)
     if (path.style.strokeDashoffset !== offset) path.style.strokeDashoffset = offset
+    // glowing tip rides the leading end of the line while it draws
+    if (tip && track) {
+      // geometry comes from the unscaled track (the drawn path uses pathLength=1)
+      const point = track.getPointAtLength(track.getTotalLength() * progress)
+      tip.setAttribute('transform', `translate(${point.x.toFixed(1)} ${point.y.toFixed(1)})`)
+      tip.style.opacity = progress > 0.005 && progress < 0.995 ? '1' : '0'
+    }
   })
 
   const hoverHandlers = (index: number) => ({
@@ -84,9 +101,15 @@ export default function Process() {
     )
   }
 
-  const renderCurve = (layout: typeof DESKTOP, pathRef: typeof desktopPathRef) => (
+  const renderCurve = (
+    layout: typeof DESKTOP,
+    trackRef: typeof desktopTrackRef,
+    pathRef: typeof desktopPathRef,
+    tipRef: typeof desktopTipRef,
+  ) => (
     <svg viewBox={`0 0 ${layout.width} ${layout.height}`} className="absolute inset-0 size-full overflow-visible" aria-hidden>
-      <path d={layout.path} fill="none" stroke="var(--color-line)" strokeWidth="1.75" strokeLinecap="round" />
+      {/* grey track the line draws over */}
+      <path ref={trackRef} d={layout.path} fill="none" stroke="rgb(22 34 56 / 0.13)" strokeWidth="2" strokeLinecap="round" />
       <path
         ref={pathRef}
         d={layout.path}
@@ -94,9 +117,13 @@ export default function Process() {
         className="curve-draw"
         fill="none"
         stroke="var(--color-navy)"
-        strokeWidth="2"
+        strokeWidth="2.25"
         strokeLinecap="round"
       />
+      <g ref={tipRef} className="curve-tip" style={{ opacity: 0 }}>
+        <circle r="11" fill="var(--color-detail)" opacity="0.18" />
+        <circle r="4.5" fill="var(--color-navy)" stroke="var(--color-canvas)" strokeWidth="2" />
+      </g>
     </svg>
   )
 
@@ -108,7 +135,7 @@ export default function Process() {
         {/* desktop: horizontal curve with the labels underneath */}
         <div className="mt-24 hidden md:block">
           <div ref={desktopCurveRef} className="relative mx-auto aspect-[1200/240] w-full">
-            {renderCurve(DESKTOP, desktopPathRef)}
+            {renderCurve(DESKTOP, desktopTrackRef, desktopPathRef, desktopTipRef)}
             {DESKTOP.nodes.map((x, index) => (
               <div
                 key={x}
@@ -134,7 +161,7 @@ export default function Process() {
         {/* mobile: the curve runs vertically with the labels beside it */}
         <div ref={mobileCurveRef} className="relative mt-14 md:hidden" style={{ height: MOBILE.height }}>
           <div className="absolute inset-y-0 left-3 w-[72px]">
-            {renderCurve(MOBILE, mobilePathRef)}
+            {renderCurve(MOBILE, mobileTrackRef, mobilePathRef, mobileTipRef)}
             {MOBILE.nodes.map((y, index) => (
               <div
                 key={y}

@@ -1,18 +1,22 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Check } from 'lucide-react'
 import type { Project } from '@/types/content'
 import { getNextProject } from '@/data/projects'
-import { mailto } from '@/data/site'
+import { sectionCopy } from '@/data/sections'
 import { routes } from '@/lib/routes'
 import ArrowRoll from '@/components/ui/arrow-roll'
 import ButtonLink from '@/components/ui/button-link'
+import Reveal from '@/components/ui/reveal'
+import CaseStudyArchitecture from './case-study-architecture'
+import CaseStudyFlow from './case-study-flow'
+import CaseStudyGallery from './case-study-gallery'
+import CaseStudyStage from './case-study-stage'
 
 const META_LABEL = 'text-xs font-bold uppercase tracking-[0.09em] text-muted'
 const SUBHEADING = 'text-sm font-bold uppercase tracking-[0.08em] text-muted'
 
-/** Full case study: overview, problem, scope, solution, outcome and a link to the next one. */
+/** Full case study: overview, problem, flow, scope, solution, architecture, interfaces and outcome. */
 export default function CaseStudy({ project }: { project: Project }) {
   const nextProject = getNextProject(project.slug)
   const { caseStudy } = project
@@ -22,7 +26,7 @@ export default function CaseStudy({ project }: { project: Project }) {
       <header className="shell pb-12 md:pb-16">
         <Link
           href={routes.section('work')}
-          className="group inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors duration-150 hover:text-navy"
+          className="group -my-2 inline-flex items-center gap-2 py-2 text-sm font-medium text-muted transition-colors duration-150 hover:text-navy"
         >
           <ArrowRoll direction="left" size={16} strokeWidth={1.85} />
           <span>Back to Selected Work</span>
@@ -44,7 +48,7 @@ export default function CaseStudy({ project }: { project: Project }) {
                 Visit Live Site
               </ButtonLink>
             )}
-            <ButtonLink href={mailto.project} variant="outline">
+            <ButtonLink href={routes.section('contact')} variant="outline" arrow="right">
               Start a Project
             </ButtonLink>
           </div>
@@ -57,7 +61,9 @@ export default function CaseStudy({ project }: { project: Project }) {
           </div>
           <div>
             <dt className={META_LABEL}>Timeline</dt>
-            <dd className="mt-1.5 font-medium text-navy tabular-nums">{project.period}</dd>
+            <dd className="mt-1.5 font-medium text-navy tabular-nums">
+              {project.period} · {project.duration}
+            </dd>
           </div>
           <div>
             <dt className={META_LABEL}>Technology</dt>
@@ -66,21 +72,21 @@ export default function CaseStudy({ project }: { project: Project }) {
         </dl>
       </header>
 
-      <div className="bg-[#e4e0d8] py-6 md:py-10">
-        <div className="shell">
-          <Image
-            src={project.screenshot.src}
-            alt={project.screenshot.alt}
-            width={project.screenshot.width}
-            height={project.screenshot.height}
-            loading="eager"
-            sizes="(min-width: 1024px) 64rem, 100vw"
-            className="mx-auto block h-auto w-full max-w-5xl object-contain"
-          />
-        </div>
-      </div>
+      <CaseStudyStage project={project} />
 
       <div className="shell py-12 md:py-20">
+        {/* three headline outcomes, scannable before the long read */}
+        <section aria-label={sectionCopy.caseStudy.highlights} className="grid gap-4 pb-6 sm:grid-cols-3 md:gap-5">
+          {project.points.map((point, index) => (
+            <Reveal key={point} delay={index * 90} className="h-full">
+              <div className="h-full rounded-[1.25rem] border border-line bg-surface p-6">
+                <span className="text-[0.8125rem] font-bold tabular-nums text-detail">{String(index + 1).padStart(2, '0')}</span>
+                <p className="mt-3 text-[1.0625rem] font-bold leading-snug tracking-[-0.015em] text-navy">{point}</p>
+              </div>
+            </Reveal>
+          ))}
+        </section>
+
         <Chapter title="Overview">
           <p className="t-lead text-navy/90">{caseStudy.overview}</p>
           <div className="mt-6">
@@ -92,6 +98,8 @@ export default function CaseStudy({ project }: { project: Project }) {
         <Chapter title="The Problem">
           <p className="t-lead text-slate">{caseStudy.problem}</p>
         </Chapter>
+
+        <CaseStudyFlow flow={caseStudy.flow} />
 
         <Chapter title="Scope & Deliverables">
           <ul className="space-y-3">
@@ -112,6 +120,10 @@ export default function CaseStudy({ project }: { project: Project }) {
           <h3 className={`mt-8 ${SUBHEADING}`}>Technical Architecture</h3>
           <p className="mt-2 text-slate">{caseStudy.architecture}</p>
         </Chapter>
+
+        <CaseStudyArchitecture layers={caseStudy.layers} />
+
+        <CaseStudyGallery project={project} />
 
         <Chapter title="Outcome & Reflections">
           <p className="t-lead text-navy/90">{caseStudy.outcome}</p>

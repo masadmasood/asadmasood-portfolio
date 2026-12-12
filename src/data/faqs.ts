@@ -18,5 +18,6 @@ export const faqs: Faq[] = [
   {
     question: 'Do You Take Freelance or Contract Projects?',
     answer: "Yes, freelance, contract and full-time. Send a short note on what you're building and I'll reply personally.",
+    cta: { label: 'Start a conversation', href: '#contact' },
   },
 ]

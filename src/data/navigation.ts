@@ -14,7 +14,11 @@ export const footerNavigation: NavLink[] = [
   { id: 'work', label: 'Work' },
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
+  { id: 'contact', label: 'Contact' },
 ]
 
+/** Labels for tracked sections that have no main navigation link (shown in the mobile bar). */
+export const extraSectionLabels: Partial<Record<string, string>> = { faq: 'FAQ', contact: 'Contact' }
+
 /** Every section the scroll-spy tracks, including ones without a nav link. */
-export const trackedSections = ['top', 'work', 'process', 'about', 'experience', 'faq'] as const
+export const trackedSections = ['top', 'work', 'process', 'about', 'experience', 'faq', 'contact'] as const

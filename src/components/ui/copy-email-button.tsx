@@ -41,7 +41,7 @@ export default function CopyEmailButton() {
         <svg
           viewBox="0 0 20 20"
           className={cn(
-            'absolute size-[18px] transition-[opacity,transform] duration-300 ease-out',
+            'absolute size-[18px] transition-[opacity,transform,translate,scale,rotate] duration-300 ease-out',
             copied ? 'scale-100 opacity-100' : 'scale-75 opacity-0',
           )}
           fill="none"
@@ -68,7 +68,10 @@ export default function CopyEmailButton() {
         <Copy
           size={16}
           strokeWidth={1.85}
-          className={cn('transition-[opacity,transform] duration-300 ease-out', copied ? 'scale-75 opacity-0' : 'scale-100 opacity-100')}
+          className={cn(
+            'transition-[opacity,transform,translate,scale,rotate] duration-300 ease-out',
+            copied ? 'scale-75 opacity-0' : 'scale-100 opacity-100',
+          )}
         />
       </span>
       <span aria-live="polite" className="relative block h-[1.3em] overflow-hidden leading-[1.3]">

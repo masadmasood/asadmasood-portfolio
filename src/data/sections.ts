@@ -40,6 +40,27 @@ export const sectionCopy = {
     lead: 'The things founders and teams usually ask first. Anything else,',
     leadLink: 'just ask',
   },
+  contact: {
+    eyebrow: 'Get in Touch',
+    title: "Tell Me About What You're Building.",
+    lead: 'Share a few details and I will reply personally. Prefer a quicker channel? Every option below reaches me directly.',
+    formTitle: 'Send a Message',
+    formNote: 'Sending opens your email app with everything filled in, so nothing is stored on this site.',
+    topics: ['New Product', 'Freelance Project', 'Contract Role', 'Full-Time Role', 'Something Else'],
+    success: {
+      title: 'Your email is ready to send.',
+      body: 'Your email app should have opened with the message filled in. If it did not, email me directly or send the same note on WhatsApp.',
+    },
+  },
+  caseStudy: {
+    disclaimer:
+      'Illustrative recreations with placeholder data. Real interfaces, client data and source code remain confidential, so nothing here is an actual product screenshot.',
+    highlights: 'Highlights',
+    architecture: 'System Architecture',
+    architectureLead: 'How the pieces fit together, from the interface down to the data.',
+    gallery: 'Interface Highlights',
+    galleryLead: 'Key moments of the experience, recreated to show the thinking without exposing confidential work.',
+  },
   footer: {
     title: "Let's Build Something People Actually Use.",
   },

@@ -7,7 +7,7 @@ import type { SectionId } from '@/types/content'
 import { footerNavigation } from '@/data/navigation'
 import { projects } from '@/data/projects'
 import { sectionCopy } from '@/data/sections'
-import { images, mailto, site, socialLinks } from '@/data/site'
+import { images, site, socialLinks } from '@/data/site'
 import { useScrollFrame } from '@/hooks/use-scroll-frame'
 import { useSectionNavigation } from '@/hooks/use-section-navigation'
 import { routes } from '@/lib/routes'
@@ -55,7 +55,7 @@ export default function SiteFooter() {
 
   return (
     <footer
-      id="contact"
+      id="site-footer"
       ref={footerRef}
       className="relative z-0 overflow-hidden bg-navy text-white [@media(min-width:1024px)_and_(min-height:720px)]:sticky [@media(min-width:1024px)_and_(min-height:720px)]:bottom-0"
     >
@@ -90,7 +90,7 @@ export default function SiteFooter() {
             />
 
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <ButtonLink href={mailto.connect} variant="light">
+              <ButtonLink href={routes.section('contact')} onClick={(event) => goTo(event, 'contact')} variant="light">
                 Let&apos;s Connect
               </ButtonLink>
               <CopyEmailButton />

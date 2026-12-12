@@ -1,10 +1,9 @@
-import Image from 'next/image'
 import { Globe, ShieldCheck, Workflow, type LucideIcon } from 'lucide-react'
 import type { Project, ProjectNoteIcon } from '@/types/content'
-import { mailto } from '@/data/site'
 import { routes } from '@/lib/routes'
 import { cn } from '@/lib/cn'
 import ButtonLink from '@/components/ui/button-link'
+import DeviceShowcase from '@/components/visuals/device-showcase'
 import Reveal from '@/components/ui/reveal'
 import SplitText from '@/components/ui/split-text'
 
@@ -12,7 +11,7 @@ const NOTE_ICONS: Record<ProjectNoteIcon, LucideIcon> = { globe: Globe, workflow
 
 type Props = { project: Project; imageLeft: boolean }
 
-/** One project: copy and details on seven columns, the product mockup bleeding off the edge. */
+/** One project: copy and details on seven columns, the devices bleeding off the edge. */
 export default function ProjectScene({ project, imageLeft }: Props) {
   const NoteIcon = NOTE_ICONS[project.note.icon]
   const builtFor = project.isOwnProduct ? 'My own product' : `Built for ${project.client}`
@@ -98,7 +97,7 @@ export default function ProjectScene({ project, imageLeft }: Props) {
                 Visit Live Site
               </ButtonLink>
             ) : (
-              <ButtonLink href={mailto.project} variant="outline">
+              <ButtonLink href={routes.section('contact')} variant="outline">
                 Start a Similar Project
               </ButtonLink>
             )}
@@ -108,24 +107,13 @@ export default function ProjectScene({ project, imageLeft }: Props) {
 
       {/* floating product visual bleeding off the page edge */}
       <div className={cn('relative lg:col-span-5', imageLeft && 'lg:order-1')}>
-        <Reveal
-          variant="soft"
-          delay={100}
-          className={cn('w-[112%] max-w-none -ml-[6%] sm:ml-0 sm:w-full lg:w-[165%]', imageLeft && 'lg:-ml-[65%]')}
-        >
+        <Reveal variant="soft" delay={100} className={cn('w-full max-w-none lg:w-[138%]', imageLeft && 'lg:-ml-[38%]')}>
           <div className="relative">
-            <Image
-              src={project.mockup.src}
-              alt={project.mockup.alt}
-              width={project.mockup.width}
-              height={project.mockup.height}
-              sizes="(min-width: 1024px) 60vw, 100vw"
-              className="block h-auto w-full"
-            />
+            <DeviceShowcase project={project} mirrored={imageLeft} />
             <p
               className={cn(
-                'float-a absolute bottom-[4%] inline-flex items-center gap-2.5 rounded-full bg-white/90 px-4 py-2.5 text-[0.8125rem] font-medium text-navy shadow-[0_16px_36px_-16px_rgb(22_34_56/0.4)] backdrop-blur-md',
-                imageLeft ? 'right-2 lg:right-4' : 'left-2 lg:left-4',
+                'float-a absolute top-[3%] inline-flex items-center gap-2.5 rounded-full bg-white/90 px-4 py-2.5 text-[0.8125rem] font-medium text-navy shadow-[0_16px_36px_-16px_rgb(22_34_56/0.4)] backdrop-blur-md',
+                imageLeft ? 'right-1 lg:right-6' : 'left-1 lg:left-6',
               )}
             >
               <NoteIcon size={15} strokeWidth={1.85} aria-hidden className="text-accent" />

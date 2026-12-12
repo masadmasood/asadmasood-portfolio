@@ -100,7 +100,7 @@ export default function Experience() {
                     key={id}
                     aria-hidden={tab !== id}
                     className={cn(
-                      't-lead text-slate [grid-area:1/1] transition-[opacity,transform] duration-500',
+                      't-lead text-slate [grid-area:1/1] transition-[opacity,transform,translate,scale,rotate] duration-500',
                       EASE,
                       tab === id ? 'translate-y-0 opacity-100' : 'translate-y-1.5 opacity-0',
                     )}
@@ -165,7 +165,7 @@ export default function Experience() {
                 listRefs.current[id] = element
               }}
               className={cn(
-                'relative self-start [grid-area:1/1] transition-[opacity,transform,visibility] duration-500',
+                'relative self-start [grid-area:1/1] transition-[opacity,transform,translate,scale,rotate,visibility] duration-500',
                 EASE,
                 tab === id ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-2 opacity-0',
               )}

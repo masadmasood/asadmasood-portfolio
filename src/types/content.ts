@@ -12,7 +12,7 @@ export type ExternalLink = {
   href: string
 }
 
-export type SectionId = 'top' | 'work' | 'process' | 'about' | 'experience' | 'faq'
+export type SectionId = 'top' | 'work' | 'process' | 'about' | 'experience' | 'faq' | 'contact'
 
 export type NavLink = {
   id: SectionId
@@ -30,6 +30,20 @@ export type CaseStudy = {
   outcome: string
   limitations: string
   learnings: string[]
+  /** The core journey or lifecycle, drawn as a numbered flow. */
+  flow: { title: string; steps: Array<{ title: string; detail: string }> }
+  /** System layers, drawn as an architecture diagram. */
+  layers: Array<{ name: string; items: string[] }>
+}
+
+/** Accessible descriptions and captions for the illustrative (non-screenshot) device visuals. */
+export type ProjectVisuals = {
+  desktop: string
+  detail: string
+  mobile: string
+  /** Caption under the detail screen in the case study gallery. */
+  detailCaption: string
+  mobileCaption: string
 }
 
 export type ProjectNoteIcon = 'globe' | 'workflow' | 'shield'
@@ -53,10 +67,8 @@ export type Project = {
   points: string[]
   stack: string
   note: { text: string; icon: ProjectNoteIcon }
-  /** Full product screenshot used on the case study page. */
-  screenshot: ImageAsset
-  /** Floating product mockup used on the homepage. */
-  mockup: ImageAsset
+  /** Illustrative interface recreations shown in device frames (no real screenshots: NDA). */
+  visuals: ProjectVisuals
   liveUrl?: string
   caseStudy: CaseStudy
 }
@@ -85,4 +97,6 @@ export type EducationItem = {
 export type Faq = {
   question: string
   answer: string
+  /** Optional in-page link shown under the answer. */
+  cta?: { label: string; href: string }
 }

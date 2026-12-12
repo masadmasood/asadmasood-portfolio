@@ -50,7 +50,7 @@ export const viewport: Viewport = {
 
 // Without JavaScript, show everything that would otherwise animate in.
 const NO_SCRIPT_CSS =
-  '.reveal{opacity:1!important;transform:none!important;clip-path:none!important}.split-word{transform:none!important}.rise{animation:none!important}'
+  '.reveal{opacity:1!important;transform:none!important;clip-path:none!important}.split-word{transform:none!important}.device-phone{opacity:1!important;transform:none!important}.rise{animation:none!important}'
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
