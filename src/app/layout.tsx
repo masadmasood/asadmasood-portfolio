@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import 'lenis/dist/lenis.css'
 import './globals.css'
 import { images, site } from '@/data/site'
-import { satoshi } from '@/lib/fonts'
+import { poppins, satoshi } from '@/lib/fonts'
 import { siteConfig } from '@/lib/site-config'
 import { absoluteUrl, defaultDescription, defaultTitle, structuredData } from '@/lib/seo'
 import { INTRO_BOOT_SCRIPT } from '@/lib/brand-intro'
@@ -59,7 +59,7 @@ const NO_SCRIPT_CSS =
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // the boot script sets data-intro on <html> before hydration
-    <html lang={siteConfig.language} className={satoshi.variable} suppressHydrationWarning>
+    <html lang={siteConfig.language} className={`${satoshi.variable} ${poppins.variable}`} suppressHydrationWarning>
       <head>
         {/* applies a saved theme and decides whether the brand intro plays, before first paint */}
         {/* the intro writes this logo from first paint, so fetch it before anything else */}

@@ -1,185 +1,136 @@
-import {
-  Bell,
-  CalendarDays,
-  Check,
-  ChevronRight,
-  ClipboardList,
-  CodeXml,
-  Database,
-  GraduationCap,
-  LayoutDashboard,
-  Map,
-  MessagesSquare,
-  Palette,
-  Search,
-} from 'lucide-react'
-import { cn } from '@/lib/cn'
-import AppSidebar from './app-sidebar'
-import Avatar from './avatar'
+import { ArrowUpRight, Bell, Search } from 'lucide-react'
+import { areaPaths, VCCS_FONT } from './vccs-chart'
+import VccsSidebar from './vccs-sidebar'
 
-// Illustrative placeholder content: not a screenshot of the live product.
+const STATS = [
+  { label: 'Assessments completed', value: '3 / 3', note: 'All sections done' },
+  { label: 'Career match score', value: '88%', note: '+6% since retake' },
+  { label: 'Recommended degrees', value: '12', note: 'Across 4 fields' },
+  { label: 'Counselling sessions', value: '2', note: 'Next: Thu 4:00 PM' },
+]
+
+const APTITUDE = [
+  { label: 'Analytical', value: 92 },
+  { label: 'Technical', value: 86 },
+  { label: 'Numerical', value: 78 },
+  { label: 'Creative', value: 71 },
+  { label: 'Verbal', value: 66 },
+  { label: 'Social', value: 58 },
+]
+
+const PROGRESS = [42, 48, 46, 58, 63, 61, 72, 78, 84, 88]
+
 const MATCHES = [
-  { icon: CodeXml, name: 'Software Engineering', note: 'Strong analytical and technical profile', score: 94 },
-  { icon: Database, name: 'Data Science', note: 'High pattern recognition and statistics interest', score: 89 },
-  { icon: Palette, name: 'Product Design', note: 'Creative problem solving with user empathy', score: 81 },
+  { name: 'BS Software Engineering', match: 94 },
+  { name: 'BS Data Science', match: 89 },
+  { name: 'BS Computer Science', match: 87 },
 ]
-const TRAITS = [
-  { name: 'Analytical', value: 92 },
-  { name: 'Technical', value: 86 },
-  { name: 'Creative', value: 71 },
-  { name: 'Social', value: 64 },
-]
-const ROADMAP = ['Explore interests', 'Build core skills', 'Gain experience', 'Apply with confidence']
 
-/** VCCS student dashboard: ranked degree matches, aptitude profile and roadmap. */
+/** VCCS dashboard: light grey stat cards, an aptitude bar chart and a progress area chart. */
 export default function VccsDesktop() {
+  const chart = areaPaths(PROGRESS, 420, 150, 100)
   return (
-    <div className="flex h-full bg-[#f5f6f8] font-sans text-[#162238]">
-      <AppSidebar
-        brand={
-          <>
-            <span className="block text-[24px] font-bold tracking-[-0.02em]">VCCS</span>
-            <span className="block text-[11.5px] text-white/55">Virtual Career Counselling</span>
-          </>
-        }
-        items={[
-          { label: 'Dashboard', icon: LayoutDashboard },
-          { label: 'Assessment', icon: ClipboardList },
-          { label: 'Degree Matches', icon: GraduationCap },
-          { label: 'Roadmap', icon: Map },
-          { label: 'Consultations', icon: MessagesSquare },
-        ]}
-        active={0}
-        footer={
-          <div className="flex items-center gap-3 rounded-[12px] bg-white/[0.06] p-3">
-            <Avatar name="Ayesha Khan" size={34} tone={2} />
-            <div className="leading-tight">
-              <p className="text-[13px] font-semibold">Ayesha Khan</p>
-              <p className="text-[11.5px] text-white/55">Intermediate, Pre-Engineering</p>
-            </div>
-          </div>
-        }
-      />
-      <div className="flex-1 px-9 pt-7">
+    <div className="flex h-full bg-white text-[#0f172a]" style={VCCS_FONT}>
+      <VccsSidebar active={0} />
+      <main className="flex min-w-0 flex-1 flex-col px-7 pt-5">
         <header className="flex items-center justify-between">
           <div>
-            <p className="text-[14px] text-[#68707f]">Good evening, Ayesha</p>
-            <h1 className="mt-1 text-[28px] font-bold tracking-[-0.025em]">Your career report is ready</h1>
+            <h1 className="text-[22px] font-bold tracking-[-0.02em]">Welcome back, Ayesha</h1>
+            <p className="mt-0.5 text-[13px] text-[#64748b]">Your career report was updated today.</p>
           </div>
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-[230px] items-center gap-2 rounded-full bg-white px-4 text-[13px] text-[#98a0ad] shadow-[0_0_0_1px_#e7e9ee]">
-              <Search size={15} /> Search degrees, careers
+          <div className="flex items-center gap-4 text-[#475569]">
+            <span className="flex w-[240px] items-center gap-2 rounded-lg border border-[#e2e8f0] px-3 py-2 text-[12.5px] text-[#94a3b8]">
+              <Search size={15} /> Search
             </span>
-            <span className="grid size-10 place-items-center rounded-full bg-white shadow-[0_0_0_1px_#e7e9ee]">
-              <Bell size={16} />
-            </span>
+            <Bell size={18} />
+            <span className="grid size-9 place-items-center rounded-full bg-[#1e293b] text-[12px] font-semibold text-white">AK</span>
           </div>
         </header>
 
-        <div className="mt-7 grid grid-cols-3 gap-5">
-          <section className="col-span-2 rounded-[18px] bg-white p-6 shadow-[0_1px_2px_rgb(16_25_43/0.04),0_0_0_1px_#eceef2]">
-            <div className="flex items-baseline justify-between">
-              <h2 className="text-[17px] font-bold">Top degree matches</h2>
-              <span className="text-[12.5px] font-semibold text-[#274472]">View all 12</span>
+        <section className="mt-5 grid grid-cols-4 gap-4">
+          {STATS.map((stat) => (
+            <div key={stat.label} className="rounded-xl bg-[#f1f5f9] p-4">
+              <p className="text-[12px] font-medium text-[#64748b]">{stat.label}</p>
+              <p className="mt-2 text-[26px] font-bold tracking-[-0.02em]">{stat.value}</p>
+              <p className="mt-1 text-[11.5px] text-[#64748b]">{stat.note}</p>
             </div>
-            <ul className="mt-4 divide-y divide-[#eff1f4]">
-              {MATCHES.map(({ icon: Icon, name, note, score }) => (
-                <li key={name} className="flex items-center gap-4 py-[14px]">
-                  <span className="grid size-11 place-items-center rounded-[12px] bg-[#eef2f8] text-[#274472]">
-                    <Icon size={20} strokeWidth={1.8} />
+          ))}
+        </section>
+
+        <section className="mt-4 grid grid-cols-[1.15fr_1fr] gap-4">
+          <div className="rounded-xl bg-[#f1f5f9] p-5">
+            <div className="flex items-center justify-between">
+              <h2 className="text-[14px] font-semibold">Aptitude by area</h2>
+              <span className="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-[#475569]">Latest report</span>
+            </div>
+            <div className="mt-4 flex h-[170px] items-end gap-5 border-b border-[#cbd5e1] px-2">
+              {APTITUDE.map((item) => (
+                <div key={item.label} className="flex flex-1 flex-col items-center gap-2">
+                  <span className="text-[11px] font-semibold text-[#334155]">{item.value}</span>
+                  <span
+                    className="w-full rounded-t-md bg-[#1e293b]"
+                    style={{ height: item.value * 1.4, opacity: 0.45 + item.value / 180 }}
+                  />
+                </div>
+              ))}
+            </div>
+            <div className="mt-2 flex gap-5 px-2">
+              {APTITUDE.map((item) => (
+                <span key={item.label} className="flex-1 text-center text-[11px] text-[#64748b]">
+                  {item.label}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-[#f1f5f9] p-5">
+            <div className="flex items-center justify-between">
+              <h2 className="text-[14px] font-semibold">Match score over time</h2>
+              <span className="text-[12px] font-semibold text-[#16a34a]">+46%</span>
+            </div>
+            <svg viewBox="0 0 420 170" className="mt-4 h-[196px] w-full overflow-visible">
+              <defs>
+                <linearGradient id="vccs-area" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stopColor="#1e293b" stopOpacity="0.32" />
+                  <stop offset="100%" stopColor="#1e293b" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              {[0, 50, 100, 150].map((y) => (
+                <line key={y} x1="0" x2="420" y1={y} y2={y} stroke="#cbd5e1" strokeDasharray="3 4" />
+              ))}
+              <path d={chart.area} fill="url(#vccs-area)" />
+              <path d={chart.line} fill="none" stroke="#1e293b" strokeWidth="2.5" />
+              {chart.points.slice(-1).map(([x, y]) => (
+                <circle key={x} cx={x} cy={y} r="5" fill="#fff" stroke="#1e293b" strokeWidth="2.5" />
+              ))}
+            </svg>
+          </div>
+        </section>
+
+        <section className="mt-4 grid grid-cols-[1.15fr_1fr] gap-4">
+          <div className="rounded-xl bg-[#f1f5f9] p-5">
+            <h2 className="text-[14px] font-semibold">Top degree matches</h2>
+            <ul className="mt-3 space-y-3">
+              {MATCHES.map((item) => (
+                <li key={item.name} className="flex items-center gap-4 text-[13px]">
+                  <span className="w-[190px] font-medium">{item.name}</span>
+                  <span className="h-2 flex-1 overflow-hidden rounded-full bg-[#e2e8f0]">
+                    <span className="block h-full rounded-full bg-[#1e293b]" style={{ width: `${item.match}%` }} />
                   </span>
-                  <div className="flex-1">
-                    <p className="text-[15px] font-semibold">{name}</p>
-                    <p className="text-[12.5px] text-[#68707f]">{note}</p>
-                  </div>
-                  <div className="w-[150px]">
-                    <p className="text-right text-[12.5px] font-bold text-[#1f7a4a]">{score}% match</p>
-                    <div className="mt-1.5 h-[6px] rounded-full bg-[#eef0f3]">
-                      <div className="h-full rounded-full bg-[#162238]" style={{ width: `${score}%` }} />
-                    </div>
-                  </div>
-                  <ChevronRight size={16} className="text-[#a3a9b3]" />
+                  <span className="w-10 text-right font-semibold">{item.match}%</span>
                 </li>
               ))}
             </ul>
-          </section>
-
-          <section className="rounded-[18px] bg-white p-6 shadow-[0_1px_2px_rgb(16_25_43/0.04),0_0_0_1px_#eceef2]">
-            <h2 className="text-[17px] font-bold">Aptitude profile</h2>
-            <div className="mt-4 flex items-center gap-4">
-              <svg viewBox="0 0 80 80" className="size-[84px] -rotate-90">
-                <circle cx="40" cy="40" r="33" fill="none" stroke="#eef0f3" strokeWidth="8" />
-                <circle
-                  cx="40"
-                  cy="40"
-                  r="33"
-                  fill="none"
-                  stroke="#1f9d63"
-                  strokeWidth="8"
-                  strokeLinecap="round"
-                  strokeDasharray="182 208"
-                />
-              </svg>
-              <div>
-                <p className="text-[30px] font-bold leading-none tracking-[-0.03em]">88%</p>
-                <p className="mt-1 text-[12.5px] text-[#68707f]">Overall aptitude</p>
-              </div>
-            </div>
-            <ul className="mt-5 space-y-3">
-              {TRAITS.map((trait) => (
-                <li key={trait.name}>
-                  <div className="flex justify-between text-[12.5px]">
-                    <span className="font-medium">{trait.name}</span>
-                    <span className="text-[#68707f]">{trait.value}</span>
-                  </div>
-                  <div className="mt-1 h-[5px] rounded-full bg-[#eef0f3]">
-                    <div className="h-full rounded-full bg-[#8e7f6b]" style={{ width: `${trait.value}%` }} />
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="col-span-2 rounded-[18px] bg-white p-6 shadow-[0_1px_2px_rgb(16_25_43/0.04),0_0_0_1px_#eceef2]">
-            <h2 className="text-[17px] font-bold">Your 4-step roadmap</h2>
-            <ol className="mt-5 grid grid-cols-4 gap-3">
-              {ROADMAP.map((step, index) => (
-                <li key={step} className="relative">
-                  <div className="flex items-center">
-                    <span
-                      className={cn(
-                        'grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-bold',
-                        index === 0 ? 'bg-[#1f9d63] text-white' : index === 1 ? 'bg-[#162238] text-white' : 'bg-[#eef0f3] text-[#68707f]',
-                      )}
-                    >
-                      {index === 0 ? <Check size={15} strokeWidth={2.6} /> : index + 1}
-                    </span>
-                    {index < ROADMAP.length - 1 && (
-                      <span className={cn('ml-2 h-[2px] flex-1 rounded-full', index === 0 ? 'bg-[#1f9d63]' : 'bg-[#eef0f3]')} />
-                    )}
-                  </div>
-                  <p className="mt-3 text-[13.5px] font-semibold">{step}</p>
-                  <p className="text-[12px] text-[#68707f]">{index === 0 ? 'Completed' : index === 1 ? 'In progress' : 'Up next'}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section className="rounded-[18px] bg-[#162238] p-6 text-white">
-            <p className="flex items-center gap-2 text-[12.5px] text-white/60">
-              <CalendarDays size={14} /> Next consultation
-            </p>
-            <p className="mt-3 text-[19px] font-bold leading-snug">Thursday, 14 Nov · 4:00 PM</p>
-            <div className="mt-4 flex items-center gap-3">
-              <Avatar name="Sara Malik" size={30} tone={1} />
-              <p className="text-[13px] text-white/75">Career counsellor</p>
-            </div>
-            <span className="mt-5 flex h-9 items-center justify-center rounded-full bg-white text-[13px] font-semibold text-[#162238]">
-              Join session
+          </div>
+          <div className="flex flex-col justify-between rounded-xl bg-[#1e293b] p-5 text-white">
+            <p className="text-[12px] font-medium text-white/60">Career Report · April</p>
+            <p className="text-[18px] font-semibold leading-snug">Strong fit for software and data careers.</p>
+            <span className="flex w-fit items-center gap-1.5 rounded-md bg-white px-3 py-1.5 text-[12px] font-semibold text-[#1e293b]">
+              View full report <ArrowUpRight size={14} />
             </span>
-          </section>
-        </div>
-      </div>
+          </div>
+        </section>
+      </main>
     </div>
   )
 }

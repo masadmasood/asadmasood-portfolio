@@ -1,66 +1,68 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Menu } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import PhoneStatusBar from './phone-status-bar'
-import StatusBadge from './status-badge'
 
-// Illustrative placeholder content (client work is under NDA).
 const DAYS = [
-  { day: 'Monday', date: '21 Apr', hours: 8 },
-  { day: 'Tuesday', date: '22 Apr', hours: 8.5 },
-  { day: 'Wednesday', date: '23 Apr', hours: 6 },
-  { day: 'Thursday', date: '24 Apr', hours: 9 },
-  { day: 'Friday', date: '25 Apr', hours: 6 },
+  { day: 'Monday', date: '21 Apr', hours: 8, status: 'ok' },
+  { day: 'Tuesday', date: '22 Apr', hours: 8, status: 'ok' },
+  { day: 'Wednesday', date: '23 Apr', hours: 6.5, status: 'low' },
+  { day: 'Thursday', date: '24 Apr', hours: 8, status: 'ok' },
+  { day: 'Friday', date: '25 Apr', hours: 7.5, status: 'low' },
 ]
 
-/** Weekly hours summary on a phone. */
+/** Mobile: the same week as a compact red-headed table. */
 export default function TimesheetMobile() {
   const total = DAYS.reduce((sum, day) => sum + day.hours, 0)
   return (
-    <div className="flex h-full flex-col bg-[#f5f6f8] font-sans text-[#162238]">
-      <PhoneStatusBar />
-      <div className="flex items-center justify-between px-6 pt-2">
-        <h1 className="text-[22px] font-bold tracking-[-0.02em]">This week</h1>
-        <StatusBadge tone="slate" label="Draft" />
-      </div>
-      <div className="mx-6 mt-3 flex items-center justify-between rounded-full bg-white px-2 py-1.5 text-[13.5px] font-semibold shadow-[0_0_0_1px_#e7e9ee]">
-        <ChevronLeft size={18} /> 21 – 25 April <ChevronRight size={18} />
-      </div>
-
-      <div className="mx-6 mt-5 rounded-[22px] bg-[#162238] p-6 text-white">
-        <p className="text-[13px] text-white/60">Hours logged</p>
-        <p className="mt-1 text-[40px] font-bold leading-none tracking-[-0.03em] tabular-nums">
-          {total.toFixed(1)}
-          <span className="ml-1.5 text-[16px] font-medium text-white/55">/ 40 h</span>
-        </p>
-        <div className="mt-4 h-[7px] rounded-full bg-white/15">
-          <div className="h-full rounded-full bg-[#c9b48f]" style={{ width: `${(total / 40) * 100}%` }} />
+    <div className="flex h-full flex-col bg-white font-[family-name:var(--font-poppins)] text-[#111]">
+      <div className="bg-[#d7263d] pb-6 text-white">
+        <PhoneStatusBar dark />
+        <div className="flex items-center justify-between px-5 pt-2">
+          <Menu size={22} />
+          <span className="text-[17px] font-semibold">My Timesheet</span>
+          <span className="grid size-8 place-items-center rounded-full bg-white text-[11px] font-semibold text-[#d7263d]">EM</span>
+        </div>
+        <div className="mt-6 flex items-center justify-between px-5 text-[13px] font-medium">
+          <ChevronLeft size={18} />
+          <span>Week of 21 – 27 Apr</span>
+          <ChevronRight size={18} />
         </div>
       </div>
-
-      <ul className="mx-6 mt-5 space-y-2">
-        {DAYS.map((day) => (
-          <li key={day.day} className="flex items-center gap-4 rounded-[14px] bg-white px-4 py-3.5 shadow-[0_0_0_1px_#eceef2]">
-            <span className="flex-1 leading-tight">
-              <span className="block text-[14.5px] font-semibold">{day.day}</span>
-              <span className="block text-[12px] text-[#68707f]">{day.date}</span>
-            </span>
-            <span className="h-[6px] w-[80px] rounded-full bg-[#eef0f3]">
-              <span
-                className={cn('block h-full rounded-full', day.hours < 8 ? 'bg-[#e8b04b]' : 'bg-[#162238]')}
-                style={{ width: `${Math.min(100, (day.hours / 9) * 100)}%` }}
-              />
-            </span>
-            <span className={cn('w-[44px] text-right text-[14.5px] font-bold tabular-nums', day.hours < 8 && 'text-[#b4372c]')}>
-              {day.hours.toFixed(1)}
-            </span>
-          </li>
+      <div className="mx-5 -mt-4 grid grid-cols-3 overflow-hidden rounded-lg border border-[#ececec] bg-white text-center shadow-[0_10px_24px_-14px_rgb(0_0_0/0.3)]">
+        {[
+          ['Logged', `${total.toFixed(1)}h`],
+          ['Target', '40.0h'],
+          ['Status', 'Draft'],
+        ].map(([label, value], index) => (
+          <div key={label} className={cn('py-3', index > 0 && 'border-l border-[#ececec]')}>
+            <p className="text-[11px] text-[#888]">{label}</p>
+            <p className={cn('mt-0.5 text-[15px] font-semibold', index === 0 && 'text-[#d7263d]')}>{value}</p>
+          </div>
         ))}
-      </ul>
-
-      <div className="mt-auto px-6 pb-10">
-        <span className="flex h-[52px] items-center justify-center rounded-full bg-[#162238] text-[15px] font-semibold text-white">
-          Submit timesheet
-        </span>
+      </div>
+      <table className="mx-5 mt-5 text-[13px]">
+        <thead className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#888]">
+          <tr className="border-b border-[#ececec]">
+            <th className="py-2.5 text-left">Day</th>
+            <th className="py-2.5 text-right">Hours</th>
+          </tr>
+        </thead>
+        <tbody>
+          {DAYS.map((row) => (
+            <tr key={row.day} className="border-b border-[#f1f1f1]">
+              <td className="py-3.5">
+                <span className="block font-medium">{row.day}</span>
+                <span className="text-[11.5px] text-[#999]">{row.date}</span>
+              </td>
+              <td className={cn('py-3.5 text-right text-[15px] font-semibold tabular-nums', row.status === 'low' && 'text-[#d7263d]')}>
+                {row.hours.toFixed(1)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="mt-auto px-5 pb-9">
+        <div className="rounded-lg bg-[#d7263d] py-3.5 text-center text-[14px] font-semibold text-white">Submit for Approval</div>
       </div>
     </div>
   )

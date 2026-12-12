@@ -1,87 +1,57 @@
-import { Bell, ChartColumn, FolderOpen, House, Search, UserRound } from 'lucide-react'
-import { cn } from '@/lib/cn'
-import Avatar from './avatar'
+import { BriefcaseBusiness, ChevronRight, GraduationCap, HandHelping, Menu, Search, TriangleAlert, UserRoundCheck } from 'lucide-react'
 import PhoneStatusBar from './phone-status-bar'
-import StatusBadge, { type BadgeTone } from './status-badge'
+import { WC_FONT } from './worker-connect-header'
 
-// Illustrative placeholder content (the platform is under NDA).
-const STATUS: Record<string, BadgeTone> = { 'In review': 'amber', Assigned: 'blue', Active: 'green' }
-const CASES = [
-  { id: 'WC-10421', name: 'Jordan Smith', program: 'Job placement', status: 'Active' },
-  { id: 'WC-10418', name: 'Priya Nair', program: 'Skills training', status: 'In review' },
-  { id: 'WC-10415', name: 'Marcus Brown', program: 'Employment services', status: 'Assigned' },
-  { id: 'WC-10402', name: 'Samuel Okafor', program: 'Skills training', status: 'Active' },
-]
-const TABS = [
-  { icon: House, label: 'Home' },
-  { icon: FolderOpen, label: 'Cases' },
-  { icon: ChartColumn, label: 'Reports' },
-  { icon: UserRound, label: 'Profile' },
+const LINKS = [
+  { icon: BriefcaseBusiness, label: 'Find a job' },
+  { icon: GraduationCap, label: 'Training programs' },
+  { icon: HandHelping, label: 'Support services' },
+  { icon: UserRoundCheck, label: 'My applications' },
 ]
 
-/** Responsive coordinator view listing assigned cases. */
+/** Mobile portal: masthead, search first, then plain service links. */
 export default function WorkerConnectMobile() {
   return (
-    <div className="flex h-full flex-col bg-[#f5f6f8] font-sans text-[#162238]">
+    <div className="flex h-full flex-col bg-white text-[#1b1b1b]" style={WC_FONT}>
       <PhoneStatusBar />
-      <div className="flex items-center justify-between px-6 pt-2">
-        <div>
-          <p className="text-[13px] text-[#68707f]">Good morning</p>
-          <h1 className="text-[22px] font-bold tracking-[-0.02em]">My cases</h1>
-        </div>
-        <span className="grid size-10 place-items-center rounded-full bg-white shadow-[0_0_0_1px_#e7e9ee]">
-          <Bell size={17} />
+      <div className="flex items-center justify-between border-b border-[#dfe1e2] px-5 pb-3 pt-1">
+        <span className="flex items-center gap-2">
+          <span className="grid size-8 place-items-center rounded-full border-[3px] border-[#162e51] text-[10px] font-bold text-[#162e51]">
+            WC
+          </span>
+          <span className="text-[17px] font-bold text-[#162e51]">Worker Connect</span>
+        </span>
+        <span className="flex items-center gap-1 rounded-[4px] bg-[#162e51] px-2.5 py-1.5 text-[12px] font-semibold text-white">
+          <Menu size={15} /> Menu
         </span>
       </div>
-      <div className="mx-6 mt-4 flex h-11 items-center gap-2 rounded-full bg-white px-4 text-[13.5px] text-[#98a0ad] shadow-[0_0_0_1px_#e7e9ee]">
-        <Search size={16} /> Search cases
-      </div>
-      <div className="mx-6 mt-4 flex gap-2">
-        {['All', 'Active', 'In review'].map((label, index) => (
-          <span
-            key={label}
-            className={cn(
-              'rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold',
-              index === 0 ? 'bg-[#162238] text-white' : 'bg-white shadow-[0_0_0_1px_#e7e9ee]',
-            )}
-          >
-            {label}
+      <div className="bg-[#e7f2f8] px-5 py-5">
+        <p className="text-[21px] font-bold leading-tight text-[#162e51]">Find work, training and support.</p>
+        <div className="mt-3 flex">
+          <span className="flex-1 rounded-l-[4px] border-2 border-r-0 border-[#565c65] bg-white px-3 py-2.5 text-[13px] text-[#71767a]">
+            Search
           </span>
-        ))}
+          <span className="grid place-items-center rounded-r-[4px] bg-[#005ea2] px-4 text-white">
+            <Search size={17} strokeWidth={2.5} />
+          </span>
+        </div>
       </div>
-      <ul className="mx-6 mt-4 space-y-2.5">
-        {CASES.map((item, index) => (
-          <li key={item.id} className="rounded-[16px] bg-white p-4 shadow-[0_0_0_1px_#eceef2]">
-            <div className="flex items-center gap-3">
-              <Avatar name={item.name} size={36} tone={index} />
-              <div className="flex-1 leading-tight">
-                <p className="text-[14.5px] font-semibold">{item.name}</p>
-                <p className="text-[12px] text-[#68707f]">
-                  {item.id} · {item.program}
-                </p>
-              </div>
-            </div>
-            <div className="mt-3 flex items-center justify-between">
-              <StatusBadge tone={STATUS[item.status] ?? 'slate'} label={item.status} />
-              <span className="text-[12px] font-semibold text-[#274472]">Open case</span>
-            </div>
+      <div className="mx-5 mt-4 flex gap-2.5 border-l-[5px] border-[#ffbe2e] bg-[#faf3d1] p-3 text-[12.5px] leading-snug">
+        <TriangleAlert size={16} className="mt-0.5 shrink-0" />
+        Service centers close early on Friday, April 25.
+      </div>
+      <ul className="mx-5 mt-4 border-t border-[#dfe1e2]">
+        {LINKS.map(({ icon: Icon, label }) => (
+          <li key={label} className="flex items-center gap-3 border-b border-[#dfe1e2] py-4 text-[15px] font-semibold text-[#162e51]">
+            <Icon size={20} strokeWidth={1.8} />
+            <span className="flex-1">{label}</span>
+            <ChevronRight size={18} className="text-[#005ea2]" />
           </li>
         ))}
       </ul>
-      <nav className="mt-auto flex justify-around border-t border-[#e7e9ee] bg-white px-4 pb-8 pt-3">
-        {TABS.map(({ icon: Icon, label }) => (
-          <span
-            key={label}
-            className={cn(
-              'flex flex-col items-center gap-1 text-[11px] font-semibold',
-              label === 'Cases' ? 'text-[#162238]' : 'text-[#a3a9b3]',
-            )}
-          >
-            <Icon size={21} strokeWidth={1.8} />
-            {label}
-          </span>
-        ))}
-      </nav>
+      <p className="mx-5 mt-auto mb-9 text-[12.5px] text-[#3d4551]">
+        Need help? <span className="font-semibold text-[#005ea2] underline">Contact a career advisor</span>
+      </p>
     </div>
   )
 }

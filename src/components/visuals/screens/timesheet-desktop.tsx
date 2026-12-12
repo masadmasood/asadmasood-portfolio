@@ -1,138 +1,155 @@
-import { CalendarDays, ChevronRight, Search } from 'lucide-react'
+import { Bell, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Download, MoreHorizontal, Search, X } from 'lucide-react'
 import { cn } from '@/lib/cn'
-import Avatar from './avatar'
-import StatusBadge, { type BadgeTone } from './status-badge'
 import TimesheetSidebar from './timesheet-sidebar'
 
-// Illustrative placeholder content: names and figures are invented (client work is under NDA).
-const STATUS: Record<string, BadgeTone> = { Pending: 'amber', Approved: 'green', 'Needs revision': 'red' }
-const ROWS = [
-  { name: 'Ava Smith', role: 'Product Designer', hours: '40.00', status: 'Pending' },
-  { name: 'Ben Johnson', role: 'Frontend Developer', hours: '38.50', status: 'Pending' },
-  { name: 'Emma Martinez', role: 'Product Manager', hours: '40.00', status: 'Needs revision' },
-  { name: 'Carla Lopez', role: 'Backend Developer', hours: '42.00', status: 'Approved' },
-  { name: 'Daniel Wilson', role: 'QA Engineer', hours: '37.50', status: 'Pending' },
-  { name: 'Grace Harris', role: 'UX Researcher', hours: '39.00', status: 'Approved' },
-  { name: 'James Lee', role: 'Full Stack Developer', hours: '41.50', status: 'Pending' },
-  { name: 'Karen Taylor', role: 'Data Analyst', hours: '37.00', status: 'Approved' },
-]
-const KPIS = [
-  { label: 'Pending review', value: '12' },
-  { label: 'Needs revision', value: '3' },
-  { label: 'Approved this week', value: '48' },
-  { label: 'Hours logged', value: '1,284' },
-]
-const DAYS = [
-  { day: 'Mon', hours: 8 },
-  { day: 'Tue', hours: 8.5 },
-  { day: 'Wed', hours: 6 },
-  { day: 'Thu', hours: 9 },
-  { day: 'Fri', hours: 8.5 },
+type Status = 'Pending' | 'Approved' | 'Rejected' | 'Revision'
+
+const STATUS: Record<Status, string> = {
+  Pending: 'bg-[#fff4e5] text-[#b25e09]',
+  Approved: 'bg-[#e7f6ec] text-[#167a3e]',
+  Rejected: 'bg-[#fde8ea] text-[#c21d33]',
+  Revision: 'bg-[#eef0f4] text-[#3b4252]',
+}
+
+const ROWS: Array<{ name: string; dept: string; hours: number[]; status: Status; selected?: boolean }> = [
+  { name: 'Emma Martinez', dept: 'Product', hours: [8, 8, 8, 8, 8], status: 'Pending', selected: true },
+  { name: 'Liam Johnson', dept: 'Engineering', hours: [8, 9, 8.5, 8, 7], status: 'Pending' },
+  { name: 'Olivia Brown', dept: 'Design', hours: [7.5, 8, 8, 8, 6], status: 'Revision' },
+  { name: 'Noah Williams', dept: 'Engineering', hours: [8, 8, 8, 8, 8], status: 'Approved' },
+  { name: 'Ava Davis', dept: 'Finance', hours: [8, 7, 8, 8, 8], status: 'Approved' },
+  { name: 'Ethan Wilson', dept: 'Support', hours: [9, 9, 8, 8, 4], status: 'Rejected' },
+  { name: 'Sophia Clark', dept: 'Marketing', hours: [8, 8, 7.5, 8, 8], status: 'Pending' },
+  { name: 'Mason Lewis', dept: 'Engineering', hours: [8, 8, 8, 9, 8], status: 'Approved' },
+  { name: 'Isabella Hall', dept: 'Operations', hours: [6, 8, 8, 8, 8], status: 'Pending' },
 ]
 
-/** Reviewer queue: one status field drives every badge, tab and action. */
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
+
+/** Approvals: the ERP is table first; one dense, sortable grid with inline approve / reject. */
 export default function TimesheetDesktop() {
   return (
-    <div className="flex h-full bg-[#f5f6f8] font-sans text-[#162238]">
+    <div className="flex h-full bg-white font-[family-name:var(--font-poppins)] text-[#111]">
       <TimesheetSidebar active={2} />
-      <div className="flex min-w-0 flex-1 flex-col px-8 pt-7">
-        <header className="flex items-center justify-between">
-          <div>
-            <h1 className="text-[26px] font-bold tracking-[-0.025em]">Approvals</h1>
-            <p className="mt-0.5 flex items-center gap-2 text-[13px] text-[#68707f]">
-              <CalendarDays size={14} /> Week of 21 – 25 April
-            </p>
+      <main className="flex min-w-0 flex-1 flex-col">
+        <header className="flex h-[64px] items-center justify-between border-b border-[#ececec] px-7">
+          <div className="flex w-[340px] items-center gap-2 rounded-lg border border-[#e5e5e5] px-3 py-2 text-[13px] text-[#9a9a9a]">
+            <Search size={15} /> Search employees, projects…
           </div>
-          <span className="flex h-10 w-[240px] items-center gap-2 rounded-full bg-white px-4 text-[13px] text-[#98a0ad] shadow-[0_0_0_1px_#e7e9ee]">
-            <Search size={15} /> Search people or projects
-          </span>
+          <div className="flex items-center gap-4 text-[#444]">
+            <Bell size={18} />
+            <span className="grid size-8 place-items-center rounded-full bg-[#111] text-[11px] font-semibold text-white">HR</span>
+          </div>
         </header>
 
-        <div className="mt-5 grid grid-cols-4 gap-4">
-          {KPIS.map((kpi) => (
-            <div key={kpi.label} className="rounded-[14px] bg-white px-5 py-4 shadow-[0_0_0_1px_#eceef2]">
-              <p className="text-[12.5px] text-[#68707f]">{kpi.label}</p>
-              <p className="mt-1 text-[24px] font-bold tracking-[-0.02em]">{kpi.value}</p>
-            </div>
+        <div className="flex items-end justify-between px-7 pt-6">
+          <div>
+            <p className="text-[12px] font-medium text-[#888]">Timesheets / Approvals</p>
+            <h1 className="mt-1 text-[24px] font-semibold tracking-[-0.01em]">Timesheet Approvals</h1>
+          </div>
+          <div className="flex items-center gap-2.5 text-[13px] font-medium">
+            <span className="flex items-center gap-2 rounded-lg border border-[#e5e5e5] px-3 py-2">
+              <CalendarDays size={15} /> 21 – 25 Apr 2025 <ChevronDown size={14} />
+            </span>
+            <span className="flex items-center gap-2 rounded-lg border border-[#e5e5e5] px-3 py-2">
+              <Download size={15} /> Export
+            </span>
+            <span className="rounded-lg bg-[#d7263d] px-4 py-2 text-white">Approve Selected (1)</span>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 px-7 pt-5 text-[12.5px] font-medium">
+          {['All 48', 'Pending 12', 'Revision 3', 'Approved 30', 'Rejected 3'].map((tab, index) => (
+            <span key={tab} className={cn('rounded-md px-3 py-1.5', index === 1 ? 'bg-[#111] text-white' : 'text-[#666]')}>
+              {tab}
+            </span>
           ))}
+          <span className="ml-auto flex items-center gap-1.5 rounded-md border border-[#e5e5e5] px-3 py-1.5 text-[#555]">
+            Department: All <ChevronDown size={13} />
+          </span>
         </div>
 
-        <div className="mt-5 flex min-h-0 flex-1 gap-5">
-          <section className="min-w-0 flex-1 rounded-t-[16px] bg-white shadow-[0_0_0_1px_#eceef2]">
-            <div className="flex gap-6 border-b border-[#eff1f4] px-5 pt-4 text-[13.5px] font-semibold">
-              <span className="flex items-center gap-2 border-b-2 border-[#162238] pb-3">
-                Pending <span className="rounded-full bg-[#162238] px-2 text-[11px] text-white">12</span>
+        <div className="mx-7 mt-4 overflow-hidden rounded-lg border border-[#ececec]">
+          <table className="w-full text-left text-[12.5px]">
+            <thead className="bg-[#fafafa] text-[11px] font-semibold uppercase tracking-[0.06em] text-[#777]">
+              <tr className="border-b border-[#ececec]">
+                <th className="w-10 py-3 pl-4">
+                  <span className="block size-4 rounded border border-[#cfcfcf]" />
+                </th>
+                <th className="py-3">Employee</th>
+                <th className="py-3">Department</th>
+                {DAYS.map((day) => (
+                  <th key={day} className="py-3 text-center">
+                    {day}
+                  </th>
+                ))}
+                <th className="py-3 text-center">Total</th>
+                <th className="py-3">Status</th>
+                <th className="py-3 pr-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ROWS.map((row) => {
+                const total = row.hours.reduce((sum, value) => sum + value, 0)
+                return (
+                  <tr key={row.name} className={cn('border-b border-[#f1f1f1] last:border-0', row.selected && 'bg-[#fff5f6]')}>
+                    <td className="py-[9px] pl-4">
+                      <span
+                        className={cn(
+                          'grid size-4 place-items-center rounded border',
+                          row.selected ? 'border-[#d7263d] bg-[#d7263d] text-white' : 'border-[#cfcfcf]',
+                        )}
+                      >
+                        {row.selected && <Check size={11} strokeWidth={3} />}
+                      </span>
+                    </td>
+                    <td className="py-[9px] font-medium">{row.name}</td>
+                    <td className="py-[9px] text-[#666]">{row.dept}</td>
+                    {row.hours.map((value, index) => (
+                      <td
+                        key={index}
+                        className={cn('py-[9px] text-center tabular-nums', value < 7 ? 'font-semibold text-[#d7263d]' : 'text-[#333]')}
+                      >
+                        {value.toFixed(1)}
+                      </td>
+                    ))}
+                    <td className="py-[9px] text-center font-semibold tabular-nums">{total.toFixed(1)}</td>
+                    <td className="py-[9px]">
+                      <span className={cn('rounded-full px-2.5 py-[3px] text-[11px] font-semibold', STATUS[row.status])}>{row.status}</span>
+                    </td>
+                    <td className="py-[9px] pr-4">
+                      <span className="flex items-center justify-end gap-1.5 text-[#777]">
+                        <span className="grid size-6 place-items-center rounded-md bg-[#e7f6ec] text-[#167a3e]">
+                          <Check size={13} strokeWidth={2.5} />
+                        </span>
+                        <span className="grid size-6 place-items-center rounded-md bg-[#fde8ea] text-[#c21d33]">
+                          <X size={13} strokeWidth={2.5} />
+                        </span>
+                        <MoreHorizontal size={15} />
+                      </span>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="mx-7 flex items-center justify-between py-4 text-[12px] text-[#777]">
+          <span>Showing 1–9 of 48 timesheets</span>
+          <span className="flex items-center gap-1.5">
+            <ChevronLeft size={15} />
+            {[1, 2, 3, 4, 5].map((page) => (
+              <span
+                key={page}
+                className={cn('grid size-7 place-items-center rounded-md', page === 1 ? 'bg-[#d7263d] text-white' : 'text-[#444]')}
+              >
+                {page}
               </span>
-              <span className="pb-3 text-[#98a0ad]">Needs revision</span>
-              <span className="pb-3 text-[#98a0ad]">Approved</span>
-            </div>
-            <div className="grid grid-cols-[1fr_90px_130px_24px] px-5 py-2.5 text-[11.5px] font-bold uppercase tracking-[0.06em] text-[#98a0ad]">
-              <span>Employee</span>
-              <span>Hours</span>
-              <span>Status</span>
-              <span />
-            </div>
-            <ul>
-              {ROWS.map((row, index) => (
-                <li
-                  key={row.name}
-                  className={cn(
-                    'grid grid-cols-[1fr_90px_130px_24px] items-center border-t border-[#f1f2f5] px-5 py-[9px]',
-                    index === 2 && 'bg-[#f5f7fb] shadow-[inset_3px_0_0_#162238]',
-                  )}
-                >
-                  <span className="flex items-center gap-3">
-                    <Avatar name={row.name} size={30} tone={index} />
-                    <span className="leading-tight">
-                      <span className="block text-[13.5px] font-semibold">{row.name}</span>
-                      <span className="block text-[11.5px] text-[#68707f]">{row.role}</span>
-                    </span>
-                  </span>
-                  <span className="text-[13.5px] font-medium tabular-nums">{row.hours}</span>
-                  <StatusBadge tone={STATUS[row.status] ?? 'slate'} label={row.status} />
-                  <ChevronRight size={15} className="text-[#a3a9b3]" />
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <aside className="w-[290px] shrink-0 rounded-t-[16px] bg-white p-5 shadow-[0_0_0_1px_#eceef2,0_20px_40px_-24px_rgb(16_25_43/0.3)]">
-            <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#98a0ad]">Timesheet details</p>
-            <div className="mt-4 flex items-center gap-3">
-              <Avatar name="Emma Martinez" size={40} />
-              <div className="leading-tight">
-                <p className="text-[15px] font-bold">Emma Martinez</p>
-                <p className="text-[12px] text-[#68707f]">Product Manager</p>
-              </div>
-            </div>
-            <div className="mt-5 flex h-[110px] items-end justify-between gap-2.5 rounded-[12px] bg-[#f7f8fa] px-4 pb-3 pt-4">
-              {DAYS.map((day) => (
-                <div key={day.day} className="flex flex-1 flex-col items-center gap-1.5">
-                  <div
-                    className={cn('w-full rounded-[5px]', day.hours < 8 ? 'bg-[#e8b04b]' : 'bg-[#162238]')}
-                    style={{ height: day.hours * 7 }}
-                  />
-                  <span className="text-[11px] font-semibold text-[#68707f]">{day.day}</span>
-                </div>
-              ))}
-            </div>
-            <div className="mt-4 flex items-center justify-between border-b border-[#eff1f4] pb-3 text-[14px]">
-              <span className="font-semibold">Total hours</span>
-              <span className="text-[18px] font-bold tabular-nums">40.00</span>
-            </div>
-            <p className="mt-3 text-[12px] font-bold uppercase tracking-[0.08em] text-[#98a0ad]">Reviewer note</p>
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#4b5466]">
-              Wednesday is short of the daily policy. Please add a note or reallocate hours.
-            </p>
-            <span className="mt-5 flex h-10 items-center justify-center rounded-full bg-[#162238] text-[13.5px] font-semibold text-white">
-              Approve
-            </span>
-            <span className="mt-2.5 flex h-10 items-center justify-center rounded-full text-[13.5px] font-semibold shadow-[0_0_0_1px_#d9dde4]">
-              Request changes
-            </span>
-          </aside>
+            ))}
+            <ChevronRight size={15} />
+          </span>
         </div>
-      </div>
+      </main>
     </div>
   )
 }

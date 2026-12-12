@@ -24,11 +24,11 @@ export const projects: Project[] = [
     stack: 'Next.js · FastAPI · MongoDB · NextAuth · Phi-4 · Tailwind CSS',
     note: { text: 'Live at vccs.com.pk', icon: 'globe' },
     visuals: {
-      desktop: 'Illustrative VCCS student dashboard with ranked degree matches, an aptitude profile and a career roadmap',
-      detail: 'Illustrative VCCS assessment screen with a progress stepper and multiple-choice interest question',
-      mobile: 'Illustrative VCCS career report on a phone with a fit score and top degree matches',
-      detailCaption: 'Assessment: one question at a time, with a clear sense of progress through each phase.',
-      mobileCaption: 'Career report: the fit score and next step, readable at a glance on any phone.',
+      desktop: 'Illustrative VCCS student dashboard in slate and white with stat cards, an aptitude bar chart and a match-score area chart',
+      detail: 'Illustrative VCCS career report with an interest profile, ranked degree recommendations and a skill-readiness chart',
+      mobile: 'Illustrative VCCS report on a phone with an overall fit score, a progress chart and top degree matches',
+      detailCaption: 'Career report: interests, ranked degrees and readiness, explained in one calm, readable page.',
+      mobileCaption: 'On the phone: the fit score, the trend behind it and the next step.',
     },
     liveUrl: 'https://vccs.com.pk',
     caseStudy: {
@@ -101,11 +101,11 @@ export const projects: Project[] = [
     stack: 'React · TypeScript · TanStack Table · React Hook Form · Node.js · Express · MySQL',
     note: { text: 'One approval status drives every screen', icon: 'workflow' },
     visuals: {
-      desktop: 'Illustrative timesheet approval queue with status badges and a review drawer',
-      detail: 'Illustrative weekly timesheet entry grid with validation and an approval lifecycle',
-      mobile: 'Illustrative weekly hours summary on a phone with a submit action',
-      detailCaption: 'Weekly entry: validation surfaces before submission, not after a rejection.',
-      mobileCaption: 'This week: hours, gaps and status in a single responsive view.',
+      desktop: 'Illustrative Timesheet approvals table with a red sidebar, daily hours per employee and inline approve or reject actions',
+      detail: 'Illustrative weekly timesheet grid with project rows, daily totals and an inline policy warning',
+      mobile: 'Illustrative mobile timesheet with a red header, a day-by-day hours table and a submit action',
+      detailCaption: 'Weekly entry: a project-by-day grid where gaps are flagged before submission, not after a rejection.',
+      mobileCaption: 'On the phone: the same week as a compact table, with short days in red.',
     },
     caseStudy: {
       overview:
@@ -176,11 +176,11 @@ export const projects: Project[] = [
     stack: 'React · TypeScript · Enterprise REST APIs · Role-Based Workflows',
     note: { text: 'Zero disruption to live operations', icon: 'shield' },
     visuals: {
-      desktop: 'Illustrative case queue for workforce coordinators with status filters and a case summary panel',
-      detail: 'Illustrative case detail screen with a status stepper, activity log and employment details',
-      mobile: 'Illustrative responsive coordinator view listing assigned cases',
-      detailCaption: 'Case detail: a predictable status stepper and audit trail on every rebuilt screen.',
-      mobileCaption: 'Responsive layouts keep coordinator screens usable on smaller displays.',
+      desktop: 'Illustrative Worker Connect portal home with a government masthead, a prominent search and service links',
+      detail: 'Illustrative Worker Connect search results with filters and plain, accessible listings',
+      mobile: 'Illustrative Worker Connect mobile portal with search, a service notice and service links',
+      detailCaption: 'Search results: filters on the left, clear listings on the right; familiar, accessible and official.',
+      mobileCaption: 'On the phone: search first, then plain service links that work for every resident.',
     },
     caseStudy: {
       overview:

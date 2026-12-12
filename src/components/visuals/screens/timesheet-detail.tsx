@@ -1,114 +1,115 @@
-import { Check, ChevronLeft, ChevronRight, TriangleAlert } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Info, Plus, Send } from 'lucide-react'
 import { cn } from '@/lib/cn'
-import StatusBadge from './status-badge'
 import TimesheetSidebar from './timesheet-sidebar'
 
-// Illustrative placeholder content: projects and hours are invented (client work is under NDA).
-const DAYS = ['Mon 21', 'Tue 22', 'Wed 23', 'Thu 24', 'Fri 25']
-const ENTRIES = [
-  { project: 'Client Portal', task: 'Frontend development', hours: [6, 6.5, 4, 7, 6] },
-  { project: 'Internal Tools', task: 'Code review', hours: [1, 1, 1, 1, 1.5] },
-  { project: 'Reporting Module', task: 'API integration', hours: [1, 1, 1, 1, 0] },
-  { project: 'Team', task: 'Planning and stand-ups', hours: [0, 0, 0, 0, 1] },
+const DAYS = ['Mon 21', 'Tue 22', 'Wed 23', 'Thu 24', 'Fri 25', 'Sat 26', 'Sun 27']
+
+const ROWS = [
+  { project: 'Client Portal', task: 'Frontend development', hours: [6, 6, 5, 6, 5, 0, 0] },
+  { project: 'Client Portal', task: 'Code review', hours: [1, 1, 1, 0.5, 1, 0, 0] },
+  { project: 'Internal Tools', task: 'Reporting module', hours: [0, 1, 1.5, 1, 0, 0, 0] },
+  { project: 'Operations', task: 'Team meetings', hours: [1, 0, 0.5, 0.5, 1, 0, 0] },
+  { project: 'Training', task: 'Security workshop', hours: [0, 0, 0, 0, 0.5, 0, 0] },
 ]
-const LIFECYCLE = ['Draft', 'Submitted', 'Reviewed', 'Approved']
 
-const totalFor = (day: number) => ENTRIES.reduce((sum, entry) => sum + (entry.hours[day] ?? 0), 0)
-
-/** Employee weekly entry with validation before submission. */
+/** Weekly entry: a project-by-day grid with live totals, inline validation and one submit action. */
 export default function TimesheetDetail() {
-  const weekTotal = DAYS.reduce((sum, _, index) => sum + totalFor(index), 0)
+  const totals = DAYS.map((_, day) => ROWS.reduce((sum, row) => sum + (row.hours[day] ?? 0), 0))
+  const week = totals.reduce((sum, value) => sum + value, 0)
+
   return (
-    <div className="flex h-full bg-[#f5f6f8] font-sans text-[#162238]">
+    <div className="flex h-full bg-white font-[family-name:var(--font-poppins)] text-[#111]">
       <TimesheetSidebar active={1} />
-      <div className="flex-1 px-9 pt-7">
-        <header className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <h1 className="text-[26px] font-bold tracking-[-0.025em]">My timesheet</h1>
-            <StatusBadge tone="slate" label="Draft" />
+      <main className="flex min-w-0 flex-1 flex-col px-8 pt-7">
+        <div className="flex items-end justify-between">
+          <div>
+            <p className="text-[12px] font-medium text-[#888]">Timesheets / My Timesheet</p>
+            <h1 className="mt-1 text-[24px] font-semibold tracking-[-0.01em]">Weekly Timesheet</h1>
           </div>
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 items-center gap-3 rounded-full bg-white px-3 text-[13.5px] font-semibold shadow-[0_0_0_1px_#e7e9ee]">
-              <ChevronLeft size={16} /> 21 – 25 April 2025 <ChevronRight size={16} />
+          <div className="flex items-center gap-3 text-[13px] font-medium">
+            <span className="flex items-center gap-3 rounded-lg border border-[#e5e5e5] px-2 py-1.5">
+              <ChevronLeft size={16} /> 21 – 27 Apr 2025 <ChevronRight size={16} />
             </span>
-            <span className="flex h-10 items-center rounded-full bg-[#162238] px-5 text-[13.5px] font-semibold text-white">
-              Submit for approval
-            </span>
+            <span className="rounded-full bg-[#eef0f4] px-3 py-1 text-[12px] font-semibold text-[#3b4252]">Draft</span>
           </div>
-        </header>
-
-        <div className="mt-5 flex items-center gap-3 rounded-[12px] bg-[#fbf1dc] px-4 py-3 text-[13px] font-medium text-[#7a5410]">
-          <TriangleAlert size={16} />
-          Wednesday is 2 hours below the 8-hour policy. Add a note before submitting.
         </div>
 
-        <section className="mt-5 overflow-hidden rounded-[16px] bg-white shadow-[0_0_0_1px_#eceef2]">
-          <div className="grid grid-cols-[1.6fr_repeat(5,1fr)_0.9fr] bg-[#f8f9fb] px-5 py-3 text-[12px] font-bold uppercase tracking-[0.06em] text-[#98a0ad]">
-            <span>Project &amp; task</span>
-            {DAYS.map((day) => (
-              <span key={day} className="text-center">
-                {day}
-              </span>
-            ))}
-            <span className="text-right">Total</span>
-          </div>
-          {ENTRIES.map((entry) => (
-            <div key={entry.task} className="grid grid-cols-[1.6fr_repeat(5,1fr)_0.9fr] items-center border-t border-[#f1f2f5] px-5 py-3">
-              <span className="leading-tight">
-                <span className="block text-[14px] font-semibold">{entry.project}</span>
-                <span className="block text-[12px] text-[#68707f]">{entry.task}</span>
-              </span>
-              {entry.hours.map((hours, index) => (
-                <span key={index} className="flex justify-center">
-                  <span className="grid h-9 w-[64px] place-items-center rounded-[9px] text-[14px] font-medium tabular-nums shadow-[0_0_0_1px_#e4e7ec]">
-                    {hours ? hours.toFixed(1) : '–'}
-                  </span>
-                </span>
+        <div className="mt-6 overflow-hidden rounded-lg border border-[#ececec]">
+          <table className="w-full text-[12.5px]">
+            <thead className="bg-[#111] text-[11px] font-semibold uppercase tracking-[0.06em] text-white">
+              <tr>
+                <th className="py-3 pl-4 text-left">Project</th>
+                <th className="py-3 text-left">Task</th>
+                {DAYS.map((day) => (
+                  <th key={day} className="py-3 text-center">
+                    {day}
+                  </th>
+                ))}
+                <th className="py-3 pr-4 text-center">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ROWS.map((row) => (
+                <tr key={row.task} className="border-b border-[#f1f1f1]">
+                  <td className="py-2.5 pl-4 font-medium">{row.project}</td>
+                  <td className="py-2.5 text-[#666]">{row.task}</td>
+                  {row.hours.map((value, index) => (
+                    <td key={index} className="px-1 py-2 text-center">
+                      <span
+                        className={cn(
+                          'mx-auto block w-[52px] rounded-md border py-1 tabular-nums',
+                          index > 4 ? 'border-[#f1f1f1] bg-[#fafafa] text-[#bbb]' : 'border-[#e3e3e3]',
+                          index === 2 && row.task === 'Frontend development' && 'border-[#d7263d] ring-2 ring-[#d7263d]/15',
+                        )}
+                      >
+                        {value ? value.toFixed(1) : '–'}
+                      </span>
+                    </td>
+                  ))}
+                  <td className="py-2.5 pr-4 text-center font-semibold tabular-nums">
+                    {row.hours.reduce((sum, value) => sum + value, 0).toFixed(1)}
+                  </td>
+                </tr>
               ))}
-              <span className="text-right text-[14px] font-bold tabular-nums">{entry.hours.reduce((a, b) => a + b, 0).toFixed(1)}</span>
-            </div>
-          ))}
-          <div className="grid grid-cols-[1.6fr_repeat(5,1fr)_0.9fr] items-center border-t border-[#e7e9ee] bg-[#f8f9fb] px-5 py-3.5 text-[14px] font-bold tabular-nums">
-            <span>Daily total</span>
-            {DAYS.map((day, index) => (
-              <span key={day} className={cn('text-center', totalFor(index) < 8 && 'text-[#b4372c]')}>
-                {totalFor(index).toFixed(1)}
-              </span>
-            ))}
-            <span className="text-right">{weekTotal.toFixed(1)}</span>
-          </div>
-        </section>
-
-        <div className="mt-5 grid grid-cols-2 gap-5">
-          <section className="rounded-[16px] bg-white p-5 shadow-[0_0_0_1px_#eceef2]">
-            <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#98a0ad]">Approval lifecycle</p>
-            <ol className="mt-4 flex items-center">
-              {LIFECYCLE.map((step, index) => (
-                <li key={step} className="flex flex-1 items-center last:flex-none">
-                  <span className="flex flex-col items-center gap-1.5">
-                    <span
-                      className={cn(
-                        'grid size-7 place-items-center rounded-full text-[12px] font-bold',
-                        index === 0 ? 'bg-[#162238] text-white' : 'bg-[#eef0f3] text-[#98a0ad]',
-                      )}
-                    >
-                      {index === 0 ? <Check size={14} strokeWidth={2.6} /> : index + 1}
-                    </span>
-                    <span className="text-[12px] font-semibold">{step}</span>
-                  </span>
-                  {index < LIFECYCLE.length - 1 && <span className="mx-2 mb-5 h-[2px] flex-1 rounded-full bg-[#eef0f3]" />}
-                </li>
-              ))}
-            </ol>
-          </section>
-          <section className="rounded-[16px] bg-white p-5 shadow-[0_0_0_1px_#eceef2]">
-            <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#98a0ad]">Note for reviewer</p>
-            <div className="mt-3 h-[64px] rounded-[10px] px-3.5 py-3 text-[13px] text-[#98a0ad] shadow-[0_0_0_1px_#e4e7ec]">
-              Explain any days below the daily policy…
-            </div>
-          </section>
+              <tr className="bg-[#fafafa] font-semibold">
+                <td className="py-3 pl-4" colSpan={2}>
+                  Daily total
+                </td>
+                {totals.map((value, index) => (
+                  <td key={index} className={cn('py-3 text-center tabular-nums', index < 5 && value < 8 && 'text-[#d7263d]')}>
+                    {value ? value.toFixed(1) : '–'}
+                  </td>
+                ))}
+                <td className="py-3 pr-4 text-center tabular-nums text-[#d7263d]">{week.toFixed(1)}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-      </div>
+
+        <span className="mt-3 flex w-fit items-center gap-2 text-[13px] font-medium text-[#d7263d]">
+          <Plus size={15} /> Add row
+        </span>
+
+        <div className="mt-6 flex items-start gap-3 rounded-lg border-l-4 border-[#d7263d] bg-[#fff5f6] px-4 py-3 text-[12.5px]">
+          <Info size={16} className="mt-0.5 shrink-0 text-[#d7263d]" />
+          <p>
+            <span className="font-semibold">Wednesday is below the 8-hour policy.</span> Add a note for your approver before submitting, or
+            log the missing time.
+          </p>
+        </div>
+
+        <div className="mt-auto flex items-center justify-between border-t border-[#ececec] py-5 text-[13px]">
+          <span className="text-[#777]">
+            Approver: <span className="font-medium text-[#111]">Hannah Reed</span> · Last saved 2 minutes ago
+          </span>
+          <span className="flex items-center gap-2.5 font-medium">
+            <span className="rounded-lg border border-[#e5e5e5] px-4 py-2">Save Draft</span>
+            <span className="flex items-center gap-2 rounded-lg bg-[#d7263d] px-4 py-2 text-white">
+              <Send size={14} /> Submit for Approval
+            </span>
+          </span>
+        </div>
+      </main>
     </div>
   )
 }
