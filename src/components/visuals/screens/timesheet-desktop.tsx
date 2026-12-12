@@ -25,7 +25,6 @@ const ROWS: Array<{ name: string; dept: string; hours: number[]; status: Status;
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
 
-/** Approvals: the ERP is table first; one dense, sortable grid with inline approve / reject. */
 export default function TimesheetDesktop() {
   return (
     <div className="flex h-full bg-white font-[family-name:var(--font-poppins)] text-[#111]">

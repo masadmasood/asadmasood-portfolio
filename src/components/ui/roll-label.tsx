@@ -1,6 +1,5 @@
 const EASE = 'transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]'
 
-/** Label that rolls up on hover while a copy rises from below. The parent needs `group`. */
 export default function RollLabel({ children }: { children: string }) {
   return (
     <span className="relative inline-block overflow-hidden align-middle leading-[1.3]">

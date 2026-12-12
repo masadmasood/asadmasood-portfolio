@@ -5,7 +5,6 @@ const NAV = ['Home', 'Find Work', 'Training', 'Support Services', 'Employers', '
 
 export const WC_FONT = { fontFamily: '"Public Sans", "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif' }
 
-/** Government-portal masthead: utility strip, identity row and a navy primary navigation bar. */
 export default function WorkerConnectHeader({ active }: { active: number }) {
   return (
     <header>

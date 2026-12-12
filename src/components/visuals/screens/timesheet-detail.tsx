@@ -1,3 +1,5 @@
+'use client'
+
 import { ChevronLeft, ChevronRight, Info, Plus, Send } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import TimesheetSidebar from './timesheet-sidebar'
@@ -12,7 +14,6 @@ const ROWS = [
   { project: 'Training', task: 'Security workshop', hours: [0, 0, 0, 0, 0.5, 0, 0] },
 ]
 
-/** Weekly entry: a project-by-day grid with live totals, inline validation and one submit action. */
 export default function TimesheetDetail() {
   const totals = DAYS.map((_, day) => ROWS.reduce((sum, row) => sum + (row.hours[day] ?? 0), 0))
   const week = totals.reduce((sum, value) => sum + value, 0)

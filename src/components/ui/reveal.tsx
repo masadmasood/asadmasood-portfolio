@@ -9,11 +9,9 @@ type Props = {
   delay?: number
   className?: string
   style?: CSSProperties
-  /** `fade` lifts content in; `mask` opens it from a smaller window; `soft` suits large images. */
   variant?: 'fade' | 'mask' | 'soft'
 }
 
-/** Reveals its content the first time it scrolls into view. */
 export default function Reveal({ children, delay = 0, className, style, variant = 'fade' }: Props) {
   const [ref, shown] = useInViewOnce<HTMLDivElement>()
   return (

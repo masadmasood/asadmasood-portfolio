@@ -14,7 +14,6 @@ function Header({ title }: { title: string }) {
   )
 }
 
-/** The VCCS phone at each step of the student journey (0 Discover … 4 Consult). */
 export default function VccsJourneyScreen({ step }: { step: number }) {
   return (
     <div className={cn('flex h-full flex-col bg-white', INK)} style={VCCS_FONT}>

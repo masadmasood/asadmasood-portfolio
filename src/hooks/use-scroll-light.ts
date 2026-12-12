@@ -3,11 +3,6 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import { useScrollFrame } from '@/hooks/use-scroll-frame'
 
-/**
- * Brightens the `[data-word]` children of `ref` one after another: it starts as the
- * element's top enters the viewport and reaches 100% the moment the whole element is
- * visible. Only opacity changes, so nothing shifts or shimmers.
- */
 export function useScrollLight(ref: RefObject<HTMLElement | null>, dim = 0.22): void {
   const words = useRef<HTMLElement[]>([])
   const reduce = useRef(false)

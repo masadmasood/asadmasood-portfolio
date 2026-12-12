@@ -1,13 +1,16 @@
 import type { EducationItem, ExperienceItem } from '@/types/content'
 
-/** Roles, most recent first. */
-export const experience: ExperienceItem[] = [
+export const experience = [
   {
     period: 'Jun 2026 – Present',
     role: 'Full Stack Engineer',
     org: 'Telzyx SMC',
     place: 'Remote',
     body: 'Building client web applications end to end in Next.js and Node.js — from Figma handoff and REST API integration to Vercel deployment and technical SEO.',
+    highlights: [
+      'Build client applications in Next.js and Node.js, turning Figma designs into responsive interfaces and integrating REST APIs.',
+      'Manage Vercel releases, environment configuration, and domain setup. Resolve indexing issues and configure canonical URLs and structured data.',
+    ],
   },
   {
     period: 'Feb 2026 – May 2026',
@@ -15,6 +18,10 @@ export const experience: ExperienceItem[] = [
     org: 'NYC Office of Technology & Innovation',
     place: 'New York, Remote',
     body: 'Contributed to migrating WorkerConnect from Java to React, shipping production modules from the first sprint by reverse-engineering legacy patterns.',
+    highlights: [
+      'Shipped React modules for WorkerConnect from the first sprint, mapping legacy Java business rules and preserving role-based workflows during the live migration.',
+      'Integrated existing enterprise REST APIs, improved response and error handling, and regression-tested each release against legacy behaviour. The migration kept live operations running without downtime.',
+    ],
   },
   {
     period: 'Sep 2025 – Jan 2026',
@@ -22,10 +29,13 @@ export const experience: ExperienceItem[] = [
     org: 'Minds Tek AI Corporation',
     place: 'Vancouver, Remote',
     body: 'Owned delivery of the Timesheet ERP (multi-role dashboards, approvals, virtualized tables) and built interfaces for Artus AI.',
+    highlights: [
+      'Led frontend delivery for the Timesheet ERP and built interfaces for Artus AI. Replaced spreadsheet tracking with validated timesheet entry, a shared approval queue, and role-based reporting.',
+      'Virtualised large reporting tables with TanStack Table and shipped Express and MySQL fixes so approvals and reports reflected the same status.',
+    ],
   },
-]
+] satisfies (ExperienceItem & { highlights: string[] })[]
 
-/** Degrees and diplomas, most recent first. */
 export const education: EducationItem[] = [
   {
     degree: 'MS Software Engineering',
@@ -37,7 +47,7 @@ export const education: EducationItem[] = [
   {
     degree: 'BS Computer Science',
     school: 'GIFT University, Gujranwala',
-    period: 'Completed Sep 2025',
+    period: 'Completed 2024',
     status: 'Completed',
     detail: 'Core computer science foundations, completed while independently building and launching VCCS.',
   },

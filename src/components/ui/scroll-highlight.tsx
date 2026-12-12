@@ -5,7 +5,6 @@ import { useScrollLight } from '@/hooks/use-scroll-light'
 
 const DIM = 0.22
 
-/** Paragraph whose words brighten one by one as it scrolls into view, like narration. */
 export default function ScrollHighlight({ text, className }: { text: string; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null)
   useScrollLight(ref, DIM)

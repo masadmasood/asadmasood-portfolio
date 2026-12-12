@@ -1,6 +1,5 @@
 import type { Project } from '@/types/content'
 
-/** Selected work, in display order. Slugs double as `/work/[slug]` routes. */
 export const projects: Project[] = [
   {
     slug: 'vccs',
@@ -28,13 +27,12 @@ export const projects: Project[] = [
       detail: 'Illustrative VCCS career report with an interest profile, ranked degree recommendations and a skill-readiness chart',
       mobile: 'Illustrative VCCS report on a phone with an overall fit score, a progress chart and top degree matches',
       detailCaption: 'Career report: interests, ranked degrees and readiness, explained in one calm, readable page.',
-      mobileCaption: 'On the phone: the fit score, the trend behind it and the next step.',
     },
     liveUrl: 'https://vccs.com.pk',
     identity: {
       palette: { accent: '#1e293b', soft: '#64748b', tint: '#f1f5f9', deep: '#0f172a', tone: 'dark' },
       heroImage: {
-        src: '/images/case-studies/vccs.webp',
+        src: '/images/case-studies/vccs.avif',
         width: 1536,
         height: 864,
         alt: 'A quiet university library atrium with tall concrete arches in soft slate light',
@@ -85,7 +83,6 @@ export const projects: Project[] = [
         'Removing decisions that do not directly serve the student outcome improves completion rates.',
       ],
       flow: {
-        title: 'The Student Journey',
         steps: [
           { title: 'Discover', detail: 'Public pages explain the method and build trust before sign-up.' },
           { title: 'Profile', detail: 'Academic background and goals, captured in short guided steps.' },
@@ -95,9 +92,21 @@ export const projects: Project[] = [
         ],
       },
       layers: [
-        { name: 'Interface', items: ['Next.js App Router', 'Tailwind CSS', 'NextAuth'], role: 'Public pages, guided onboarding and the signed-in dashboard, with sessions handled by NextAuth.' },
-        { name: 'Services', items: ['FastAPI', 'REST endpoints', 'Assessment scoring'], role: 'FastAPI scores each assessment and serves results to the interface over REST.' },
-        { name: 'Data & AI', items: ['MongoDB', 'Phi-4 (fine-tuned)', 'O*NET dataset'], role: 'MongoDB stores profiles and reports; a Phi-4 model fine-tuned on O*NET turns answers into ranked degree matches.' },
+        {
+          name: 'Interface',
+          items: ['Next.js App Router', 'Tailwind CSS', 'NextAuth'],
+          role: 'Public pages, guided onboarding and the signed-in dashboard, with sessions handled by NextAuth.',
+        },
+        {
+          name: 'Services',
+          items: ['FastAPI', 'REST endpoints', 'Assessment scoring'],
+          role: 'FastAPI scores each assessment and serves results to the interface over REST.',
+        },
+        {
+          name: 'Data & AI',
+          items: ['MongoDB', 'Phi-4 (fine-tuned)', 'O*NET dataset'],
+          role: 'MongoDB stores profiles and reports; a Phi-4 model fine-tuned on O*NET turns answers into ranked degree matches.',
+        },
       ],
     },
   },
@@ -126,12 +135,11 @@ export const projects: Project[] = [
       detail: 'Illustrative weekly timesheet grid with project rows, daily totals and an inline policy warning',
       mobile: 'Illustrative mobile timesheet with a red header, a day-by-day hours table and a submit action',
       detailCaption: 'Weekly entry: a project-by-day grid where gaps are flagged before submission, not after a rejection.',
-      mobileCaption: 'On the phone: the same week as a compact table, with short days in red.',
     },
     identity: {
       palette: { accent: '#d7263d', soft: '#f08a97', tint: '#fff1f2', deep: '#111111', tone: 'light' },
       heroImage: {
-        src: '/images/case-studies/timesheet.webp',
+        src: '/images/case-studies/timesheet.avif',
         width: 1536,
         height: 864,
         alt: 'A bright white desk with a red mug and the grid-like shadow of window blinds',
@@ -188,7 +196,6 @@ export const projects: Project[] = [
         'Strict role separation in the interface makes every user faster without sacrificing control.',
       ],
       flow: {
-        title: 'One Approval Lifecycle',
         steps: [
           { title: 'Draft', detail: 'Employees log hours with inline validation.' },
           { title: 'Submitted', detail: 'The timesheet enters a single reviewer queue.' },
@@ -197,9 +204,21 @@ export const projects: Project[] = [
         ],
       },
       layers: [
-        { name: 'Interface', items: ['React + TypeScript', 'TanStack Table (virtualized)', 'React Hook Form'], role: 'Typed React screens for each role, with virtualized tables and validated entry forms.' },
-        { name: 'Services', items: ['Node.js', 'Express REST APIs', 'Role-based access'], role: 'Express APIs enforce who can submit, review and approve, and move timesheets between states.' },
-        { name: 'Data', items: ['MySQL', 'Single approval status', 'Reporting queries'], role: 'One status column in MySQL drives every screen, so reports always match the approval queue.' },
+        {
+          name: 'Interface',
+          items: ['React + TypeScript', 'TanStack Table (virtualized)', 'React Hook Form'],
+          role: 'Typed React screens for each role, with virtualized tables and validated entry forms.',
+        },
+        {
+          name: 'Services',
+          items: ['Node.js', 'Express REST APIs', 'Role-based access'],
+          role: 'Express APIs enforce who can submit, review and approve, and move timesheets between states.',
+        },
+        {
+          name: 'Data',
+          items: ['MySQL', 'Single approval status', 'Reporting queries'],
+          role: 'One status column in MySQL drives every screen, so reports always match the approval queue.',
+        },
       ],
     },
   },
@@ -228,12 +247,11 @@ export const projects: Project[] = [
       detail: 'Illustrative Worker Connect search results with filters and plain, accessible listings',
       mobile: 'Illustrative Worker Connect mobile portal with search, a service notice and service links',
       detailCaption: 'Search results: filters on the left, clear listings on the right; familiar, accessible and official.',
-      mobileCaption: 'On the phone: search first, then plain service links that work for every resident.',
     },
     identity: {
       palette: { accent: '#162e51', soft: '#005ea2', tint: '#e7f2f8', deep: '#0b1a30', tone: 'dark' },
       heroImage: {
-        src: '/images/case-studies/worker-connect.webp',
+        src: '/images/case-studies/worker-connect.avif',
         width: 1536,
         height: 864,
         alt: 'A civic plaza at blue hour in front of a columned public building and a city skyline',
@@ -288,7 +306,6 @@ export const projects: Project[] = [
         'Small workflow stability fixes create outsized daily value for operational users.',
       ],
       flow: {
-        title: 'Module-by-Module Migration',
         steps: [
           { title: 'Map', detail: 'Document legacy Java behaviour and business rules.' },
           { title: 'Contract', detail: 'Confirm REST API contracts and edge cases.' },
@@ -298,9 +315,21 @@ export const projects: Project[] = [
         ],
       },
       layers: [
-        { name: 'Interface', items: ['React modules', 'TypeScript', 'Role-based screens'], role: 'Each legacy screen rebuilt as a React module that keeps the role-based flow residents already know.' },
-        { name: 'Integration', items: ['Enterprise REST APIs', 'Response handling', 'Error states'], role: 'The new modules talk to the existing enterprise APIs, with consistent response handling and clear error states.' },
-        { name: 'Delivery', items: ['Ticket-scoped PRs', 'Regression testing', 'Agile releases'], role: 'Small, ticket-scoped pull requests, regression-tested against legacy behaviour and released each sprint.' },
+        {
+          name: 'Interface',
+          items: ['React modules', 'TypeScript', 'Role-based screens'],
+          role: 'Each legacy screen rebuilt as a React module that keeps the role-based flow residents already know.',
+        },
+        {
+          name: 'Integration',
+          items: ['Enterprise REST APIs', 'Response handling', 'Error states'],
+          role: 'The new modules talk to the existing enterprise APIs, with consistent response handling and clear error states.',
+        },
+        {
+          name: 'Delivery',
+          items: ['Ticket-scoped PRs', 'Regression testing', 'Agile releases'],
+          role: 'Small, ticket-scoped pull requests, regression-tested against legacy behaviour and released each sprint.',
+        },
       ],
     },
   },
@@ -308,7 +337,6 @@ export const projects: Project[] = [
 
 export const getProject = (slug: string): Project | undefined => projects.find((project) => project.slug === slug)
 
-/** The project after `slug`, wrapping around to the first. */
 export const getNextProject = (slug: string): Project => {
   const index = projects.findIndex((project) => project.slug === slug)
   const next = projects[(index + 1) % projects.length]

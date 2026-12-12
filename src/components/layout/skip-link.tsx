@@ -1,4 +1,3 @@
-/** First focusable element: lets keyboard users jump past the navigation. */
 export default function SkipLink() {
   return (
     <a

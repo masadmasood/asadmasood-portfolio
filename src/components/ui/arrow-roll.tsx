@@ -5,7 +5,6 @@ export type ArrowDirection = 'up-right' | 'down' | 'left' | 'right'
 
 const EASE = 'transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]'
 
-// For each direction: the icon, where the visible copy leaves to, and where the incoming copy waits.
 const ARROWS: Record<ArrowDirection, { icon: LucideIcon; out: string; wait: string }> = {
   'up-right': {
     icon: ArrowUpRight,
@@ -24,10 +23,6 @@ type Props = {
   className?: string
 }
 
-/**
- * Arrow that rolls like the label text: on hover it slides out in its own direction while a
- * fresh copy slides in from the opposite side. The parent needs the `group` class.
- */
 export default function ArrowRoll({ direction = 'up-right', size = 16, strokeWidth = 2, className }: Props) {
   const { icon: Icon, out, wait } = ARROWS[direction]
   return (

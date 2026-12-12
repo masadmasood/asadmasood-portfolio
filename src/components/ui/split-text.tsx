@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useInViewOnce } from '@/hooks/use-in-view-once'
-import { whenIntroReleased } from '@/lib/brand-intro'
+import { whenIntroReleased } from '@/lib/brand-intro-state'
 import { cn } from '@/lib/cn'
 
 type Props = {
@@ -10,14 +10,12 @@ type Props = {
   as?: 'h1' | 'h2' | 'h3' | 'p'
   className?: string
   delay?: number
-  /** Animate as soon as the page loads instead of when scrolled into view. */
   onMount?: boolean
   id?: string
 }
 
 const WORD_STAGGER_MS = 45
 
-/** Headline whose words rise into place from behind a mask, one after another. */
 export default function SplitText({ text, as: Tag = 'h2', className, delay = 0, onMount = false, id }: Props) {
   const [ref, inView] = useInViewOnce<HTMLHeadingElement>()
   const [mounted, setMounted] = useState(false)
@@ -25,7 +23,6 @@ export default function SplitText({ text, as: Tag = 'h2', className, delay = 0, 
   useEffect(() => {
     if (!onMount) return
     let timer = 0
-    // above-the-fold headlines wait for the brand intro to hand the page over
     const stopWaiting = whenIntroReleased(() => {
       timer = window.setTimeout(() => setMounted(true), 30)
     })

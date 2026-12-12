@@ -1,11 +1,9 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
-/** Laptop with a slim dark bezel and an aluminium base. Pass the screen as children. */
 export default function LaptopFrame({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div className={cn('relative', className)}>
-      {/* lid */}
       <div className="relative mx-auto w-[84%] rounded-t-[clamp(0.6rem,1.5vw,1.15rem)] bg-[linear-gradient(180deg,#22262f,#0c0e13)] px-[1.9%] pb-[1.6%] pt-[2.1%] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07),0_0_0_1px_rgb(10_14_22/0.35)]">
         <span
           aria-hidden
@@ -13,7 +11,6 @@ export default function LaptopFrame({ children, className }: { children: ReactNo
         />
         <div className="overflow-hidden rounded-[3px] bg-white">{children}</div>
       </div>
-      {/* base: hinge, deck and the thumb notch */}
       <div aria-hidden className="relative">
         <div className="mx-auto h-[clamp(3px,0.45vw,6px)] w-[84%] bg-[linear-gradient(180deg,#5a606b,#2b2f37)]" />
         <div

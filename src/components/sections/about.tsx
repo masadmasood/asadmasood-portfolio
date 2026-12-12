@@ -1,16 +1,13 @@
-import Link from 'next/link'
 import Image from 'next/image'
-import { contact, images, site } from '@/data/site'
+import { images, site } from '@/data/site'
 import { sectionCopy } from '@/data/sections'
 import ArrowRoll from '@/components/ui/arrow-roll'
 import Reveal from '@/components/ui/reveal'
-import RollLabel from '@/components/ui/roll-label'
 import ScrollHighlight from '@/components/ui/scroll-highlight'
 import SplitText from '@/components/ui/split-text'
 
 const copy = sectionCopy.about
 
-/** Portrait, story paragraphs that light up as they are read, and a signature sign-off. */
 export default function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative z-10 bg-surface py-24 md:py-36">
@@ -45,7 +42,7 @@ export default function About() {
           </Reveal>
           <SplitText id="about-title" text={copy.title} className="section-title mt-4 max-w-[20ch]" />
           <Reveal delay={160}>
-            <div className="t-lead mt-7 max-w-[36rem] space-y-5 text-navy">
+            <div className="text-lead mt-7 max-w-[36rem] space-y-5 text-navy">
               {copy.paragraphs.map((paragraph) => (
                 <ScrollHighlight key={paragraph} text={paragraph} />
               ))}
@@ -54,7 +51,6 @@ export default function About() {
 
           <Reveal delay={240}>
             <div className="name-trigger mt-11 flex w-fit items-center gap-6">
-              {/* logo matches the full height of the three-line text block */}
               <Image
                 src={images.logo.src}
                 alt=""
@@ -68,13 +64,14 @@ export default function About() {
                 <span className="mt-1 block text-[0.9375rem] text-muted">
                   {site.title}, {site.location.city}
                 </span>
-                <Link
-                  href={contact.resume}
-                  className="group -mb-2 mt-0.5 inline-flex items-center gap-1.5 py-2 text-[0.9375rem] font-medium leading-none text-navy"
+                <button
+                  type="button"
+                  disabled
+                  className="-mb-2 mt-0.5 inline-flex cursor-not-allowed items-center gap-1.5 py-2 text-[0.9375rem] font-medium leading-none text-muted"
                 >
-                  <RollLabel>View Resume</RollLabel>
+                  View Resume
                   <ArrowRoll size={14} />
-                </Link>
+                </button>
               </span>
             </div>
           </Reveal>

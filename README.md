@@ -1,20 +1,25 @@
-# Asad Masood — portfolio
+# Asad Masood portfolio
 
-Personal portfolio built with Next.js (App Router), TypeScript and Tailwind CSS, exported as a fully static site.
+A personal portfolio built with Next.js, TypeScript, and Tailwind CSS. Static assets and the site’s Satoshi typeface live in `public/`. The Timesheet interface recreations load Poppins from Google Fonts.
 
-## Requirements
+## Run locally
 
-- Node.js 20.9.0 or newer (matches `engines` in `package.json` and `.nvmrc`)
-- pnpm 10.34.3 (pinned in `packageManager`)
+Use Node.js 26 LTS (26.13+) or 24 LTS (24.15+) with npm 12.2.3 or newer. The `.nvmrc` file pins Node.js 26.15.0. From the project folder, run:
 
-## Commands
+```sh
+npm ci
+npm run dev
+```
 
-| Task | Command |
-| --- | --- |
-| Install | `pnpm install` |
-| Development server | `pnpm dev` |
-| Typecheck | `pnpm run typecheck` |
-| Production build (static export to `out/`) | `pnpm run build` |
-| Format | `pnpm run format` |
+Open http://localhost:3000. On Windows PowerShell, use `npm.cmd` if local execution policy blocks `npm.ps1`.
 
-Project structure, conventions and styling rules live in `AGENTS.md`.
+## Build and publish
+
+```sh
+npm run typecheck
+npm run build
+```
+
+The build produces `out/`. Run `npm run start` to preview the export at http://localhost:3000. For deployment, serve the contents of `out/` from the root of a static HTTP host and configure `404.html` as the error page.
+
+Site metadata and crawler settings live in `src/data/site.ts`. See [AGENTS.md](AGENTS.md) for code conventions and project structure.

@@ -7,7 +7,6 @@ import SectionHeading from '@/components/ui/section-heading'
 
 const copy = sectionCopy.faq
 
-/** Always-open answers; the heading stays pinned while the answers scroll past. */
 export default function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="relative z-10 bg-surface py-24 md:py-36">
@@ -63,7 +62,7 @@ export default function Faq() {
                     text={faq.answer}
                     delay={140}
                     stagger={80}
-                    className="t-lead mt-2 max-w-[34rem] text-slate transition-colors duration-300 group-hover:text-ink"
+                    className="text-lead mt-2 max-w-[34rem] text-slate transition-colors duration-300 group-hover:text-ink"
                   />
                 </div>
               </div>

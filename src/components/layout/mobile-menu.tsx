@@ -2,22 +2,21 @@
 
 import type { MouseEvent, ReactNode } from 'react'
 import { ArrowRight, FileUser } from 'lucide-react'
+import Link from 'next/link'
 import type { SectionId } from '@/types/content'
 import { mainNavigation } from '@/data/navigation'
 import { contact, mailto, site } from '@/data/site'
 import { routes } from '@/lib/routes'
 import { cn } from '@/lib/cn'
-import GitHubIcon from '@/components/ui/icons/github-icon'
-import LinkedInIcon from '@/components/ui/icons/linkedin-icon'
+import BrandIcon from '@/components/ui/icons/brand-icon'
 import ButtonLink from '@/components/ui/button-link'
 import LiveClock from '@/components/ui/live-clock'
 
 const EASE = 'ease-[cubic-bezier(0.19,1,0.22,1)]'
 
 const MENU_LINKS: Array<{ label: string; href: string; icon: ReactNode }> = [
-  { label: 'LinkedIn', href: contact.linkedin, icon: <LinkedInIcon size={17} /> },
-  { label: 'GitHub', href: contact.github, icon: <GitHubIcon size={17} /> },
-  { label: 'Resume', href: contact.resume, icon: <FileUser size={18} strokeWidth={1.75} aria-hidden /> },
+  { label: 'LinkedIn', href: contact.linkedin, icon: <BrandIcon name="linkedin" size={17} /> },
+  { label: 'GitHub', href: contact.github, icon: <BrandIcon name="github" size={17} /> },
 ]
 
 type Props = {
@@ -26,7 +25,6 @@ type Props = {
   onNavigate: (event: MouseEvent<HTMLAnchorElement>, id: SectionId) => void
 }
 
-/** Full-screen mobile menu under the bar: staggered section links, contact and local time. */
 export default function MobileMenu({ open, activeId, onNavigate }: Props) {
   const tabIndex = open ? 0 : -1
   const enter = (delay: number) => ({
@@ -57,14 +55,14 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
           const { className, style } = enter(80 + index * 50)
           return (
             <li key={link.id} className={className} style={style}>
-              <a
-                href={link.id === 'top' ? '/' : `/#${link.id}`}
+              <Link
+                href={routes.section(link.id)}
+                prefetch={false}
                 onClick={(event) => onNavigate(event, link.id)}
                 tabIndex={tabIndex}
                 aria-current={active ? 'true' : undefined}
                 className="group relative -mx-3 flex items-center gap-4 rounded-2xl px-3 py-2.5 [-webkit-touch-callout:none]"
               >
-                {/* soft highlight fades in on hover, focus, press and for the current section */}
                 <span
                   aria-hidden
                   className={cn(
@@ -74,7 +72,6 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
                 />
                 <span className="relative w-6 text-[0.75rem] font-bold tabular-nums text-muted">{String(index + 1).padStart(2, '0')}</span>
                 <span className="relative text-[2rem] font-bold leading-tight tracking-[-0.035em] text-navy">{link.label}</span>
-                {/* trailing marker: gold dot for the current section, arrow nudging in on hover */}
                 <span aria-hidden className="relative ml-auto grid size-6 place-items-center">
                   <span
                     className={cn(
@@ -90,7 +87,7 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
                     />
                   )}
                 </span>
-              </a>
+              </Link>
             </li>
           )
         })}
@@ -98,11 +95,7 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
 
       <div className={cn('wrapper mt-auto pb-8 pt-10', contactBlock.className)} style={contactBlock.style}>
         <p className="eyebrow">Get in Touch</p>
-        <ButtonLink
-          href={mailto.connect}
-          tabIndex={tabIndex}
-          className="mt-5 w-full justify-center"
-        >
+        <ButtonLink href={mailto.connect} tabIndex={tabIndex} className="mt-5 w-full justify-center">
           Let&apos;s Connect
         </ButtonLink>
         <div className="mt-6 flex items-center justify-between">
@@ -111,13 +104,13 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
               <a
                 key={item.label}
                 href={item.href}
-                {...(item.href.startsWith('/') ? {} : { target: '_blank', rel: 'noreferrer' })}
+                target="_blank"
+                rel="noreferrer"
                 aria-label={item.label}
                 tabIndex={tabIndex}
                 className="group relative grid size-11 place-items-center rounded-full bg-stone text-navy transition-[background-color,color,scale] duration-300 ease-out hover:bg-navy hover:text-white focus-visible:bg-navy focus-visible:text-white active:scale-[0.94] active:bg-navy active:text-white"
               >
                 {item.icon}
-                {/* light tooltip so it never merges with the navy hover fill */}
                 <span
                   aria-hidden
                   className="pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 translate-y-1.5 scale-95 whitespace-nowrap rounded-lg bg-surface px-3 py-2 text-[0.75rem] font-semibold leading-none text-navy opacity-0 shadow-[0_0_0_1px_rgb(22_34_56/0.1),0_12px_28px_-10px_rgb(22_34_56/0.45)] transition-[opacity,translate,scale] duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-hover:delay-75 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100"
@@ -127,6 +120,14 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
                 </span>
               </a>
             ))}
+            <button
+              type="button"
+              disabled
+              aria-label="Resume"
+              className="grid size-11 cursor-not-allowed place-items-center rounded-full bg-stone text-muted"
+            >
+              <FileUser size={18} strokeWidth={1.75} aria-hidden />
+            </button>
           </div>
           <p className="text-right text-[0.8125rem] leading-snug text-muted tabular-nums">
             {site.location.city}, {site.location.country}

@@ -16,7 +16,7 @@ const TABS: Array<{ id: Tab; label: string; icon: LucideIcon }> = [
   { id: 'experience', label: 'Experience', icon: BriefcaseBusiness },
   { id: 'education', label: 'Education', icon: GraduationCap },
 ]
-const DOT_CENTER = 22 // size-11 checkpoint → 44px / 2
+const DOT_CENTER = 22
 const ACTIVE_DOT = 'border-navy bg-navy text-white shadow-[0_0_0_6px_rgb(22_34_56/0.09),0_10px_22px_-8px_rgb(22_34_56/0.55)]'
 const IDLE_DOT = 'border-line bg-surface text-muted shadow-[0_6px_14px_-8px_rgb(22_34_56/0.25)]'
 const EASE = 'ease-[cubic-bezier(0.19,1,0.22,1)]'
@@ -42,10 +42,6 @@ const timelines: Record<Tab, TimelineEntry[]> = {
   })),
 }
 
-/**
- * Experience and Education behind one tab control. Both lists share one grid cell, so
- * switching crossfades in place without a height jump. A rail fills as checkpoints scroll in.
- */
 export default function Experience() {
   const [tab, setTab] = useState<Tab>('experience')
   const listRefs = useRef<Record<Tab, HTMLOListElement | null>>({ experience: null, education: null })
@@ -56,16 +52,13 @@ export default function Experience() {
   useScrollFrame(() => {
     const list = listRefs.current[tab]
     if (!list) return
-    // checkpoints light up as soon as they are comfortably on screen (90% of the viewport)
     const mark = window.innerHeight * 0.9
     const rect = list.getBoundingClientRect()
-    // the rail runs from the first checkpoint's centre to the last one's
     const items = list.querySelectorAll<HTMLElement>(':scope > li')
     const last = items[items.length - 1]
     const end = last ? last.offsetTop + DOT_CENTER : rect.height
     const length = Math.max(end - DOT_CENTER, 1)
     setRailEnd(end)
-    // the fill is written directly, so scrolling never re-renders the section
     const progress = Math.min(1, Math.max(0, (mark - rect.top - DOT_CENTER) / length))
     if (fillRef.current) fillRef.current.style.height = `${Math.round(progress * length)}px`
     let reached = -1
@@ -93,14 +86,13 @@ export default function Experience() {
             </Reveal>
             <SplitText id="experience-title" text={copy.title} className="section-title mt-4" />
             <Reveal delay={160}>
-              {/* the intro changes with the tab, crossfading in place */}
               <div className="mt-5 grid max-w-[24rem]">
                 {TABS.map(({ id }) => (
                   <p
                     key={id}
                     aria-hidden={tab !== id}
                     className={cn(
-                      't-lead text-slate [grid-area:1/1] transition-[opacity,transform,translate,scale,rotate] duration-500',
+                      'text-lead text-slate [grid-area:1/1] transition-[opacity,transform,translate,scale,rotate] duration-500',
                       EASE,
                       tab === id ? 'translate-y-0 opacity-100' : 'translate-y-1.5 opacity-0',
                     )}
@@ -118,7 +110,6 @@ export default function Experience() {
                 onKeyDown={onTabKeyDown}
                 className="relative mt-8 inline-grid grid-cols-2 rounded-full bg-stone p-1"
               >
-                {/* the pill drags across: its leading edge moves first, the trailing edge catches up */}
                 <span
                   aria-hidden
                   className="pointer-events-none absolute inset-y-1 rounded-full bg-navy shadow-[0_6px_16px_-6px_rgb(22_34_56/0.5)] transition-[left,right] ease-[cubic-bezier(0.65,0,0.35,1)]"
@@ -152,7 +143,6 @@ export default function Experience() {
           </div>
         </div>
 
-        {/* both panels occupy the same cell; it keeps the taller height so nothing jumps */}
         <div className="grid min-h-[30rem] md:col-span-7">
           {TABS.map(({ id, icon: Icon }) => (
             <ol

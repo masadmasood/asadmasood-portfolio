@@ -1,42 +1,29 @@
 'use client'
 
 import Image from 'next/image'
-import { usePathname } from 'next/navigation'
+import Link from 'next/link'
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import type { SectionId } from '@/types/content'
 import { extraSectionLabels, mainNavigation, trackedSections } from '@/data/navigation'
 import { images, site, mailto } from '@/data/site'
 import { useScrollFrame } from '@/hooks/use-scroll-frame'
 import { useSectionNavigation } from '@/hooks/use-section-navigation'
-import { lockScroll } from '@/lib/smooth-scroll'
 import { routes } from '@/lib/routes'
+import { lockScroll } from '@/lib/smooth-scroll'
 import { cn } from '@/lib/cn'
 import ButtonLink from '@/components/ui/button-link'
 import RollLabel from '@/components/ui/roll-label'
 import MobileMenu from './mobile-menu'
 
 const EASE = 'ease-[cubic-bezier(0.19,1,0.22,1)]'
-/** How long a clicked link stays active while the page scrolls to its section. */
 const NAV_LOCK_MS = 1300
-/** Scroll-spy line: the active section is the last one whose top has crossed it. */
 const SPY_LINE = 0.38
-/** Active-link changes during the first moments after load snap instead of sliding. */
 const SETTLE_MS = 450
 
-/**
- * `instant` places the pill with no transition (first paint, resizes, font swaps), `appear`
- * fades it in where it lands, `slide` drags it from the previous link.
- */
 type Indicator = { left: number; right: number; direction: 1 | -1; mode: 'instant' | 'appear' | 'slide' }
 
-/**
- * Desktop: logo, links and Let's Connect at the top; on scroll the logo and button glide
- * away and the links float as a detached pill. Mobile: a solid bar with a full-screen menu.
- */
 export default function SiteHeader() {
-  const pathname = usePathname()
-  const onHome = pathname === '/'
-  const { navigateToSection } = useSectionNavigation()
+  const { navigateToSection, onHome, pathname } = useSectionNavigation()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [section, setSection] = useState<SectionId | null>(onHome ? 'top' : null)
@@ -51,7 +38,6 @@ export default function SiteHeader() {
   const progressRef = useRef<HTMLSpanElement>(null)
   const maxScroll = useRef(0)
 
-  // page height is measured only when it changes, not on every scroll frame
   useEffect(() => {
     const measure = () => {
       maxScroll.current = document.documentElement.scrollHeight - window.innerHeight
@@ -60,7 +46,6 @@ export default function SiteHeader() {
     const observer = new ResizeObserver(measure)
     observer.observe(document.body)
     window.addEventListener('resize', measure)
-    // the visitor taking over the scroll releases the nav lock
     const release = () => {
       navLock.current = null
     }
@@ -78,7 +63,6 @@ export default function SiteHeader() {
     const y = window.scrollY
     const max = maxScroll.current
     if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max).toFixed(4) : 0})`
-    // hysteresis: switch on past 120px, back off only under 40px — no flicker near the top
     setScrolled((previous) => (previous ? y > 40 : y > 120))
     if (!onHome) {
       setSection(null)
@@ -99,7 +83,6 @@ export default function SiteHeader() {
     setSection(current)
   }, [onHome])
 
-  // freeze the page behind the mobile menu; close it if the viewport grows to desktop
   useEffect(() => {
     lockScroll(open)
     if (!open) return
@@ -115,10 +98,8 @@ export default function SiteHeader() {
     }
   }, [open])
 
-  // close the menu after a route change
   useEffect(() => setOpen(false), [pathname])
 
-  // the active pill drags between links: the leading edge moves first, the trailing edge follows
   const placeIndicator = (motion: 'instant' | 'auto') => {
     const id = activeRef.current
     const link = id ? linkRefs.current[id] : null
@@ -135,8 +116,6 @@ export default function SiteHeader() {
     })
   }
 
-  // first paint: the pill is placed directly on the active link, then re-placed instantly
-  // whenever the link row resizes (viewport changes, the web font swapping in)
   useLayoutEffect(() => {
     settleUntil.current = performance.now() + SETTLE_MS
     const instant = () => placeIndicator('instant')
@@ -145,10 +124,8 @@ export default function SiteHeader() {
     if (listRef.current) observer.observe(listRef.current)
     void document.fonts?.ready.then(instant)
     return () => observer.disconnect()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // the active link changed: slide, or fade in place when the pill was hidden (e.g. back from the FAQ)
   useLayoutEffect(() => {
     activeRef.current = activeId
     if (!activeId) {
@@ -156,29 +133,23 @@ export default function SiteHeader() {
       return
     }
     placeIndicator(performance.now() < settleUntil.current ? 'instant' : 'auto')
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeId])
 
   const goTo = (event: MouseEvent<HTMLAnchorElement>, id: SectionId) => {
-    event.preventDefault()
-    if (onHome) {
+    navigateToSection(event, id, () => {
       navLock.current = { id, until: performance.now() + NAV_LOCK_MS }
       setSection(id)
-    }
-    // release the menu's scroll lock before scrolling: unlocking later would reset Lenis mid-scroll
-    if (open) lockScroll(false)
-    setOpen(false)
-    navigateToSection(id)
+      if (open) lockScroll(false)
+      setOpen(false)
+    })
   }
 
   const sectionLabel =
     section && section !== 'top' ? (mainNavigation.find((link) => link.id === section)?.label ?? extraSectionLabels[section] ?? '') : ''
-  // desktop only: logo and call to action glide away once the pill takes over
   const stepAside = scrolled ? 'md:pointer-events-none md:-translate-y-4 md:opacity-0' : 'md:translate-y-0 md:opacity-100'
 
   return (
     <header data-top={!scrolled} className="fixed inset-x-0 top-0 z-50">
-      {/* mobile: solid bar, never transparent, with reading progress along its bottom edge */}
       <span
         aria-hidden
         className={cn(
@@ -197,8 +168,9 @@ export default function SiteHeader() {
       </span>
 
       <nav aria-label="Main" className="wrapper relative flex h-[4.5rem] items-center justify-between md:h-20">
-        <a
-          href="/"
+        <Link
+          href={routes.home}
+          prefetch={false}
           onClick={(event) => goTo(event, 'top')}
           aria-label={`${site.name}, home`}
           className={cn(
@@ -216,7 +188,6 @@ export default function SiteHeader() {
             data-brand-logo
             className="h-9 w-auto [filter:drop-shadow(0_1px_1px_rgb(22_34_56/0.06))_drop-shadow(0_6px_14px_rgb(22_34_56/0.12))] [transform:translateZ(0)] md:h-10"
           />
-          {/* mobile: current section name rolls in beside the logo */}
           <span
             aria-hidden
             className={cn(
@@ -231,9 +202,8 @@ export default function SiteHeader() {
               </span>
             </span>
           </span>
-        </a>
+        </Link>
 
-        {/* links: inline at the top on desktop, a detached floating pill once scrolled */}
         <div className="pointer-events-none absolute inset-x-0 top-0 hidden justify-center pt-4 md:flex">
           <div className="pointer-events-auto relative">
             <span
@@ -268,22 +238,22 @@ export default function SiteHeader() {
                 const active = activeId === link.id
                 return (
                   <li key={link.id}>
-                    <a
+                    <Link
                       ref={(element) => {
                         linkRefs.current[link.id] = element
                       }}
-                      href={link.id === 'top' ? '/' : `/#${link.id}`}
+                      href={routes.section(link.id)}
+                      prefetch={false}
                       onClick={(event) => goTo(event, link.id)}
                       aria-current={active ? 'true' : undefined}
                       className={cn(
                         'nav-link group relative flex h-9 items-center rounded-full px-3 pb-px text-[0.875rem] font-medium transition-colors duration-500 lg:px-4 lg:text-[0.9375rem]',
                         active ? 'text-white' : 'text-slate hover:text-navy',
-                        // before the sliding pill is measured, the active link wears the pill itself
                         active && !indicator && 'bg-navy shadow-[0_6px_14px_-6px_rgb(22_34_56/0.6)]',
                       )}
                     >
                       <RollLabel>{link.label}</RollLabel>
-                    </a>
+                    </Link>
                   </li>
                 )
               })}

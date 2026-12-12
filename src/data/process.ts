@@ -1,6 +1,5 @@
 import type { ProcessStep } from '@/types/content'
 
-/** The four stages shown on the My Process curve, in order. */
 export const processSteps: ProcessStep[] = [
   {
     title: 'Understand',

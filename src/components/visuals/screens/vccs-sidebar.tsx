@@ -10,7 +10,6 @@ const ITEMS = [
   { label: 'Consultations', icon: MessagesSquare },
 ]
 
-/** VCCS: a light sidebar with slate-800 as the single strong colour. */
 export default function VccsSidebar({ active }: { active: number }) {
   return (
     <aside className="flex w-[220px] shrink-0 flex-col border-r border-[#e2e8f0] bg-white px-4 pb-5 pt-6">

@@ -1,29 +1,27 @@
 'use client'
 
-import { usePathname, useRouter } from 'next/navigation'
-import { useCallback } from 'react'
+import { usePathname } from 'next/navigation'
+import { useCallback, type MouseEvent } from 'react'
 import type { SectionId } from '@/types/content'
+import { routes } from '@/lib/routes'
 import { scrollToTarget } from '@/lib/smooth-scroll'
 
-/**
- * Navigate to a homepage section from anywhere: smooth-scrolls when already on the home
- * page, otherwise routes to `/#section` (the home page scrolls to the hash on arrival).
- */
 export function useSectionNavigation() {
   const pathname = usePathname()
-  const router = useRouter()
-  const onHome = pathname === '/'
+  const onHome = pathname === routes.home
 
   const navigateToSection = useCallback(
-    (id: SectionId) => {
-      if (onHome) {
-        scrollToTarget(id === 'top' ? 0 : id)
-        return
-      }
-      router.push(id === 'top' ? '/' : `/#${id}`)
+    (event: MouseEvent<HTMLAnchorElement>, id: SectionId, beforeScroll?: () => void) => {
+      if (!onHome || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+
+      event.preventDefault()
+      beforeScroll?.()
+      const href = routes.section(id)
+      if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== href) window.history.pushState(null, '', href)
+      scrollToTarget(id === 'top' ? 0 : id)
     },
-    [onHome, router],
+    [onHome],
   )
 
-  return { navigateToSection, onHome }
+  return { navigateToSection, onHome, pathname }
 }

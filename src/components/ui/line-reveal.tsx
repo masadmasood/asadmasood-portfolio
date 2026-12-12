@@ -8,16 +8,10 @@ type Props = {
   text: string
   as?: ElementType
   className?: string
-  /** Delay before the first line, in ms. */
   delay?: number
-  /** Delay between lines, in ms. */
   stagger?: number
 }
 
-/**
- * Text that rises into view line by line. Words are measured after layout (and again on resize or
- * font load) to find where each line wraps; every word on a line shares that line's delay.
- */
 export default function LineReveal({ text, as: Tag = 'p', className, delay = 0, stagger = 90 }: Props) {
   const [ref, inView] = useInViewOnce<HTMLElement>()
   const masks = useRef<Array<HTMLSpanElement | null>>([])

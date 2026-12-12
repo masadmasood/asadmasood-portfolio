@@ -12,7 +12,6 @@ const NOTE_ICONS: Record<ProjectNoteIcon, LucideIcon> = { globe: Globe, workflow
 
 type Props = { project: Project; imageLeft: boolean }
 
-/** One project: copy and details on seven columns, the devices bleeding off the edge. */
 export default function ProjectScene({ project, imageLeft }: Props) {
   const NoteIcon = NOTE_ICONS[project.note.icon]
   const builtFor = project.isOwnProduct ? 'My own product' : `Built for ${project.client}`
@@ -20,7 +19,6 @@ export default function ProjectScene({ project, imageLeft }: Props) {
   return (
     <div className="wrapper relative grid items-center gap-10 lg:grid-cols-12 lg:gap-6">
       <div className={cn('relative isolate z-10 lg:col-span-7', imageLeft ? 'lg:order-2 lg:pl-6' : 'lg:pr-2')}>
-        {/* oversized index behind the copy */}
         <span
           aria-hidden
           className={cn(
@@ -106,7 +104,6 @@ export default function ProjectScene({ project, imageLeft }: Props) {
         </Reveal>
       </div>
 
-      {/* floating product visual bleeding off the page edge */}
       <div className={cn('relative lg:col-span-5', imageLeft && 'lg:order-1')}>
         <Reveal variant="soft" delay={100} className={cn('w-full max-w-none lg:w-[138%]', imageLeft && 'lg:-ml-[38%]')}>
           <div className="relative">

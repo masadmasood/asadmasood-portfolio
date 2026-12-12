@@ -1,11 +1,9 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
-/** Modern phone with thin bezels, a dynamic island and side buttons. Pass the screen as children. */
 export default function PhoneFrame({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div className={cn('relative', className)}>
-      {/* side buttons */}
       <span aria-hidden className="absolute -left-[1.6%] top-[17%] h-[4%] w-[1.8%] rounded-l-sm bg-[#2a2e37]" />
       <span aria-hidden className="absolute -left-[1.6%] top-[24%] h-[7.5%] w-[1.8%] rounded-l-sm bg-[#2a2e37]" />
       <span aria-hidden className="absolute -right-[1.6%] top-[22%] h-[11%] w-[1.8%] rounded-r-sm bg-[#2a2e37]" />

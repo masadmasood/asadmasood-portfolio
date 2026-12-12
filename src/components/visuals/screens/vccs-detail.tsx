@@ -1,3 +1,5 @@
+'use client'
+
 import { Download, Share2 } from 'lucide-react'
 import { areaPaths, VCCS_FONT } from './vccs-chart'
 import VccsSidebar from './vccs-sidebar'
@@ -21,7 +23,6 @@ const DEGREES = [
 
 const SKILLS = [30, 38, 35, 47, 52, 60, 58, 69, 74, 81]
 
-/** Career report: a slate-800 summary band, an interest bar chart, ranked degrees and a skills area chart. */
 export default function VccsDetail() {
   const chart = areaPaths(SKILLS, 360, 120, 100)
   return (

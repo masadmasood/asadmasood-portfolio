@@ -8,7 +8,6 @@ const MATCHES = [
   { name: 'Computer Science', match: 87 },
 ]
 
-/** Mobile report summary: score card, a compact area chart and ranked matches. */
 export default function VccsMobile() {
   const chart = areaPaths([42, 48, 46, 58, 63, 61, 72, 78, 84, 88], 330, 90, 100)
   return (

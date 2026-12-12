@@ -3,11 +3,11 @@ import { cn } from '@/lib/cn'
 import LaptopFrame from './laptop-frame'
 import PhoneFrame from './phone-frame'
 import ScaledScreen from './scaled-screen'
-import { SCREEN_SIZE, projectScreens } from './screens'
+import { projectScreens } from './screens'
+import { SCREEN_SIZE } from './screens/screen-size'
 
-type Props = { project: Project; /** Puts the phone on the right instead of the left. */ mirrored?: boolean; className?: string }
+type Props = { project: Project; mirrored?: boolean; className?: string }
 
-/** Laptop with the main interface and a phone with the responsive view overlapping its corner. */
 export default function DeviceShowcase({ project, mirrored = false, className }: Props) {
   const screens = projectScreens[project.slug]
   if (!screens) return null

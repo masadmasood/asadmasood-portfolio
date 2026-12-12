@@ -1,3 +1,5 @@
+'use client'
+
 import { Bookmark, Check, ChevronRight, MapPin, Search } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import WorkerConnectHeader, { WC_FONT } from './worker-connect-header'
@@ -60,7 +62,6 @@ const RESULTS = [
   },
 ]
 
-/** Search results: filters on the left, plain bordered listings on the right; clear, accessible, official. */
 export default function WorkerConnectDetail() {
   return (
     <div className="flex h-full flex-col bg-white text-[#1b1b1b]" style={WC_FONT}>

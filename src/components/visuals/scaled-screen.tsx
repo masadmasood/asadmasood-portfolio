@@ -4,7 +4,6 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
 type Props = {
-  /** Design size of the interface in CSS pixels; it is scaled to fit the frame's width. */
   width: number
   height: number
   label: string
@@ -12,11 +11,6 @@ type Props = {
   className?: string
 }
 
-/**
- * Renders an interface at its native design size and scales it to the available width, so
- * the illustrative screens stay pixel-consistent inside any device frame and breakpoint.
- * The content is decorative: it is announced once through `label` and never focusable.
- */
 export default function ScaledScreen({ width, height, label, children, className }: Props) {
   const outerRef = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0)

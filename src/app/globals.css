@@ -1,33 +1,23 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
+@import './animation.css';
 
-/* ======= Design tokens: one source for fonts, colours and easing ======= */
 @theme inline {
-  /* Satoshi is self-hosted via next/font (see src/lib/fonts.ts); headings and body share it */
-  --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-primary: var(--font-satoshi), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-secondary: var(--font-satoshi), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: Satoshi, 'Satoshi Fallback', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
-
-  /* 70: architectural alabaster neutrals */
   --color-canvas: #faf9f7;
   --color-surface: #ffffff;
   --color-stone: #f1efea;
   --color-stone-deep: #e6e2d9;
   --color-line: #e4e1da;
-  /* 20: deep midnight navy from the AM logo */
   --color-navy: #162238;
   --color-navy-deep: #1b2d4b;
   --color-ink: #10192b;
   --color-slate: #474f5e;
   --color-muted: #68707f;
-  /* 10: royal-slate accent + warm bronze detail (eyebrows, numbers, ticks) */
   --color-accent: #274472;
   --color-accent-soft: #9bb1d1;
   --color-detail: #8e7f6b;
 
-  /* semantic names (standard set) mapped onto the palette above */
   --color-background: #faf9f7;
   --color-background-alt: #f1efea;
   --color-foreground: #162238;
@@ -38,7 +28,6 @@
   --color-primary-foreground: #ffffff;
   --color-secondary: #f1efea;
   --color-secondary-foreground: #162238;
-  /* --color-muted stays the muted text grey used across the site; its pair is the same tone */
   --color-muted-foreground: #68707f;
   --color-accent-foreground: #ffffff;
   --color-card: #ffffff;
@@ -52,7 +41,6 @@
   --color-ring: #162238;
 }
 
-/* ======= Base: element defaults (utilities still override them) ======= */
 @layer base {
   *,
   ::before,
@@ -69,13 +57,12 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-primary);
+    font-family: var(--font-sans);
     font-weight: 700;
     text-wrap: balance;
   }
-  /* paragraphs keep the colour of their section (white on navy, slate on light), so no colour here */
   p {
-    font-family: var(--font-secondary);
+    font-family: var(--font-sans);
     text-wrap: pretty;
   }
   body {
@@ -85,12 +72,9 @@
     font-size: 1.0625rem;
     line-height: 1.65;
   }
-  /* cursors live in variables: swap --cursor-pointer for a custom hand later, like the arrow */
   :root {
-    --cursor-default:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5.3 1.6c-.5-.5-1.3-.1-1.3.6v18.9c0 .7.9 1.1 1.4.5l4.6-4.9c.2-.2.4-.3.7-.3h7.1c.7 0 1.1-.9.6-1.4Z' fill='%23000' stroke='%23fff' stroke-width='1.25' stroke-linejoin='round'/%3E%3C/svg%3E")
-        4 2,
-      auto;
+    --font-poppins: Poppins, 'Poppins Fallback', ui-sans-serif, system-ui, sans-serif;
+    --cursor-default: url('/icons/cursor.svg') 4 2, auto;
     --cursor-pointer: pointer;
   }
   @media (pointer: fine) {
@@ -98,7 +82,6 @@
       cursor: var(--cursor-default);
     }
   }
-  /* text fields keep the text caret instead of inheriting the custom arrow */
   input:not([type='radio'], [type='checkbox'], [type='range']),
   textarea {
     cursor: text;
@@ -125,51 +108,99 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
-  /* keep the keyboard focus ring visible on the navy footer */
   footer :focus-visible {
     outline-color: #fff;
   }
-  /* ======= Reduced motion: animations off, revealed content shown ======= */
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-delay: 0ms !important;
-      transition-duration: 0.01ms !important;
-      transition-delay: 0ms !important;
-    }
-    .reveal.reveal-mask {
-      clip-path: none !important;
-    }
-    .float-a {
-      animation: none !important;
-    }
-    .split-word {
-      transform: none !important;
-    }
-    .device-phone,
-    .line-word,
-    .cs-scope-bar,
-    .cs-seg,
-    .cs-live,
-    .cs-node svg {
-      opacity: 1 !important;
-      transform: none !important;
-    }
-    .reveal {
-      opacity: 1 !important;
-      transform: none !important;
-    }
-  }
 }
 
-/* ======= Feature styles: components, reveals, brand intro, case studies ======= */
+@font-face {
+  font-family: Satoshi;
+  src: url('/fonts/satoshi-400.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: Satoshi;
+  src: url('/fonts/satoshi-500.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: Satoshi;
+  src: url('/fonts/satoshi-700.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'Satoshi Fallback';
+  src: local(Arial);
+  ascent-override: 102.23%;
+  descent-override: 24.29%;
+  line-gap-override: 10.12%;
+  size-adjust: 98.8%;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2) format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFQ.woff2) format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2) format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2) format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Poppins Fallback';
+  src: local(Arial);
+  ascent-override: 92.83%;
+  descent-override: 30.94%;
+  line-gap-override: 8.84%;
+  size-adjust: 113.11%;
+}
+
 @layer components {
-  .t-display {
+  .text-display {
     font-weight: 700;
     font-size: clamp(2.5rem, 4.4vw, 4.4rem);
     line-height: 1.05;
@@ -177,17 +208,16 @@
     text-wrap: balance;
     color: var(--color-navy);
   }
-  .t-lead {
+  .text-lead {
     font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
     line-height: 1.65;
     text-wrap: pretty;
   }
-  .t-small {
+  .text-body-small {
     font-size: 0.9375rem;
     line-height: 1.55;
   }
 
-  /* ======= Buttons: simple fills. Outline fills on hover, filled darkens; label rolls ======= */
   .btn-primary,
   .btn-outline,
   .btn-light,
@@ -204,15 +234,6 @@
     font-weight: 500;
     white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
-    transition-property: background-color, color, border-color, box-shadow, transform;
-    transition-duration: 0.3s, 0.3s, 0.3s, 0.3s, 0.16s;
-    transition-timing-function: ease-out;
-  }
-  .btn-primary:active,
-  .btn-outline:active,
-  .btn-light:active,
-  .btn-outline-light:active {
-    transform: scale(0.97);
   }
   .btn-primary {
     background: var(--color-navy);
@@ -241,7 +262,6 @@
     font-weight: 600;
     box-shadow: 0 10px 28px -12px rgb(0 0 0 / 0.45);
   }
-  /* on hover the white button opens up into an outline */
   .btn-light:hover {
     background: transparent;
     border-color: rgb(255 255 255 / 0.6);
@@ -259,206 +279,6 @@
     color: var(--color-navy);
   }
 
-  /* cinematic image reveal: the frame opens from a smaller window */
-  .reveal.reveal-mask {
-    opacity: 1;
-    transform: none;
-    clip-path: inset(12% 9% 12% 9% round 1.75rem);
-    transition-property: clip-path;
-    transition-duration: 1.6s;
-  }
-  .reveal.reveal-mask.is-visible {
-    /* settles slightly outside the box so shadows and decorative corners are never cut */
-    clip-path: inset(-3rem -3rem -3rem -3rem round 0);
-  }
-
-  /* ======= Scroll reveal ======= */
-  .reveal {
-    opacity: 0;
-    transform: translate3d(0, 24px, 0);
-    transition-property: opacity, transform;
-    transition-duration: 0.9s;
-    transition-timing-function: var(--ease-expo);
-  }
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
-  }
-  /* large product images: no blur or clip (heavy to paint), just a calm fade, rise and settle */
-  .reveal.reveal-soft {
-    transform: translate3d(0, 40px, 0) scale(0.97);
-    transition-property: opacity, transform;
-    transition-duration: 1.2s;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .reveal.reveal-soft.is-visible {
-    transform: none;
-  }
-
-  /* ======= Masked word-by-word headline reveal ======= */
-  .split-word {
-    display: inline-block;
-    transform: translate3d(0, 108%, 0);
-    transition: transform 0.9s var(--ease-expo);
-  }
-  .is-split-shown .split-word {
-    transform: none;
-  }
-  /* the mask is padded on every side (and pulled back with negative margins) so tight tracking,
-     round terminals and descenders, like the last "s" of a word, are never shaved off */
-  .split-mask {
-    display: inline-block;
-    overflow: hidden;
-    vertical-align: top;
-    margin: -0.06em -0.09em -0.16em;
-    padding: 0.06em 0.09em 0.16em;
-  }
-
-  /* line-by-line text reveal: each line rises from behind its own mask, one after another */
-  .line-mask {
-    display: inline-block;
-    overflow: hidden;
-    vertical-align: top;
-    margin: -0.08em -0.06em -0.2em;
-    padding: 0.08em 0.06em 0.2em;
-  }
-  .line-word {
-    display: inline-block;
-    opacity: 0;
-    transform: translate3d(0, 105%, 0);
-    transition:
-      transform 0.95s var(--ease-expo),
-      opacity 0.7s ease-out;
-    transition-delay: calc(var(--line-delay, 0ms) + var(--line, 0) * var(--line-stagger, 90ms));
-  }
-  .is-line-shown .line-word {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* ======= Signature name: a lighter shade fills to full navy from left to right on hover ======= */
-  .name-fill {
-    background-image: linear-gradient(90deg, var(--color-navy) 0 50%, rgb(22 34 56 / 0.38) 50% 100%);
-    background-size: 200.5% 100%;
-    background-position: 100% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    transition: background-position 1.1s var(--ease-expo);
-  }
-  .name-trigger:hover .name-fill,
-  .name-trigger:focus-within .name-fill {
-    background-position: 0 0;
-  }
-  /* touch screens have no hover, so the name is shown in full */
-  @media (hover: none) {
-    .name-fill {
-      background-position: 0 0;
-    }
-  }
-
-  /* ======= Device showcases: the phone rises in after the laptop or display settles ======= */
-  .device-phone {
-    opacity: 0;
-    transform: translate3d(0, 2.5rem, 0) rotate(1.5deg);
-    transition:
-      opacity 0.9s var(--ease-expo) 0.35s,
-      transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
-  }
-  .is-visible .device-phone {
-    opacity: 1;
-    transform: none;
-  }
-  /* process curve tip fades as the line starts and completes */
-  .curve-tip {
-    transition: opacity 0.3s ease-out;
-  }
-  /* ======= Brand intro: the mark writes itself, then flies into the navbar ======= */
-  .brand-intro {
-    display: none;
-  }
-  html[data-intro='active'] .brand-intro,
-  html[data-intro='leaving'] .brand-intro {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    display: block;
-    pointer-events: none;
-  }
-  /* failsafe: if scripts never take over, the curtain still clears itself */
-  html[data-intro='active'] .brand-intro {
-    pointer-events: auto;
-    animation: intro-failsafe 0.6s ease 8s forwards;
-  }
-  html[data-intro='active'] [data-brand-logo],
-  html[data-intro='leaving'] [data-brand-logo] {
-    opacity: 0;
-  }
-  html[data-intro='active'] [data-brand-logo] {
-    animation: intro-logo-failsafe 0.01s linear 8.2s forwards;
-  }
-  html[data-intro='active'] .rise {
-    animation-play-state: paused;
-  }
-
-  .brand-intro-curtain {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(55% 50% at 50% 44%, #fff 0%, rgb(255 255 255 / 0) 72%),
-      radial-gradient(80% 60% at 50% 115%, rgb(142 127 107 / 0.12), transparent 70%), var(--color-canvas);
-    clip-path: inset(0 0 0 0);
-    transition: clip-path 0.95s cubic-bezier(0.7, 0, 0.2, 1) 50ms;
-  }
-  html[data-intro='leaving'] .brand-intro-curtain {
-    clip-path: inset(0 0 100% 0);
-  }
-
-  .brand-intro-stage {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-  }
-  .brand-intro-mark {
-    position: relative;
-    z-index: 1;
-    transform-origin: center;
-    transition: transform 1s cubic-bezier(0.7, 0, 0.2, 1);
-    will-change: transform;
-  }
-  html.intro-fade-mark .brand-intro-mark {
-    opacity: 0;
-    transition: opacity 0.5s ease;
-  }
-  /* the signature, written stroke by stroke through a pen-width mask over the original logo */
-  .brand-intro-logo {
-    display: block;
-    width: auto;
-    height: clamp(5.5rem, 11vw, 8.5rem);
-    overflow: visible;
-    filter: drop-shadow(0 1px 1px rgb(22 34 56 / 0.06)) drop-shadow(0 6px 14px rgb(22 34 56 / 0.12));
-  }
-  .am-stroke {
-    fill: none;
-    stroke: #fff;
-    stroke-width: 50;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    /* the pen eases into and out of every stroke, slowing at the turns like a real hand */
-    animation: am-write var(--d) cubic-bezier(0.45, 0, 0.3, 1) var(--t) forwards;
-  }
-  .am-dot {
-    fill: #fff;
-    transform-box: fill-box;
-    transform-origin: center;
-    transform: scale(0);
-    animation: am-dot 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) 1.93s forwards;
-  }
-
-  /* ======= Case studies ======= */
   .cs-eyebrow {
     display: flex;
     align-items: center;
@@ -475,7 +295,6 @@
     height: 1px;
     background: currentColor;
   }
-  /* chapter numbers: every chapter's main eyebrow is numbered in story order */
   .cs-article {
     counter-reset: chapter;
   }
@@ -492,68 +311,6 @@
     font-variant-numeric: tabular-nums;
     line-height: 1;
   }
-  /* chapter rail (wide screens): compact dots whose labels slide out on hover or focus */
-  .cs-rail {
-    position: fixed;
-    top: 50%;
-    left: 1rem;
-    z-index: 40;
-    display: none;
-    padding: 0.75rem 0.25rem;
-    border-radius: 1rem;
-    opacity: 0;
-    pointer-events: none;
-    transform: translate3d(-0.5rem, -50%, 0);
-    transition:
-      opacity 0.4s ease,
-      transform 0.5s var(--ease-expo),
-      background-color 0.3s ease,
-      box-shadow 0.3s ease;
-  }
-  @media (min-width: 1280px) {
-    .cs-rail {
-      display: block;
-    }
-  }
-  .cs-rail[data-shown='true'] {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translate3d(0, -50%, 0);
-  }
-  .cs-rail:hover,
-  .cs-rail:focus-within {
-    background: rgb(255 255 255 / 0.94);
-    box-shadow:
-      0 0 0 1px rgb(22 34 56 / 0.06),
-      0 18px 40px -20px rgb(22 34 56 / 0.35);
-  }
-  .cs-rail-label {
-    max-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    opacity: 0;
-    transition:
-      max-width 0.45s var(--ease-expo),
-      opacity 0.3s ease,
-      color 0.3s ease;
-  }
-  .cs-rail:hover .cs-rail-label,
-  .cs-rail:focus-within .cs-rail-label {
-    max-width: 10rem;
-    opacity: 1;
-  }
-
-  /* hero photograph settles from a slow push-in */
-  .cs-hero-image {
-    animation: cs-settle 2.4s var(--ease-expo) both;
-  }
-  .cs-device-rise {
-    animation: cs-rise 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
-  }
-  html[data-intro='active'] .cs-hero-image,
-  html[data-intro='active'] .cs-device-rise {
-    animation-play-state: paused;
-  }
   .cs-scope-number {
     display: block;
     font-size: clamp(2rem, 3.4vw, 2.75rem);
@@ -562,14 +319,6 @@
     letter-spacing: -0.04em;
     color: var(--cs-accent);
   }
-  .cs-scope-bar {
-    transform: scaleX(0);
-    transition: transform 1.2s var(--ease-expo) 0.25s;
-  }
-  .is-visible .cs-scope-bar {
-    transform: scaleX(1);
-  }
-  /* blueprint grid and spreadsheet lines behind the story sections */
   .cs-grid-bg {
     background-image:
       linear-gradient(rgb(255 255 255 / 1) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 1) 1px, transparent 1px);
@@ -581,284 +330,13 @@
     background-size: 120px 40px;
     mask-image: linear-gradient(180deg, #000, transparent);
   }
-  .cs-step-progress {
-    transform: scaleX(0);
-    animation: cs-progress linear forwards;
-  }
-  .cs-screen-swap {
-    animation: cs-swap 0.6s var(--ease-expo) both;
-  }
-  .cs-pulse {
-    background: var(--cs-accent);
-    animation: cs-pulse 1.8s ease-out infinite;
-  }
-  .cs-row-flash {
-    animation: cs-flash 1.2s ease-out;
-  }
-  .cs-log-in {
-    animation: cs-log 0.5s var(--ease-expo) both;
-  }
-  .cs-seg {
-    transform: scaleX(0);
-    transition: transform 0.7s var(--ease-expo);
-    transition-delay: var(--seg-delay, 0ms);
-  }
-  .is-tracking .cs-seg {
-    transform: scaleX(1);
-  }
-  .cs-node {
-    border-color: rgb(255 255 255 / 0.25);
-    background: transparent;
-    transition:
-      background-color 0.45s ease,
-      border-color 0.45s ease;
-    transition-delay: var(--seg-delay, 0ms);
-  }
-  .cs-node svg {
-    opacity: 0;
-    transform: scale(0.4);
-    transition:
-      opacity 0.3s ease,
-      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-    transition-delay: inherit;
-  }
-  .is-tracking .cs-node {
-    border-color: var(--cs-soft);
-    background: var(--cs-soft);
-  }
-  .is-tracking .cs-node svg {
-    opacity: 1;
-    transform: none;
-  }
-  .cs-live {
-    opacity: 0;
-    transform: translateX(-4px);
-    transition:
-      opacity 0.4s ease,
-      transform 0.6s var(--ease-expo);
-    transition-delay: calc(var(--seg-delay, 0ms) + 200ms);
-  }
-  .is-tracking .cs-live {
-    opacity: 1;
-    transform: none;
-  }
-  /* data packets travel down the connectors on small screens, across them on large ones */
-  .cs-packet {
-    top: 0;
-    left: 50%;
-    margin-left: -4px;
-    opacity: 0.35;
-    animation: cs-packet-y 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-    transition: opacity 0.4s ease;
-  }
-  .cs-packet-late {
-    animation-delay: 1.1s;
-  }
-  .cs-packet-hot {
-    opacity: 1;
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cs-accent) 20%, transparent);
-  }
-  @media (min-width: 1024px) {
-    .cs-packet {
-      top: 50%;
-      left: 0;
-      margin: -4px 0 0;
-      animation-name: cs-packet-x;
-    }
-  }
   .cs-compare-input {
     -webkit-appearance: none;
     appearance: none;
     touch-action: pan-y;
   }
-
-  /* ======= Hero entrance + gentle float ======= */
-  .rise {
-    animation: rise 0.9s var(--ease-expo) both;
-  }
-  .float-a {
-    animation: float 7s ease-in-out infinite;
-  }
-
-  /* hero arch: the inner arcs breathe gently */
-  .arc-breathe {
-    animation: arc-breathe 7s ease-in-out infinite;
-  }
-  .motion-paused .arc-breathe {
-    animation-play-state: paused;
-  }
-
-  /* ======= Process curve: offset is written from the scroll position, so no transition ======= */
-  .curve-draw {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-  }
-  /* mobile bar: section name rolls up into place */
-  .section-roll {
-    animation: clock-in 0.6s var(--ease-expo) both;
-  }
-
-  /* copied-email confirmation: ring then tick draw themselves in */
-  .draw-ring,
-  .draw-tick {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-  }
-  .draw-ring {
-    animation: draw-stroke 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-  }
-  .draw-tick {
-    animation: draw-stroke 0.35s cubic-bezier(0.65, 0, 0.35, 1) 0.35s forwards;
-  }
-
-  /* footer clock: digits roll like an odometer */
-  .clock-out {
-    animation: clock-out 0.5s var(--ease-expo) forwards;
-  }
-  .clock-in {
-    animation: clock-in 0.5s var(--ease-expo) both;
-  }
 }
 
-/* ======= Keyframes ======= */
-@keyframes arc-breathe {
-  0%,
-  100% {
-    stroke-opacity: 0.75;
-  }
-  50% {
-    stroke-opacity: 0.25;
-  }
-}
-@keyframes draw-stroke {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes clock-out {
-  to {
-    transform: translate3d(0, -100%, 0) rotateX(80deg);
-    opacity: 0;
-  }
-}
-@keyframes clock-in {
-  from {
-    transform: translate3d(0, 100%, 0) rotateX(-80deg);
-    opacity: 0;
-  }
-}
-@keyframes cs-settle {
-  from {
-    transform: scale(1.08);
-  }
-}
-@keyframes cs-rise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 4rem, 0);
-  }
-}
-@keyframes cs-progress {
-  to {
-    transform: scaleX(1);
-  }
-}
-@keyframes cs-swap {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 18px, 0) scale(0.985);
-  }
-}
-@keyframes cs-pulse {
-  from {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(2.2);
-  }
-}
-@keyframes cs-flash {
-  from {
-    background-color: color-mix(in srgb, var(--cs-accent) 14%, transparent);
-  }
-}
-@keyframes cs-log {
-  from {
-    opacity: 0;
-    transform: translate3d(0, -8px, 0);
-  }
-}
-@keyframes cs-packet-y {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  20%,
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(2.5rem);
-    opacity: 0;
-  }
-}
-@keyframes cs-packet-x {
-  0% {
-    transform: translateX(0);
-    opacity: 0;
-  }
-  20%,
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(4.5rem);
-    opacity: 0;
-  }
-}
-@keyframes am-write {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes am-dot {
-  to {
-    transform: scale(1);
-  }
-}
-@keyframes intro-failsafe {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-@keyframes intro-logo-failsafe {
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-}
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-
-/* unlayered so it wins over the header's colour utilities */
-/* over a dark case-study hero, the transparent desktop header switches to light ink */
 @media (min-width: 768px) {
   body:has(.cs-hero-dark) header[data-top='true'] [data-brand-logo] {
     filter: brightness(0) invert(1);
@@ -875,7 +353,6 @@
   }
 }
 
-/* ======= Utilities: shared layout and type patterns ======= */
 @utility wrapper {
   width: 100%;
   max-width: 1320px;
@@ -918,7 +395,7 @@
     width: 1.75rem;
     height: 1px;
     background: currentColor;
-    transform: translateZ(0); /* own layer: the hairline always rasterises crisply */
+    transform: translateZ(0);
   }
 }
 @utility eyebrow-sm {
@@ -933,13 +410,4 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-@utility card-lift {
-  transition:
-    translate 0.5s var(--ease-expo),
-    box-shadow 0.5s var(--ease-expo);
-  &:hover {
-    translate: 0 -4px;
-    box-shadow: 0 26px 50px -28px rgb(22 34 56 / 0.45);
-  }
 }

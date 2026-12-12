@@ -1,4 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-
-exec pnpm exec next dev --port "${PORT:-8443}" --hostname "${FIGMA_DEV_SERVER_HOST:-0.0.0.0}"

@@ -11,10 +11,6 @@ function formatTime(timeZone: string, withSeconds: boolean): string {
   }).format(new Date())
 }
 
-/**
- * Live local time for an IANA time zone. Returns `null` until mounted, so the prerendered
- * HTML never contains a stale build-time clock (and hydration always matches).
- */
 export function useLocalTime(timeZone: string, withSeconds = false): string | null {
   const [time, setTime] = useState<string | null>(null)
 

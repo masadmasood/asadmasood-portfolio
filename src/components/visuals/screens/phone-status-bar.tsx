@@ -1,7 +1,6 @@
 import { BatteryFull, Signal, Wifi } from 'lucide-react'
 import { cn } from '@/lib/cn'
 
-/** iOS-style status bar for the illustrative phone screens (the island is drawn by the frame). */
 export default function PhoneStatusBar({ dark = false }: { dark?: boolean }) {
   return (
     <div

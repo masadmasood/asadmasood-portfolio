@@ -1,4 +1,3 @@
-/** Headings and supporting copy for each homepage section. */
 export const sectionCopy = {
   hero: {
     eyebrow: 'Software & Product Engineer',

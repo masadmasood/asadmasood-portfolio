@@ -10,7 +10,6 @@ const DAYS = [
   { day: 'Friday', date: '25 Apr', hours: 7.5, status: 'low' },
 ]
 
-/** Mobile: the same week as a compact red-headed table. */
 export default function TimesheetMobile() {
   const total = DAYS.reduce((sum, day) => sum + day.hours, 0)
   return (

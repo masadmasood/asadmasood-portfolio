@@ -1,30 +1,35 @@
 import type { Metadata } from 'next'
 import { contact, images, site } from '@/data/site'
 import { education } from '@/data/career'
-import { siteConfig } from '@/lib/site-config'
 
-/** Absolute URL on the production domain. */
+export const siteOpenGraph = {
+  type: 'website',
+  siteName: site.name,
+  locale: 'en_US',
+  images: [{ url: images.socialPreview.src, width: images.socialPreview.width, height: images.socialPreview.height, alt: images.socialPreview.alt }],
+} satisfies Metadata['openGraph']
+
+export const siteTwitter = {
+  card: 'summary_large_image',
+  images: [{ url: images.socialPreview.src, alt: images.socialPreview.alt }],
+} satisfies Metadata['twitter']
+
 export function absoluteUrl(path = '/'): string {
   return new URL(path, site.url).toString()
 }
 
-export const defaultTitle = siteConfig.title || `${site.name} | ${site.title}`
-export const defaultDescription = siteConfig.description || site.description
-
-/** Metadata for an individual page, layered on top of the root layout defaults. */
 export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {
-  // the layout's title template adds the name to <title>; social cards need the full title spelled out
   const fullTitle = `${title} | ${site.name}`
+  const url = absoluteUrl(path)
   return {
     title,
     description,
-    alternates: { canonical: absoluteUrl(path) },
-    openGraph: { title: fullTitle, description, url: absoluteUrl(path) },
-    twitter: { title: fullTitle, description },
+    alternates: { canonical: url },
+    openGraph: { ...siteOpenGraph, title: fullTitle, description, url },
+    twitter: { ...siteTwitter, title: fullTitle, description },
   }
 }
 
-/** schema.org graph describing the person and the website. */
 export function structuredData() {
   const personId = absoluteUrl('/#person')
   return {

@@ -1,8 +1,3 @@
-/**
- * One shared scroll/resize listener for the whole page. Subscribers run together inside a
- * single animation frame, so every scroll-driven effect reads and writes in the same pass
- * instead of each component attaching its own listeners.
- */
 type Subscriber = () => void
 
 const subscribers = new Set<Subscriber>()
@@ -13,7 +8,6 @@ function flush() {
   subscribers.forEach((run) => run())
 }
 
-/** Schedule a frame (no-op if one is already pending). */
 export function requestScrollFrame() {
   if (!frame) frame = requestAnimationFrame(flush)
 }

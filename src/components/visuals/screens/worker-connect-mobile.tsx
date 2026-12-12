@@ -9,7 +9,6 @@ const LINKS = [
   { icon: UserRoundCheck, label: 'My applications' },
 ]
 
-/** Mobile portal: masthead, search first, then plain service links. */
 export default function WorkerConnectMobile() {
   return (
     <div className="flex h-full flex-col bg-white text-[#1b1b1b]" style={WC_FONT}>

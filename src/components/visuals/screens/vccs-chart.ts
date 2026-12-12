@@ -1,4 +1,3 @@
-/** Smooth SVG paths for the VCCS area charts (monotone-ish cubic through evenly spaced points). */
 export function areaPaths(values: number[], width: number, height: number, max: number) {
   const step = width / (values.length - 1)
   const points = values.map((value, index) => [index * step, height - (value / max) * height] as const)

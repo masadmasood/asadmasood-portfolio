@@ -8,7 +8,6 @@ import { cn } from '@/lib/cn'
 const CONFIRMATION_MS = 2200
 const ROLL = 'block transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]'
 
-/** Copies the email address and confirms with a drawn green check and "Copied". */
 export default function CopyEmailButton() {
   const [copied, setCopied] = useState(false)
 
@@ -37,7 +36,6 @@ export default function CopyEmailButton() {
       )}
     >
       <span className="relative inline-flex size-[18px] items-center justify-center" aria-hidden>
-        {/* green outlined check: the ring and tick draw themselves in */}
         <svg
           viewBox="0 0 20 20"
           className={cn(

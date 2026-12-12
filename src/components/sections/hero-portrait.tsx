@@ -5,9 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { images } from '@/data/site'
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
 
-// Arch stage geometry (viewBox 600 × 624): a tall arch the portrait stands in, a fine outline
-// arch tracing around it, and faint concentric arcs inside the crown.
-const ARCH = { cx: 300, spring: 330, radius: 210 } // spring: where the curve meets the straight sides
+const ARCH = { cx: 300, spring: 330, radius: 210 }
 const OUTLINE_RADIUS = ARCH.radius + 26
 const CROWN_ARCS = [150, 96]
 const NAVY = '#162238'
@@ -21,19 +19,16 @@ const pointOnOutline = (degrees: number) => {
   return { x: ARCH.cx + OUTLINE_RADIUS * Math.cos(angle), y: ARCH.spring - OUTLINE_RADIUS * Math.sin(angle) }
 }
 
-// Dots glide back and forth along the outline arch (keyPoints are fractions of its length).
 const ORBIT_DOTS = [
   { radius: 4.5, fill: NAVY, duration: '19s', keyPoints: '0.27;0.47;0.27', rest: pointOnOutline(146) },
   { radius: 3.5, fill: BRONZE, duration: '23s', keyPoints: '0.73;0.55;0.73', rest: pointOnOutline(38) },
 ]
 
-/** Portrait standing in a stone arch, its head rising above the crown, framed by fine linework. */
 export default function HeroPortrait() {
   const calm = usePrefersReducedMotion()
   const motionRef = useRef<SVGSVGElement>(null)
   const [paused, setPaused] = useState(false)
 
-  // no animation work while the hero is out of view
   useEffect(() => {
     const svg = motionRef.current
     if (!svg || calm) return
@@ -72,7 +67,6 @@ export default function HeroPortrait() {
         <path d={`${archPath(ARCH.radius)} Z`} fill="url(#archGlow)" />
       </svg>
 
-      {/* moving linework lives on its own light layer (no filters), paused while off-screen */}
       <svg
         ref={motionRef}
         viewBox="0 0 600 624"

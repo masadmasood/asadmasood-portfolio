@@ -1,4 +1,3 @@
-/** The "before": a dense, desktop-era Java page, recreated generically for the migration comparison. */
 const ROWS = [
   ['WC-10421', 'SMITH, JORDAN', 'EMPLOYMENT SVCS', 'ACTIVE', '04/22/2025'],
   ['WC-10418', 'NAIR, PRIYA', 'SKILLS TRAINING', 'REVIEW', '04/21/2025'],

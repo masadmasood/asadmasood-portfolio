@@ -11,7 +11,6 @@ const ITEMS = [
   { label: 'Settings', icon: Settings },
 ]
 
-/** The Timesheet ERP's signature red sidebar (Poppins, white type). */
 export default function TimesheetSidebar({ active }: { active: number }) {
   return (
     <aside className="flex w-[228px] shrink-0 flex-col bg-[#d7263d] px-4 pb-5 pt-6 text-white">

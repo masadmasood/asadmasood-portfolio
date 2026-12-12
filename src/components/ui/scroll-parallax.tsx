@@ -4,9 +4,8 @@ import { useRef, type ReactNode } from 'react'
 import { useScrollFrame } from '@/hooks/use-scroll-frame'
 import { cn } from '@/lib/cn'
 
-type Props = { children: ReactNode; className?: string; /** px of travel per px scrolled past the viewport centre */ speed?: number }
+type Props = { children: ReactNode; className?: string; speed?: number }
 
-/** Moves its content slightly against the scroll for depth; whole pixels keep text crisp. */
 export default function ScrollParallax({ children, className, speed = 0.12 }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   useScrollFrame(() => {

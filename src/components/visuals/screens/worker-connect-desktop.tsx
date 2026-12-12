@@ -14,7 +14,6 @@ const UPDATES = [
   { date: 'Apr 11, 2025', title: 'Updated eligibility guidance for support services' },
 ]
 
-/** Portal home: a search-led landing page with service tiles, not a dashboard. */
 export default function WorkerConnectDesktop() {
   return (
     <div className="flex h-full flex-col bg-white text-[#1b1b1b]" style={WC_FONT}>

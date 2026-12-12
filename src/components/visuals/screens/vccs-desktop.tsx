@@ -26,7 +26,6 @@ const MATCHES = [
   { name: 'BS Computer Science', match: 87 },
 ]
 
-/** VCCS dashboard: light grey stat cards, an aptitude bar chart and a progress area chart. */
 export default function VccsDesktop() {
   const chart = areaPaths(PROGRESS, 420, 150, 100)
   return (
