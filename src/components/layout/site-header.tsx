@@ -194,7 +194,7 @@ export default function SiteHeader() {
         />
       </span>
 
-      <nav aria-label="Main" className="shell relative flex h-[4.5rem] items-center justify-between md:h-20">
+      <nav aria-label="Main" className="wrapper relative flex h-[4.5rem] items-center justify-between md:h-20">
         <a
           href="/"
           onClick={(event) => goTo(event, 'top')}

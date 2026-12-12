@@ -129,7 +129,7 @@ export default function Process() {
 
   return (
     <section id="process" aria-labelledby="process-title" className="bg-canvas py-28 md:py-44">
-      <div className="shell">
+      <div className="wrapper">
         <SectionHeading className="max-w-[40rem]" eyebrow={copy.eyebrow} title={copy.title} titleId="process-title" lead={copy.lead} />
 
         {/* desktop: horizontal curve with the labels underneath */}

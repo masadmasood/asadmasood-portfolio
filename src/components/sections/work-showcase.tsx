@@ -58,7 +58,7 @@ export default function WorkShowcase() {
   return (
     <section id="work" aria-labelledby="work-title" className="relative z-10 bg-surface pt-24 md:pt-32">
       <SectionHeading
-        className="shell"
+        className="wrapper"
         eyebrow={copy.eyebrow}
         title={copy.title}
         titleId="work-title"

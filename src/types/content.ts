@@ -32,7 +32,16 @@ export type CaseStory =
       /** Reviewer and employee actions that move the timesheet between the flow steps. */
       actions: Array<{ label: string; from: number; to: number; log: string }>
     }
-  | { mode: 'migration'; title: string; lead: string; legacyLabel: string; modernLabel: string; modules: string[] }
+  | {
+      mode: 'migration'
+      title: string
+      lead: string
+      legacyLabel: string
+      modernLabel: string
+      modules: string[]
+      boardTitle: string
+      boardNote: string
+    }
 
 /** Visual identity of a case study page. */
 export type CaseIdentity = {
@@ -59,7 +68,7 @@ export type CaseStudy = {
   /** The core journey or lifecycle, drawn as a numbered flow. */
   flow: { title: string; steps: Array<{ title: string; detail: string }> }
   /** System layers, drawn as an architecture diagram. */
-  layers: Array<{ name: string; items: string[] }>
+  layers: Array<{ name: string; items: string[]; role: string }>
 }
 
 /** Accessible descriptions and captions for the illustrative (non-screenshot) device visuals. */

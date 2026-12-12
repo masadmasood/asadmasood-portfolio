@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState, type CSSProperties } from 'react'
-import { ChevronsLeftRight } from 'lucide-react'
+import { Check, ChevronsLeftRight } from 'lucide-react'
 import type { Project } from '@/types/content'
 import { useInViewOnce } from '@/hooks/use-in-view-once'
 import { cn } from '@/lib/cn'
@@ -27,12 +27,12 @@ export default function CaseMigration({ project }: { project: Project }) {
   if (story.mode !== 'migration') return null
 
   return (
-    <section aria-labelledby="migration-title" className="relative overflow-hidden bg-[var(--cs-deep)] py-24 text-white md:py-32">
+    <section aria-labelledby="migration-title" id="story" data-chapter="Migration" className="cs-chapter relative overflow-hidden bg-[var(--cs-deep)] py-24 text-white md:py-32">
       <div aria-hidden className="cs-grid-bg absolute inset-0 opacity-[0.06]" />
-      <div className="shell relative">
+      <div className="wrapper relative">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="cs-eyebrow text-white/60">Before &amp; After</p>
+            <p className="cs-eyebrow cs-chapter-eyebrow text-white/60">Before &amp; After</p>
             <h2 id="migration-title" className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em]">
               {story.title}
             </h2>
@@ -89,39 +89,64 @@ export default function CaseMigration({ project }: { project: Project }) {
           />
         </div>
 
-        <div ref={tracksRef} className={cn('mt-20', tracksInView && 'is-tracking')}>
-          <div className="grid grid-cols-[minmax(7.5rem,10rem)_1fr] gap-x-6 text-[0.75rem] font-bold uppercase tracking-[0.12em] text-white/50">
-            <span>Module</span>
-            <span className="grid grid-cols-5 gap-1.5">
-              {steps.map((step) => (
-                <span key={step.title} title={step.detail}>
-                  {step.title}
-                </span>
-              ))}
-            </span>
+        {/* migration board: every module passes the same five steps; checks fill in a wave on view */}
+        <div ref={tracksRef} className={cn('mt-20 md:mt-24', tracksInView && 'is-tracking')}>
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+            <h3 className="text-[clamp(1.375rem,2.2vw,1.75rem)] font-bold tracking-[-0.02em]">{story.boardTitle}</h3>
+            <p className="max-w-[30rem] text-[0.9375rem] leading-relaxed text-white/65">{story.boardNote}</p>
           </div>
-          <ul className="mt-4 space-y-3">
-            {story.modules.map((module, moduleIndex) => (
-              <li key={module} className="grid grid-cols-[minmax(7.5rem,10rem)_1fr] items-center gap-x-6">
-                <span className="text-[0.9375rem] font-semibold text-white/90">{module}</span>
-                <span className="grid grid-cols-5 gap-1.5">
-                  {steps.map((step, stepIndex) => (
-                    <span key={step.title} className="h-2 overflow-hidden rounded-full bg-white/10">
-                      <span
-                        className="cs-seg block h-full origin-left rounded-full bg-[var(--cs-soft)]"
-                        style={
-                          { '--seg-delay': `${moduleIndex * 220 + stepIndex * 160}ms`, opacity: 0.55 + stepIndex * 0.1 } as CSSProperties
-                        }
-                      />
-                    </span>
+          <div className="-mx-4 mt-8 overflow-x-auto px-4 pb-2 [scrollbar-width:thin]">
+            <table className="w-full min-w-[46rem] border-separate border-spacing-0 text-left">
+              <thead>
+                <tr className="align-bottom">
+                  <th scope="col" className="w-[11rem] pb-5 pr-4 text-[0.75rem] font-bold uppercase tracking-[0.12em] text-white/45">
+                    Module
+                  </th>
+                  {steps.map((step, index) => (
+                    <th key={step.title} scope="col" className="pb-5 pr-4 align-bottom font-normal">
+                      <span className="block text-[0.75rem] font-bold tabular-nums text-[var(--cs-soft)]">{String(index + 1).padStart(2, '0')}</span>
+                      <span className="mt-1 block text-[0.9375rem] font-semibold text-white">{step.title}</span>
+                      <span className="mt-1 hidden text-[0.8125rem] leading-snug text-white/55 lg:block">{step.detail}</span>
+                    </th>
                   ))}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-[0.875rem] text-white/60">
-            Every module followed the same five steps, one ticket at a time, so live operations never paused.
-          </p>
+                </tr>
+              </thead>
+              <tbody>
+                {story.modules.map((module, row) => (
+                  <tr key={module} className="group/row">
+                    <th
+                      scope="row"
+                      className="border-t border-white/10 py-3.5 pr-4 text-[0.9375rem] font-semibold text-white/80 transition-colors duration-300 group-hover/row:text-white"
+                    >
+                      {module}
+                    </th>
+                    {steps.map((step, column) => {
+                      const delay = { '--seg-delay': `${row * 170 + column * 130}ms` } as CSSProperties
+                      const last = column === steps.length - 1
+                      return (
+                        <td key={step.title} className="border-t border-white/10 py-3.5 transition-colors duration-300 group-hover/row:bg-white/[0.03]">
+                          <span className="relative flex items-center">
+                            <span className="cs-node relative z-10 grid size-6 shrink-0 place-items-center rounded-full border" style={delay}>
+                              <Check size={13} strokeWidth={3} aria-hidden className="text-[var(--cs-deep)]" />
+                            </span>
+                            {last ? (
+                              <span className="cs-live ml-2.5 rounded-full bg-[var(--cs-soft)]/20 px-2.5 py-0.5 text-[0.75rem] font-bold text-white" style={delay}>
+                                Live
+                              </span>
+                            ) : (
+                              <span className="mx-2 h-px flex-1 overflow-hidden bg-white/10">
+                                <span className="cs-seg block h-full origin-left bg-[var(--cs-soft)]" style={delay} />
+                              </span>
+                            )}
+                          </span>
+                        </td>
+                      )
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>

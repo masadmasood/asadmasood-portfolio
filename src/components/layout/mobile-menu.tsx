@@ -51,7 +51,7 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
         open ? 'visible opacity-100' : 'invisible opacity-0',
       )}
     >
-      <ul className="shell flex flex-col gap-1 pt-6">
+      <ul className="wrapper flex flex-col gap-1 pt-6">
         {mainNavigation.map((link, index) => {
           const active = activeId === link.id
           const { className, style } = enter(80 + index * 50)
@@ -96,8 +96,8 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
         })}
       </ul>
 
-      <div className={cn('shell mt-auto pb-8 pt-10', contactBlock.className)} style={contactBlock.style}>
-        <p className="t-eyebrow">Get in Touch</p>
+      <div className={cn('wrapper mt-auto pb-8 pt-10', contactBlock.className)} style={contactBlock.style}>
+        <p className="eyebrow">Get in Touch</p>
         <ButtonLink
           href={mailto.connect}
           tabIndex={tabIndex}

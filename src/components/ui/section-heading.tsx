@@ -19,9 +19,9 @@ export default function SectionHeading({ eyebrow, title, titleId, lead, classNam
   return (
     <div className={className}>
       <Reveal>
-        <p className="t-eyebrow">{eyebrow}</p>
+        <p className="eyebrow">{eyebrow}</p>
       </Reveal>
-      <SplitText id={titleId} text={title} className={cn('t-h2 mt-4', titleClassName)} />
+      <SplitText id={titleId} text={title} className={cn('section-title mt-4', titleClassName)} />
       {lead && (
         <Reveal delay={160}>
           <p className={cn('t-lead mt-5 text-slate', leadClassName)}>{lead}</p>

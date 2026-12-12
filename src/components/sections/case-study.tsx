@@ -3,6 +3,7 @@ import type { Project } from '@/types/content'
 import { getNextProject } from '@/data/projects'
 import CaseArchitecture from './case-architecture'
 import CaseChallenges from './case-challenges'
+import CaseChapters from './case-chapters'
 import CaseHero from './case-hero'
 import CaseHotspots from './case-hotspots'
 import CaseJourney from './case-journey'
@@ -50,7 +51,8 @@ export default function CaseStudy({ project }: { project: Project }) {
     )
 
   return (
-    <article style={theme} className="bg-canvas">
+    <article style={theme} className="cs-article bg-canvas">
+      <CaseChapters />
       <CaseHero project={project} />
       <CaseOverview project={project} />
       {chapters}

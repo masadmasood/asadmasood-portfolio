@@ -29,11 +29,11 @@ export default function CaseJourney({ project }: { project: Project }) {
   }, [active, auto, inView, steps.length])
 
   return (
-    <section aria-labelledby="journey-title" className="relative overflow-hidden bg-[var(--cs-deep)] py-24 text-white md:py-32">
+    <section aria-labelledby="journey-title" id="story" data-chapter="Journey" className="cs-chapter relative overflow-hidden bg-[var(--cs-deep)] py-24 text-white md:py-32">
       <div aria-hidden className="cs-grid-bg absolute inset-0 opacity-[0.07]" />
-      <div ref={ref} className="shell relative grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+      <div ref={ref} className="wrapper relative grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
-          <p className="cs-eyebrow text-white/60">The Journey</p>
+          <p className="cs-eyebrow cs-chapter-eyebrow text-white/60">The Journey</p>
           <h2 id="journey-title" className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em]">
             {story.title}
           </h2>

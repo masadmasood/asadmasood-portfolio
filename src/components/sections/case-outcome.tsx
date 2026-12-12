@@ -11,9 +11,9 @@ export default function CaseOutcome({ project, next }: { project: Project; next:
   const { outcome, limitations, learnings } = project.caseStudy
   return (
     <>
-      <section aria-labelledby="outcome-title" className="relative overflow-hidden bg-[var(--cs-deep)] py-24 text-white md:py-32">
-        <div className="shell">
-          <p id="outcome-title" className="cs-eyebrow text-white/55">
+      <section aria-labelledby="outcome-title" id="outcome" data-chapter="Outcome" className="cs-chapter relative overflow-hidden bg-[var(--cs-deep)] py-24 text-white md:py-32">
+        <div className="wrapper">
+          <p id="outcome-title" className="cs-eyebrow cs-chapter-eyebrow text-white/55">
             Outcome
           </p>
           <LineReveal
@@ -42,7 +42,7 @@ export default function CaseOutcome({ project, next }: { project: Project; next:
       </section>
 
       <nav aria-label="Next case study" className="bg-canvas py-16 md:py-20">
-        <div className="shell">
+        <div className="wrapper">
           <Link href={routes.project(next.slug)} className="group relative block overflow-hidden rounded-[2rem] text-white">
             <Image
               src={next.identity.heroImage.src}

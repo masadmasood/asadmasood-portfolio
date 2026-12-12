@@ -21,11 +21,11 @@ export default function CaseArchitecture({ project }: { project: Project }) {
   }, [active, inView, pinned, layers.length])
 
   return (
-    <section aria-labelledby="architecture-title" className="bg-[var(--cs-tint)] py-24 md:py-32">
-      <div className="shell">
+    <section aria-labelledby="architecture-title" id="architecture" data-chapter="Architecture" className="cs-chapter bg-[var(--cs-tint)] section-padding">
+      <div className="wrapper">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
-            <p className="cs-eyebrow">Under the Hood</p>
+            <p className="cs-eyebrow cs-chapter-eyebrow">Under the Hood</p>
             <h2
               id="architecture-title"
               className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em] text-navy"
@@ -76,6 +76,15 @@ export default function CaseArchitecture({ project }: { project: Project }) {
                     Layer {String(index + 1).padStart(2, '0')}
                   </span>
                   <span className="mt-2 block text-2xl font-bold tracking-[-0.02em]">{layer.name}</span>
+                  {/* what this layer is responsible for, so the diagram reads on its own */}
+                  <span
+                    className={cn(
+                      'mt-3 block text-[0.9375rem] leading-relaxed transition-colors duration-500',
+                      isActive ? 'text-white/80' : 'text-slate',
+                    )}
+                  >
+                    {layer.role}
+                  </span>
                   <span className="mt-6 flex flex-wrap gap-2">
                     {layer.items.map((item, itemIndex) => (
                       <span

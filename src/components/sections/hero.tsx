@@ -37,9 +37,9 @@ export default function Hero() {
         <div className="absolute -left-[18%] bottom-[-30%] size-[40rem] rounded-full bg-[radial-gradient(closest-side,#f2efe9,transparent)] " />
       </div>
 
-      <div className="shell relative grid items-center gap-y-10 pt-28 md:pt-32 lg:min-h-[48rem] lg:grid-cols-12 lg:gap-x-6">
+      <div className="wrapper relative grid items-center gap-y-10 pt-28 md:pt-32 lg:min-h-[48rem] lg:grid-cols-12 lg:gap-x-6">
         <div ref={textRef} className="relative z-10 lg:col-span-7 lg:pb-24">
-          <p className="t-eyebrow rise">{copy.eyebrow}</p>
+          <p className="eyebrow rise">{copy.eyebrow}</p>
           <SplitText as="h1" id="hero-title" onMount delay={120} text={copy.title} className="t-display mt-6 max-w-[16ch]" />
           <p className="t-lead rise mt-7 max-w-[33rem] text-slate [animation-delay:420ms]">{copy.lead}</p>
           <div className="rise mt-10 flex flex-wrap items-center gap-3.5 [animation-delay:540ms]">

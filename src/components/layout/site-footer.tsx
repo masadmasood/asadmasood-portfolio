@@ -65,7 +65,7 @@ export default function SiteFooter() {
         <div className="absolute -bottom-[40%] right-[10%] size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(142_127_107/0.12),transparent)]" />
       </div>
 
-      <div ref={innerRef} className="shell relative pt-20 will-change-transform md:pt-28">
+      <div ref={innerRef} className="wrapper relative pt-20 will-change-transform md:pt-28">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
             <a href="/" onClick={(event) => goTo(event, 'top')} aria-label={`${site.name}, home`} className="group inline-block">

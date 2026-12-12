@@ -14,7 +14,7 @@ const copy = sectionCopy.about
 export default function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative z-10 bg-surface py-24 md:py-36">
-      <div className="shell grid items-center gap-14 md:grid-cols-12 md:gap-12 lg:gap-16">
+      <div className="wrapper grid items-center gap-14 md:grid-cols-12 md:gap-12 lg:gap-16">
         <Reveal variant="mask" className="md:col-span-5">
           <figure className="group relative mx-auto max-w-[28rem]">
             <span
@@ -41,9 +41,9 @@ export default function About() {
 
         <div className="md:col-span-7">
           <Reveal>
-            <p className="t-eyebrow">{copy.eyebrow}</p>
+            <p className="eyebrow">{copy.eyebrow}</p>
           </Reveal>
-          <SplitText id="about-title" text={copy.title} className="t-h2 mt-4 max-w-[20ch]" />
+          <SplitText id="about-title" text={copy.title} className="section-title mt-4 max-w-[20ch]" />
           <Reveal delay={160}>
             <div className="t-lead mt-7 max-w-[36rem] space-y-5 text-navy">
               {copy.paragraphs.map((paragraph) => (

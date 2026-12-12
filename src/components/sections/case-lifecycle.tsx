@@ -23,6 +23,7 @@ export default function CaseLifecycle({ project }: { project: Project }) {
   const steps = project.caseStudy.flow.steps
   const [current, setCurrent] = useState(0)
   const [visited, setVisited] = useState<number[]>([0])
+  const reach = Math.max(...visited)
   const [log, setLog] = useState<string[]>(['Emma started a timesheet for 21 – 27 Apr'])
   if (story.mode !== 'lifecycle') return null
 
@@ -42,11 +43,11 @@ export default function CaseLifecycle({ project }: { project: Project }) {
   }
 
   return (
-    <section aria-labelledby="lifecycle-title" className="relative overflow-hidden bg-white py-24 md:py-32">
+    <section aria-labelledby="lifecycle-title" id="story" data-chapter="Workflow" className="cs-chapter relative overflow-hidden bg-white section-padding">
       <div aria-hidden className="cs-table-bg absolute inset-x-0 top-0 h-[60%] opacity-60" />
-      <div className="shell relative">
+      <div className="wrapper relative">
         <div className="max-w-[40rem]">
-          <p className="cs-eyebrow">Interactive Workflow</p>
+          <p className="cs-eyebrow cs-chapter-eyebrow">Interactive Workflow</p>
           <h2 id="lifecycle-title" className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em] text-[#111]">
             {story.title}
           </h2>
@@ -60,15 +61,25 @@ export default function CaseLifecycle({ project }: { project: Project }) {
             const seen = visited.includes(index)
             return (
               <li key={step.title} className="relative">
-                <span
-                  aria-hidden
-                  className={cn(
-                    'absolute left-0 right-0 top-[1.15rem] hidden h-[2px] sm:block',
-                    index === 0 && 'left-1/2',
-                    index === steps.length - 1 && 'right-1/2',
-                  )}
-                >
-                  <span className="block h-full bg-[#ececec]" />
+                {/* track halves meet between nodes (bridging the grid gap) and fill red up to the furthest step reached */}
+                <span aria-hidden className="absolute -left-2 -right-2 top-[1.0625rem] hidden h-[2px] sm:flex">
+                  {(['in', 'out'] as const).map((half) => {
+                    const hidden = (half === 'in' && index === 0) || (half === 'out' && index === steps.length - 1)
+                    const filled = half === 'in' ? index <= reach : index < reach
+                    return (
+                      <span key={half} className={cn('h-full flex-1 overflow-hidden', hidden ? 'bg-transparent' : 'bg-[#ececec]')}>
+                        {!hidden && (
+                          <span
+                            className={cn(
+                              'block h-full origin-left bg-[var(--cs-accent)] transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)]',
+                              filled ? 'scale-x-100' : 'scale-x-0',
+                            )}
+                            style={{ transitionDelay: filled && half === 'in' ? '250ms' : '0ms' }}
+                          />
+                        )}
+                      </span>
+                    )
+                  })}
                 </span>
                 <div className="relative flex flex-col items-center text-center">
                   <span

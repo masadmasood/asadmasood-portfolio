@@ -7,12 +7,6 @@ import { poppins, satoshi } from '@/lib/fonts'
 import { siteConfig } from '@/lib/site-config'
 import { absoluteUrl, defaultDescription, defaultTitle, structuredData } from '@/lib/seo'
 import { INTRO_BOOT_SCRIPT } from '@/lib/brand-intro'
-import BrandIntro from '@/components/layout/brand-intro'
-import ServiceWorkerRegistration from '@/components/layout/service-worker-registration'
-import SiteFooter from '@/components/layout/site-footer'
-import SiteHeader from '@/components/layout/site-header'
-import SkipLink from '@/components/layout/skip-link'
-import SmoothScrollProvider from '@/components/layout/smooth-scroll-provider'
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -65,15 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
       </head>
       <body>
-        <SkipLink />
-        <SmoothScrollProvider />
-        <SiteHeader />
-        <BrandIntro />
-        <main id="main" tabIndex={-1} className="relative z-10 bg-canvas shadow-[0_60px_120px_-40px_rgb(10_17_31/0.5)] outline-none">
-          {children}
-        </main>
-        <SiteFooter />
-        <ServiceWorkerRegistration />
+        {children}
         <script
           type="application/ld+json"
           // static, build-time JSON (escaped so it can never close the script tag)

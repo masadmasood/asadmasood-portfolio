@@ -1,8 +1,12 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
 
+/* ======= Design tokens: one source for fonts, colours and easing ======= */
 @theme inline {
-  /* Satoshi is self-hosted via next/font (see src/lib/fonts.ts) */
+  /* Satoshi is self-hosted via next/font (see src/lib/fonts.ts); headings and body share it */
   --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-primary: var(--font-satoshi), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-secondary: var(--font-satoshi), ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
 
@@ -22,13 +26,57 @@
   --color-accent: #274472;
   --color-accent-soft: #9bb1d1;
   --color-detail: #8e7f6b;
+
+  /* semantic names (standard set) mapped onto the palette above */
+  --color-background: #faf9f7;
+  --color-background-alt: #f1efea;
+  --color-foreground: #162238;
+  --color-foreground-alt: #474f5e;
+  --color-brand: #162238;
+  --color-brand-detail: #8e7f6b;
+  --color-primary: #162238;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f1efea;
+  --color-secondary-foreground: #162238;
+  /* --color-muted stays the muted text grey used across the site; its pair is the same tone */
+  --color-muted-foreground: #68707f;
+  --color-accent-foreground: #ffffff;
+  --color-card: #ffffff;
+  --color-card-foreground: #10192b;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #10192b;
+  --color-destructive: #b4372c;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #e4e1da;
+  --color-input: #e4e1da;
+  --color-ring: #162238;
 }
 
+/* ======= Base: element defaults (utilities still override them) ======= */
 @layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+    --tw-ring-color: var(--color-ring);
+  }
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-padding-top: 5.5rem;
+    scrollbar-gutter: stable;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-primary);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  /* paragraphs keep the colour of their section (white on navy, slate on light), so no colour here */
+  p {
+    font-family: var(--font-secondary);
+    text-wrap: pretty;
   }
   body {
     background: var(--color-canvas);
@@ -81,28 +129,51 @@
   footer :focus-visible {
     outline-color: #fff;
   }
+  /* ======= Reduced motion: animations off, revealed content shown ======= */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+    }
+    .reveal.reveal-mask {
+      clip-path: none !important;
+    }
+    .float-a {
+      animation: none !important;
+    }
+    .split-word {
+      transform: none !important;
+    }
+    .device-phone,
+    .line-word,
+    .cs-scope-bar,
+    .cs-seg,
+    .cs-live,
+    .cs-node svg {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
 }
 
+/* ======= Feature styles: components, reveals, brand intro, case studies ======= */
 @layer components {
-  .shell {
-    width: 100%;
-    max-width: 1320px;
-    margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4.5vw, 4rem);
-  }
   .t-display {
     font-weight: 700;
     font-size: clamp(2.5rem, 4.4vw, 4.4rem);
     line-height: 1.05;
     letter-spacing: -0.04em;
-    text-wrap: balance;
-    color: var(--color-navy);
-  }
-  .t-h2 {
-    font-weight: 700;
-    font-size: clamp(2rem, 3.5vw, 3.25rem);
-    line-height: 1.08;
-    letter-spacing: -0.034em;
     text-wrap: balance;
     color: var(--color-navy);
   }
@@ -115,26 +186,8 @@
     font-size: 0.9375rem;
     line-height: 1.55;
   }
-  .t-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-detail);
-  }
-  .t-eyebrow::before {
-    content: '';
-    flex: none;
-    width: 1.75rem;
-    height: 1px;
-    background: currentColor;
-    transform: translateZ(0); /* own layer: the hairline always rasterises crisply */
-  }
 
-  /* ---------- Buttons: simple fills. Outline fills on hover, filled darkens; label rolls ---------- */
+  /* ======= Buttons: simple fills. Outline fills on hover, filled darkens; label rolls ======= */
   .btn-primary,
   .btn-outline,
   .btn-light,
@@ -219,7 +272,7 @@
     clip-path: inset(-3rem -3rem -3rem -3rem round 0);
   }
 
-  /* ---------- Scroll reveal ---------- */
+  /* ======= Scroll reveal ======= */
   .reveal {
     opacity: 0;
     transform: translate3d(0, 24px, 0);
@@ -242,7 +295,7 @@
     transform: none;
   }
 
-  /* ---------- Masked word-by-word headline reveal ---------- */
+  /* ======= Masked word-by-word headline reveal ======= */
   .split-word {
     display: inline-block;
     transform: translate3d(0, 108%, 0);
@@ -283,7 +336,7 @@
     transform: none;
   }
 
-  /* ---------- Signature name: a lighter shade fills to full navy from left to right on hover ---------- */
+  /* ======= Signature name: a lighter shade fills to full navy from left to right on hover ======= */
   .name-fill {
     background-image: linear-gradient(90deg, var(--color-navy) 0 50%, rgb(22 34 56 / 0.38) 50% 100%);
     background-size: 200.5% 100%;
@@ -304,7 +357,7 @@
     }
   }
 
-  /* ---------- Device showcases: the phone rises in after the laptop or display settles ---------- */
+  /* ======= Device showcases: the phone rises in after the laptop or display settles ======= */
   .device-phone {
     opacity: 0;
     transform: translate3d(0, 2.5rem, 0) rotate(1.5deg);
@@ -320,7 +373,7 @@
   .curve-tip {
     transition: opacity 0.3s ease-out;
   }
-  /* ---------- Brand intro: the mark writes itself, then flies into the navbar ---------- */
+  /* ======= Brand intro: the mark writes itself, then flies into the navbar ======= */
   .brand-intro {
     display: none;
   }
@@ -405,7 +458,7 @@
     animation: am-dot 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) 1.93s forwards;
   }
 
-  /* ---------- Case studies ---------- */
+  /* ======= Case studies ======= */
   .cs-eyebrow {
     display: flex;
     align-items: center;
@@ -422,6 +475,74 @@
     height: 1px;
     background: currentColor;
   }
+  /* chapter numbers: every chapter's main eyebrow is numbered in story order */
+  .cs-article {
+    counter-reset: chapter;
+  }
+  .cs-chapter {
+    counter-increment: chapter;
+  }
+  .cs-chapter-eyebrow::before {
+    content: counter(chapter, decimal-leading-zero);
+    width: auto;
+    height: auto;
+    padding-right: 0.75rem;
+    border-right: 1px solid currentColor;
+    background: none;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  /* chapter rail (wide screens): compact dots whose labels slide out on hover or focus */
+  .cs-rail {
+    position: fixed;
+    top: 50%;
+    left: 1rem;
+    z-index: 40;
+    display: none;
+    padding: 0.75rem 0.25rem;
+    border-radius: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(-0.5rem, -50%, 0);
+    transition:
+      opacity 0.4s ease,
+      transform 0.5s var(--ease-expo),
+      background-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  @media (min-width: 1280px) {
+    .cs-rail {
+      display: block;
+    }
+  }
+  .cs-rail[data-shown='true'] {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, -50%, 0);
+  }
+  .cs-rail:hover,
+  .cs-rail:focus-within {
+    background: rgb(255 255 255 / 0.94);
+    box-shadow:
+      0 0 0 1px rgb(22 34 56 / 0.06),
+      0 18px 40px -20px rgb(22 34 56 / 0.35);
+  }
+  .cs-rail-label {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    transition:
+      max-width 0.45s var(--ease-expo),
+      opacity 0.3s ease,
+      color 0.3s ease;
+  }
+  .cs-rail:hover .cs-rail-label,
+  .cs-rail:focus-within .cs-rail-label {
+    max-width: 10rem;
+    opacity: 1;
+  }
+
   /* hero photograph settles from a slow push-in */
   .cs-hero-image {
     animation: cs-settle 2.4s var(--ease-expo) both;
@@ -485,6 +606,42 @@
   .is-tracking .cs-seg {
     transform: scaleX(1);
   }
+  .cs-node {
+    border-color: rgb(255 255 255 / 0.25);
+    background: transparent;
+    transition:
+      background-color 0.45s ease,
+      border-color 0.45s ease;
+    transition-delay: var(--seg-delay, 0ms);
+  }
+  .cs-node svg {
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+      opacity 0.3s ease,
+      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: inherit;
+  }
+  .is-tracking .cs-node {
+    border-color: var(--cs-soft);
+    background: var(--cs-soft);
+  }
+  .is-tracking .cs-node svg {
+    opacity: 1;
+    transform: none;
+  }
+  .cs-live {
+    opacity: 0;
+    transform: translateX(-4px);
+    transition:
+      opacity 0.4s ease,
+      transform 0.6s var(--ease-expo);
+    transition-delay: calc(var(--seg-delay, 0ms) + 200ms);
+  }
+  .is-tracking .cs-live {
+    opacity: 1;
+    transform: none;
+  }
   /* data packets travel down the connectors on small screens, across them on large ones */
   .cs-packet {
     top: 0;
@@ -515,7 +672,7 @@
     touch-action: pan-y;
   }
 
-  /* ---------- Hero entrance + gentle float ---------- */
+  /* ======= Hero entrance + gentle float ======= */
   .rise {
     animation: rise 0.9s var(--ease-expo) both;
   }
@@ -531,7 +688,7 @@
     animation-play-state: paused;
   }
 
-  /* ---------- Process curve: offset is written from the scroll position, so no transition ---------- */
+  /* ======= Process curve: offset is written from the scroll position, so no transition ======= */
   .curve-draw {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
@@ -563,6 +720,7 @@
   }
 }
 
+/* ======= Keyframes ======= */
 @keyframes arc-breathe {
   0%,
   100% {
@@ -698,39 +856,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-  }
-  .reveal.reveal-mask {
-    clip-path: none !important;
-  }
-  .float-a {
-    animation: none !important;
-  }
-  .split-word {
-    transform: none !important;
-  }
-  .device-phone,
-  .line-word,
-  .cs-scope-bar,
-  .cs-seg {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}
 
 /* unlayered so it wins over the header's colour utilities */
 /* over a dark case-study hero, the transparent desktop header switches to light ink */
@@ -747,5 +872,74 @@
   body:has(.cs-hero-dark) header[data-top='true'] .header-cta {
     background: #fff;
     color: var(--color-navy);
+  }
+}
+
+/* ======= Utilities: shared layout and type patterns ======= */
+@utility wrapper {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
+}
+@utility section-padding {
+  padding-block: 6rem;
+  @media (min-width: 768px) {
+    padding-block: 8rem;
+  }
+}
+@utility section-title {
+  font-weight: 700;
+  font-size: clamp(2rem, 3.5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.034em;
+  text-wrap: balance;
+  color: var(--color-navy);
+}
+@utility card-title {
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--color-navy);
+}
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-detail);
+  &::before {
+    content: '';
+    flex: none;
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    transform: translateZ(0); /* own layer: the hairline always rasterises crisply */
+  }
+}
+@utility eyebrow-sm {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+@utility meta-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+@utility card-lift {
+  transition:
+    translate 0.5s var(--ease-expo),
+    box-shadow 0.5s var(--ease-expo);
+  &:hover {
+    translate: 0 -4px;
+    box-shadow: 0 26px 50px -28px rgb(22 34 56 / 0.45);
   }
 }

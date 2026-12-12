@@ -1,6 +1,6 @@
 # Asad Masood — portfolio
 
-Next.js (App Router) + TypeScript + Tailwind CSS v4 portfolio running inside Figma Make, exported as a fully static site.
+Next.js (App Router) + TypeScript + Tailwind CSS portfolio running inside Figma Make, exported as a fully static site.
 
 ## Development Server
 
@@ -19,11 +19,12 @@ A Next.js development server (`next dev`, started by `.figma/make/dev`) is **alr
 
 Start with task-relevant files below. Only follow imports or inspect other files when required, when a documented path is missing, or when the repository contradicts this guide.
 
-- `src/app/` — routes: `layout.tsx` (metadata, header/footer shell, structured data), `page.tsx` (home), `work/[slug]/page.tsx` (case studies via `generateStaticParams`), `not-found.tsx`, plus generated `manifest.ts`, `robots.ts`, `sitemap.ts`; global styles in `globals.css`
-- `src/components/sections/` — one file per page section (hero, work showcase, process, about, experience, FAQ, contact, resume). Case studies are composed in `case-study.tsx` from `case-*.tsx` sections, themed per project through CSS variables (`--cs-accent`, `--cs-soft`, `--cs-tint`, `--cs-deep`) from `project.identity` in `src/data/projects.ts`; each story mode has its own interactive centrepiece (`case-journey`, `case-lifecycle`, `case-migration`)
-- `src/components/layout/` — shared structure: site header, mobile menu, footer, skip link, smooth-scroll provider, service-worker registration
+- `src/app/` — `layout.tsx` (document, metadata, intro boot script, structured data), `not-found.tsx` (outside the route group, carries its own logo link), generated `manifest.ts`, `robots.ts`, `sitemap.ts`, and `globals.css`
+- `src/app/(site)/` — mandatory route group: `layout.tsx` is the site shell (header, brand intro, main, footer); `page.tsx` (home), `work/[slug]/page.tsx` (case studies via `generateStaticParams`), `resume/page.tsx` (noindex, linked from View Resume). New pages always go inside this group
+- `src/components/sections/` — one file per page section (hero, work showcase, process, about, experience, FAQ, resume). Case studies are composed in `case-study.tsx` from `case-*.tsx` sections (each marked with `data-chapter` for the numbered chapters and the `case-chapters` rail), themed per project through CSS variables (`--cs-accent`, `--cs-soft`, `--cs-tint`, `--cs-deep`) from `project.identity` in `src/data/projects.ts`; each story mode has its own interactive centrepiece (`case-journey`, `case-lifecycle`, `case-migration`)
+- `src/components/layout/` — shared structure: site header, brand intro, mobile menu, footer, skip link, smooth-scroll provider, service-worker registration (offline caching is switched off while testing: `src/lib/caching.ts` and `ENABLED` in `public/sw.js`)
 - `src/components/visuals/` — illustrative device mockups: `laptop-frame`, `desktop-frame`, `phone-frame`, `scaled-screen` (renders a screen at its design size and scales it to the frame), `device-showcase`, and `screens/` (code-built interface recreations per project, registered in `screens/index.ts`). Client work is under NDA, so these use invented placeholder data that lives with the visuals and are labelled as recreations, never screenshots
-- `src/components/ui/` — reusable primitives: `ButtonLink`, `RollLabel`, `ArrowRoll`, `Reveal`, `SplitText`, `SectionHeading`, `ScrollHighlight`, `LiveClock`, `CopyEmailButton`, `icons/`
+- `src/components/ui/` — reusable primitives: `ButtonLink`, `RollLabel`, `ArrowRoll`, `Reveal`, `SplitText`, `LineReveal`, `SectionHeading`, `ScrollHighlight`, `LiveClock`, `CopyEmailButton`, `icons/`
 - `src/data/` — all content and configuration (site/contact, navigation, projects, process, career, FAQs, section copy). Components read from here; do not hardcode content in components
 - `src/hooks/` — reusable hooks (`useScrollFrame`, `useInViewOnce`, `useScrollLight`, `useLocalTime`, `usePrefersReducedMotion`, `useSectionNavigation`)
 - `src/lib/` — integrations and utilities: Lenis smooth scrolling, shared scroll ticker, fonts, SEO/structured data, routes, Make site settings, `cn`
@@ -40,7 +41,9 @@ Start with task-relevant files below. Only follow imports or inspect other files
 
 ## Styling
 
-Tailwind CSS v4 runs through `@tailwindcss/postcss` (`postcss.config.mjs`). `src/app/globals.css` imports Tailwind with `@import 'tailwindcss';` and defines the design tokens in `@theme`. Use Tailwind utility classes directly in JSX and put global CSS or theme customization in `globals.css`. No Tailwind config file is needed.
+Tailwind CSS runs through `@tailwindcss/postcss` (`postcss.config.mjs`). `src/app/globals.css` imports Tailwind with `@import 'tailwindcss';` and defines the design tokens in `@theme`. Use Tailwind utility classes directly in JSX and put global CSS or theme customization in `globals.css`. No Tailwind config file is needed.
+
+`globals.css` keeps a fixed order: imports (`tailwindcss`, `tw-animate-css`), `@theme inline` tokens (palette plus the semantic set: background, foreground, brand, primary, secondary, muted-foreground, accent, card, popover, destructive, border, input, ring), `@layer base` (element defaults and the reduced-motion block), feature styles, then `@utility` classes: `wrapper` (page width and gutters), `section-padding`, `section-title`, `card-title`, `eyebrow`, `eyebrow-sm`, `meta-label`, `card-lift`. Section comments use `/* ======= Explanation ======= */`. Use tokens and utilities instead of hardcoded colours or repeated class strings, and do not add new global CSS files.
 
 Satoshi is self-hosted with `next/font/local` (`src/lib/fonts.ts`) and exposed to Tailwind as `--font-sans`.
 

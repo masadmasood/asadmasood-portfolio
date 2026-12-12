@@ -31,10 +31,10 @@ export default function CaseHotspots({ project }: { project: Project }) {
   }
 
   return (
-    <section aria-labelledby="highlights-title" className="bg-canvas py-24 md:py-32">
-      <div className="shell">
+    <section aria-labelledby="highlights-title" id="interface" data-chapter="Interface" className="cs-chapter bg-canvas section-padding">
+      <div className="wrapper">
         <div className="max-w-[40rem]">
-          <p className="cs-eyebrow">Interface Highlights</p>
+          <p className="cs-eyebrow cs-chapter-eyebrow">Interface Highlights</p>
           <h2 id="highlights-title" className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em] text-navy">
             Details That Do the Work
           </h2>

@@ -85,13 +85,13 @@ export default function Experience() {
 
   return (
     <section id="experience" aria-labelledby="experience-title" className="relative z-10 bg-canvas py-24 md:py-36">
-      <div className="shell grid gap-12 md:grid-cols-12 md:gap-0">
+      <div className="wrapper grid gap-12 md:grid-cols-12 md:gap-0">
         <div className="md:col-span-5 md:pr-10">
           <div className="md:sticky md:top-28">
             <Reveal>
-              <p className="t-eyebrow">{copy.eyebrow}</p>
+              <p className="eyebrow">{copy.eyebrow}</p>
             </Reveal>
-            <SplitText id="experience-title" text={copy.title} className="t-h2 mt-4" />
+            <SplitText id="experience-title" text={copy.title} className="section-title mt-4" />
             <Reveal delay={160}>
               {/* the intro changes with the tab, crossfading in place */}
               <div className="mt-5 grid max-w-[24rem]">

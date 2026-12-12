@@ -6,10 +6,10 @@ import Reveal from '@/components/ui/reveal'
 export default function CaseOverview({ project }: { project: Project }) {
   const { caseStudy } = project
   return (
-    <section aria-label="Overview" className="bg-canvas py-24 md:py-32">
-      <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-10">
+    <section aria-label="Overview" id="overview" data-chapter="Overview" className="cs-chapter bg-canvas section-padding">
+      <div className="wrapper grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <p className="cs-eyebrow">Overview</p>
+          <p className="cs-eyebrow cs-chapter-eyebrow">Overview</p>
           <LineReveal
             as="p"
             text={caseStudy.overview}
@@ -29,7 +29,7 @@ export default function CaseOverview({ project }: { project: Project }) {
         </div>
       </div>
 
-      <div className="shell mt-20 md:mt-24">
+      <div className="wrapper mt-20 md:mt-24">
         <p className="cs-eyebrow">What I Delivered</p>
         <ol className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {caseStudy.scope.map((item, index) => (

@@ -6,11 +6,11 @@ import Reveal from '@/components/ui/reveal'
 export default function CaseChallenges({ project }: { project: Project }) {
   const { challenges, solution } = project.caseStudy
   return (
-    <section aria-labelledby="challenges-title" className="bg-canvas py-24 md:py-32">
-      <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-10">
+    <section aria-labelledby="challenges-title" id="challenges" data-chapter="Challenges" className="cs-chapter bg-canvas section-padding">
+      <div className="wrapper grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <p className="cs-eyebrow">Challenges</p>
+            <p className="cs-eyebrow cs-chapter-eyebrow">Challenges</p>
             <h2
               id="challenges-title"
               className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em] text-navy"
@@ -34,7 +34,7 @@ export default function CaseChallenges({ project }: { project: Project }) {
           ))}
         </ol>
       </div>
-      <div className="shell mt-16">
+      <div className="wrapper mt-16">
         <Reveal variant="soft">
           <div className="relative overflow-hidden rounded-[2rem] bg-[var(--cs-accent)] px-7 py-12 text-white md:px-14 md:py-16">
             <div aria-hidden className="cs-grid-bg absolute inset-0 opacity-[0.08]" />

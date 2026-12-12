@@ -18,7 +18,7 @@ export default function ProjectScene({ project, imageLeft }: Props) {
   const builtFor = project.isOwnProduct ? 'My own product' : `Built for ${project.client}`
 
   return (
-    <div className="shell relative grid items-center gap-10 lg:grid-cols-12 lg:gap-6">
+    <div className="wrapper relative grid items-center gap-10 lg:grid-cols-12 lg:gap-6">
       <div className={cn('relative isolate z-10 lg:col-span-7', imageLeft ? 'lg:order-2 lg:pl-6' : 'lg:pr-2')}>
         {/* oversized index behind the copy */}
         <span

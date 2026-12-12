@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
 import { routes } from '@/lib/routes'
+import Image from 'next/image'
+import Link from 'next/link'
+import { images, site } from '@/data/site'
 import ButtonLink from '@/components/ui/button-link'
 
 export const metadata: Metadata = {
@@ -9,9 +12,16 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section aria-labelledby="not-found-title" className="flex min-h-[80vh] items-center bg-canvas pb-24 pt-36 ">
-      <div className="shell">
-        <p className="t-eyebrow">Error 404</p>
+    // outside the (site) group, so it carries its own way home instead of the site wrapper
+    <main className="flex min-h-svh flex-col bg-canvas">
+      <div className="wrapper pt-6">
+        <Link href={routes.home} aria-label={`${site.name}, home`} className="inline-flex py-2">
+          <Image src={images.logo.src} alt="" width={images.logo.width} height={images.logo.height} className="h-9 w-auto md:h-10" />
+        </Link>
+      </div>
+      <section aria-labelledby="not-found-title" className="flex flex-1 items-center pb-24 pt-16">
+      <div className="wrapper">
+        <p className="eyebrow">Error 404</p>
         <h1 id="not-found-title" className="t-display mt-6 max-w-[14ch]">
           This page doesn&apos;t exist.
         </h1>
@@ -27,6 +37,7 @@ export default function NotFound() {
           </ButtonLink>
         </div>
       </div>
-    </section>
+      </section>
+    </main>
   )
 }

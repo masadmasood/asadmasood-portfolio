@@ -54,7 +54,7 @@ export default function CaseHero({ project }: { project: Project }) {
               : `linear-gradient(90deg, ${identity.palette.deep} 0%, ${identity.palette.deep}e6 38%, ${identity.palette.deep}59 100%), linear-gradient(180deg, transparent 55%, ${identity.palette.deep} 100%)`,
           }}
         />
-        <div className="shell">
+        <div className="wrapper">
           <Link
             href={routes.section('work')}
             className={cn(
@@ -120,7 +120,7 @@ export default function CaseHero({ project }: { project: Project }) {
 
       {screens && (
         <div className="relative z-10 -mt-[clamp(8rem,22vw,21rem)]" style={{ '--cs-accent': identity.palette.accent } as CSSProperties}>
-          <div className="shell">
+          <div className="wrapper">
             <ScrollParallax speed={-0.06} className="relative mx-auto max-w-[66rem] pb-[5%]">
               <DesktopFrame className="cs-device-rise mx-auto w-[84%]">
                 <ScaledScreen {...SCREEN_SIZE.desktop} label={project.visuals.desktop}>

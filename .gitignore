@@ -21,3 +21,6 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# Agent working files (backups, temp, cache, testing notes) stay local
+/.agent-work/

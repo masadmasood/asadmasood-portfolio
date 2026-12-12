@@ -38,6 +38,14 @@ export default function VccsJourneyScreen({ step }: { step: number }) {
               </div>
             ))}
           </div>
+          <div className="mt-7 space-y-3">
+            {['Answer short questions about you', 'See degrees ranked by fit', 'Talk it through with a counsellor'].map((text, index) => (
+              <div key={text} className="flex items-center gap-3">
+                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#f1f5f9] text-[12px] font-bold">{index + 1}</span>
+                <span className="text-[14px] text-[#334155]">{text}</span>
+              </div>
+            ))}
+          </div>
           <span className="mb-10 mt-auto rounded-xl bg-[#1e293b] py-4 text-center text-[15px] font-semibold text-white">
             Start free assessment
           </span>
