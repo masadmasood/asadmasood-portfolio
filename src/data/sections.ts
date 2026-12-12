@@ -43,14 +43,7 @@ export const sectionCopy = {
   contact: {
     eyebrow: 'Get in Touch',
     title: "Tell Me About What You're Building.",
-    lead: 'Share a few details and I will reply personally. Prefer a quicker channel? Every option below reaches me directly.',
-    formTitle: 'Send a Message',
-    formNote: 'Sending opens your email app with everything filled in, so nothing is stored on this site.',
-    topics: ['New Product', 'Freelance Project', 'Contract Role', 'Full-Time Role', 'Something Else'],
-    success: {
-      title: 'Your email is ready to send.',
-      body: 'Your email app should have opened with the message filled in. If it did not, email me directly or send the same note on WhatsApp.',
-    },
+    lead: 'Email, call or message me directly. I reply to every note personally.',
   },
   caseStudy: {
     disclaimer:

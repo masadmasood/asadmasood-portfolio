@@ -1,7 +1,7 @@
 'use client'
 
 import type { MouseEvent, ReactNode } from 'react'
-import { ArrowRight, BriefcaseBusiness, FileUser, House, LayoutGrid, Route, UserRound, type LucideIcon } from 'lucide-react'
+import { ArrowRight, FileUser } from 'lucide-react'
 import type { SectionId } from '@/types/content'
 import { mainNavigation } from '@/data/navigation'
 import { contact, site } from '@/data/site'
@@ -13,14 +13,6 @@ import ButtonLink from '@/components/ui/button-link'
 import LiveClock from '@/components/ui/live-clock'
 
 const EASE = 'ease-[cubic-bezier(0.19,1,0.22,1)]'
-
-const SECTION_ICONS: Partial<Record<SectionId, LucideIcon>> = {
-  top: House,
-  work: LayoutGrid,
-  process: Route,
-  about: UserRound,
-  experience: BriefcaseBusiness,
-}
 
 const MENU_LINKS: Array<{ label: string; href: string; icon: ReactNode }> = [
   { label: 'LinkedIn', href: contact.linkedin, icon: <LinkedInIcon size={17} /> },
@@ -63,7 +55,6 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
         {mainNavigation.map((link, index) => {
           const active = activeId === link.id
           const { className, style } = enter(80 + index * 50)
-          const Icon = SECTION_ICONS[link.id]
           return (
             <li key={link.id} className={className} style={style}>
               <a
@@ -82,17 +73,6 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
                   )}
                 />
                 <span className="relative w-6 text-[0.75rem] font-bold tabular-nums text-muted">{String(index + 1).padStart(2, '0')}</span>
-                <span
-                  aria-hidden
-                  className={cn(
-                    'relative grid size-10 shrink-0 place-items-center rounded-xl transition-[background-color,color,box-shadow,scale] duration-300 ease-out group-active:scale-[0.94]',
-                    active
-                      ? 'glass-gloss bg-navy text-white shadow-[0_8px_18px_-10px_rgb(22_34_56/0.7)]'
-                      : 'glass-chip bg-surface text-navy shadow-[0_0_0_1px_rgb(22_34_56/0.08)] group-hover:bg-navy group-hover:text-white group-hover:shadow-[0_8px_18px_-10px_rgb(22_34_56/0.7)]',
-                  )}
-                >
-                  {Icon && <Icon size={18} strokeWidth={1.8} />}
-                </span>
                 <span className="relative text-[2rem] font-bold leading-tight tracking-[-0.035em] text-navy">{link.label}</span>
                 {/* trailing marker: gold dot for the current section, arrow nudging in on hover */}
                 <span aria-hidden className="relative ml-auto grid size-6 place-items-center">

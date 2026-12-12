@@ -54,7 +54,7 @@ export const viewport: Viewport = {
 
 // Without JavaScript, show everything that would otherwise animate in.
 const NO_SCRIPT_CSS =
-  '.reveal{opacity:1!important;transform:none!important;clip-path:none!important}.split-word{transform:none!important}.device-phone{opacity:1!important;transform:none!important}.rise{animation:none!important}'
+  '.reveal{opacity:1!important;transform:none!important;clip-path:none!important}.split-word{transform:none!important}.device-phone,.line-word{opacity:1!important;transform:none!important}.rise{animation:none!important}'
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -62,6 +62,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang={siteConfig.language} className={satoshi.variable} suppressHydrationWarning>
       <head>
         {/* applies a saved theme and decides whether the brand intro plays, before first paint */}
+        {/* the intro writes this logo from first paint, so fetch it before anything else */}
+        <link rel="preload" as="image" href={images.logo.src} />
         <script dangerouslySetInnerHTML={{ __html: `${THEME_BOOT_SCRIPT};${INTRO_BOOT_SCRIPT}` }} />
       </head>
       <body>

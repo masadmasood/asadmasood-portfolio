@@ -1,13 +1,11 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 import { useRef, type MouseEvent } from 'react'
 import type { SectionId } from '@/types/content'
-import { footerNavigation } from '@/data/navigation'
-import { projects } from '@/data/projects'
 import { sectionCopy } from '@/data/sections'
-import { images, site, socialLinks } from '@/data/site'
+import { contact, images, site, socialLinks } from '@/data/site'
 import { useScrollFrame } from '@/hooks/use-scroll-frame'
 import { useSectionNavigation } from '@/hooks/use-section-navigation'
 import { routes } from '@/lib/routes'
@@ -22,7 +20,7 @@ const LABEL = 'text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-white/
 const LINK =
   'group -my-2 inline-flex items-center gap-1.5 py-2 text-[0.875rem] font-medium leading-snug text-white/80 transition-[color,opacity] duration-300 hover:text-white active:opacity-60 sm:text-[0.9375rem]'
 // social links: a fine underline draws in from the left on hover
-const SOCIAL_LINK = `${LINK} relative after:absolute after:bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-white/50 after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.19,1,0.22,1)] hover:after:scale-x-100`
+const SOCIAL_LINK = `${LINK} text-base sm:text-[1.0625rem]`
 
 /**
  * On large screens the footer sits underneath the page and is revealed as the content
@@ -90,54 +88,32 @@ export default function SiteFooter() {
             />
 
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <ButtonLink href={routes.section('contact')} onClick={(event) => goTo(event, 'contact')} variant="light">
+              <ButtonLink href={`mailto:${contact.email}`} variant="light">
                 Let&apos;s Connect
               </ButtonLink>
               <CopyEmailButton />
             </div>
           </div>
 
-          {/* three link columns stay together on every screen size */}
-          <div className="grid grid-cols-3 gap-x-6 sm:gap-x-10 lg:col-span-5 lg:self-end lg:pb-2">
-            <nav aria-label="Navigate">
-              <p className={LABEL}>Navigate</p>
-              <ul className="mt-5 space-y-3">
-                {footerNavigation.map((link) => (
-                  <li key={link.id}>
-                    <a href={routes.section(link.id)} onClick={(event) => goTo(event, link.id)} className={LINK}>
-                      <RollLabel>{link.label}</RollLabel>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <nav aria-label="Case studies">
-              <p className={LABEL}>Case Studies</p>
-              <ul className="mt-5 space-y-3">
-                {projects.map((project) => (
-                  <li key={project.slug}>
-                    <Link href={routes.project(project.slug)} className={LINK}>
-                      <RollLabel>{project.name}</RollLabel>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <nav aria-label="Connect">
-              <p className={LABEL}>Connect</p>
-              <ul className="mt-5 space-y-3">
-                {socialLinks.map((link) => (
-                  <li key={link.label}>
-                    <a href={link.href} target="_blank" rel="noreferrer" className={SOCIAL_LINK}>
-                      <RollLabel>{link.label}</RollLabel>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
+          {/* social links only: an up-right arrow slides in beside each on hover */}
+          <nav aria-label="Connect" className="lg:col-span-5 lg:justify-self-end lg:self-end lg:pb-2">
+            <p className={LABEL}>Connect</p>
+            <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3 lg:flex-col">
+              {socialLinks.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} target="_blank" rel="noreferrer" className={SOCIAL_LINK}>
+                    <RollLabel>{link.label}</RollLabel>
+                    <ArrowUpRight
+                      size={15}
+                      strokeWidth={2}
+                      aria-hidden
+                      className="-translate-x-1 translate-y-1 opacity-0 transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         <div className="mt-20 flex flex-col items-start gap-3 border-t border-white/10 py-7 text-[0.8125rem] text-white/65 sm:flex-row sm:items-center sm:justify-between md:mt-24 md:text-[0.875rem]">

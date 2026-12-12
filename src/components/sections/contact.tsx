@@ -1,13 +1,11 @@
 import type { ReactNode } from 'react'
 import { Mail, Phone } from 'lucide-react'
-import { contact, site } from '@/data/site'
+import { contact } from '@/data/site'
 import { sectionCopy } from '@/data/sections'
 import ArrowRoll from '@/components/ui/arrow-roll'
-import LiveClock from '@/components/ui/live-clock'
 import Reveal from '@/components/ui/reveal'
 import SectionHeading from '@/components/ui/section-heading'
 import WhatsAppIcon from '@/components/ui/icons/whatsapp-icon'
-import ContactForm from './contact-form'
 
 type Method = { label: string; value: string; href: string; icon: ReactNode; external?: boolean }
 
@@ -35,8 +33,10 @@ export default function Contact() {
             lead={copy.lead}
             leadClassName="max-w-[30rem]"
           />
-          <Reveal delay={200}>
-            <ul className="mt-10 divide-y divide-line border-y border-line">
+        </div>
+        <div className="lg:col-span-6 lg:col-start-7 lg:self-end">
+          <Reveal delay={160}>
+            <ul className="divide-y divide-line border-y border-line">
               {METHODS.map(({ label, value, href, icon, external }) => (
                 <li key={label}>
                   <a
@@ -62,27 +62,7 @@ export default function Contact() {
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={160}>
-            <div className="glass-panel mt-8 flex items-center gap-4 rounded-[1.25rem] bg-stone/70 px-5 py-4">
-              <span aria-hidden className="relative flex size-2.5 shrink-0">
-                <span className="absolute inset-0 animate-ping rounded-full bg-[#2f9e62]/50" />
-                <span className="relative size-2.5 rounded-full bg-[#2f9e62]" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="text-[0.9375rem] font-bold text-navy">{site.availability}</p>
-                <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[0.8125rem] text-slate">
-                  {site.location.city}, {site.location.country} ·
-                  <span className="font-medium tabular-nums text-navy">
-                    <LiveClock /> {site.location.timeZoneLabel}
-                  </span>
-                </p>
-              </div>
-            </div>
-          </Reveal>
         </div>
-        <Reveal variant="soft" delay={120} className="lg:col-span-7">
-          <ContactForm />
-        </Reveal>
       </div>
     </section>
   )

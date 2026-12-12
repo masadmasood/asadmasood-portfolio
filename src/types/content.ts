@@ -97,6 +97,4 @@ export type EducationItem = {
 export type Faq = {
   question: string
   answer: string
-  /** Optional in-page link shown under the answer. */
-  cta?: { label: string; href: string }
 }

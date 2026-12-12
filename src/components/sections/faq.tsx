@@ -1,8 +1,7 @@
 import { faqs } from '@/data/faqs'
 import { sectionCopy } from '@/data/sections'
 import { cn } from '@/lib/cn'
-import ArrowRoll from '@/components/ui/arrow-roll'
-import Reveal from '@/components/ui/reveal'
+import LineReveal from '@/components/ui/line-reveal'
 import SectionHeading from '@/components/ui/section-heading'
 
 const copy = sectionCopy.faq
@@ -36,7 +35,7 @@ export default function Faq() {
 
         <dl className="md:col-span-7">
           {faqs.map((faq, index) => (
-            <Reveal key={faq.question}>
+            <div key={faq.question}>
               <div
                 className={cn(
                   'group relative grid grid-cols-[2.75rem_1fr] py-6 md:grid-cols-[3.5rem_1fr] md:py-7',
@@ -45,30 +44,29 @@ export default function Faq() {
                 )}
               >
                 <span aria-hidden className="pt-1.5 md:pt-2">
-                  <span className="block text-[0.875rem] font-bold tabular-nums text-detail">{String(index + 1).padStart(2, '0')}</span>
+                  <LineReveal
+                    as="span"
+                    text={String(index + 1).padStart(2, '0')}
+                    className="block text-[0.875rem] font-bold tabular-nums text-detail"
+                  />
                   <span className="mt-1.5 block h-[2px] w-5 origin-left scale-x-0 rounded-full bg-detail transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-x-100" />
                 </span>
                 <div>
-                  <dt className="text-[1.375rem] font-bold leading-snug tracking-[-0.024em] text-navy transition-colors duration-300 group-hover:text-detail md:text-[1.5rem]">
-                    {faq.question}
-                  </dt>
-                  <dd className="t-lead mt-2 max-w-[34rem] text-slate transition-colors duration-300 group-hover:text-ink">
-                    {faq.answer}
-                    {faq.cta && (
-                      <a
-                        href={faq.cta.href}
-                        className="group/cta mt-4 flex w-fit items-center gap-2 rounded-full py-1 text-[1rem] font-bold text-detail transition-colors duration-300 hover:text-navy"
-                      >
-                        <span className="underline decoration-detail/40 underline-offset-[5px] transition-[text-decoration-color] duration-300 group-hover/cta:decoration-navy">
-                          {faq.cta.label}
-                        </span>
-                        <ArrowRoll direction="right" size={16} strokeWidth={2} />
-                      </a>
-                    )}
-                  </dd>
+                  <LineReveal
+                    as="dt"
+                    text={faq.question}
+                    className="text-[1.375rem] font-bold leading-snug tracking-[-0.024em] text-navy transition-colors duration-300 group-hover:text-detail md:text-[1.5rem]"
+                  />
+                  <LineReveal
+                    as="dd"
+                    text={faq.answer}
+                    delay={140}
+                    stagger={80}
+                    className="t-lead mt-2 max-w-[34rem] text-slate transition-colors duration-300 group-hover:text-ink"
+                  />
                 </div>
               </div>
-            </Reveal>
+            </div>
           ))}
         </dl>
       </div>
