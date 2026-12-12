@@ -31,10 +31,10 @@ export default function Hero() {
   })
 
   return (
-    <section id="top" ref={sectionRef} aria-labelledby="hero-title" className="glass-clear relative overflow-hidden bg-canvas">
+    <section id="top" ref={sectionRef} aria-labelledby="hero-title" className="relative overflow-hidden bg-canvas">
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-[12%] top-[4%] size-[50rem] rounded-full bg-[radial-gradient(closest-side,#ece8e0,transparent)] glass-hide" />
-        <div className="absolute -left-[18%] bottom-[-30%] size-[40rem] rounded-full bg-[radial-gradient(closest-side,#f2efe9,transparent)] glass-hide" />
+        <div className="absolute -right-[12%] top-[4%] size-[50rem] rounded-full bg-[radial-gradient(closest-side,#ece8e0,transparent)] " />
+        <div className="absolute -left-[18%] bottom-[-30%] size-[40rem] rounded-full bg-[radial-gradient(closest-side,#f2efe9,transparent)] " />
       </div>
 
       <div className="shell relative grid items-center gap-y-10 pt-28 md:pt-32 lg:min-h-[48rem] lg:grid-cols-12 lg:gap-x-6">

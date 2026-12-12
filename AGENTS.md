@@ -42,8 +42,6 @@ Start with task-relevant files below. Only follow imports or inspect other files
 
 Tailwind CSS v4 runs through `@tailwindcss/postcss` (`postcss.config.mjs`). `src/app/globals.css` imports Tailwind with `@import 'tailwindcss';` and defines the design tokens in `@theme`. Use Tailwind utility classes directly in JSX and put global CSS or theme customization in `globals.css`. No Tailwind config file is needed.
 
-Two design themes share the same markup. Classic is the default. The glass theme (`<html data-theme="glass">`, toggled by `ThemeToggle`, saved in localStorage and applied by a boot script in `layout.tsx` before first paint) re-tints the colour tokens and styles a few hook classes at the end of `globals.css`: `glass-clear` (full-width sections), `glass-panel` / `glass-fill` / `glass-frame` (frosted cards), `glass-chip` (small tiles and chips), `glass-field` (inputs), `glass-smoke` (navy panels), `glass-gloss` (navy buttons and pills), `glass-bar` / `glass-overlay` (navigation), `glass-sheet` (stacked project sheets) and `glass-footer`. When adding a surface, use colour tokens rather than hex values and add the matching hook so it works in both themes.
-
 Satoshi is self-hosted with `next/font/local` (`src/lib/fonts.ts`) and exposed to Tailwind as `--font-sans`.
 
 Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascade layer overrides every layer regardless of specificity. Put global element styles, such as resets and defaults for `body`, headings, `button`, or `input`, inside `@layer base { ... }` so utility classes on those elements still apply. Tailwind's Preflight already applies `box-sizing: border-box`, removes default margins, and sets `font: inherit` on form controls, so do not repeat those rules.

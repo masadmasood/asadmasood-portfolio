@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section aria-labelledby="not-found-title" className="flex min-h-[80vh] items-center bg-canvas pb-24 pt-36 glass-clear">
+    <section aria-labelledby="not-found-title" className="flex min-h-[80vh] items-center bg-canvas pb-24 pt-36 ">
       <div className="shell">
         <p className="t-eyebrow">Error 404</p>
         <h1 id="not-found-title" className="t-display mt-6 max-w-[14ch]">

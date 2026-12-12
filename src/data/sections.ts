@@ -40,11 +40,6 @@ export const sectionCopy = {
     lead: 'The things founders and teams usually ask first. Anything else,',
     leadLink: 'just ask',
   },
-  contact: {
-    eyebrow: 'Get in Touch',
-    title: "Tell Me About What You're Building.",
-    lead: 'Email, call or message me directly. I reply to every note personally.',
-  },
   caseStudy: {
     disclaimer:
       'Illustrative recreations with placeholder data. Real interfaces, client data and source code remain confidential, so nothing here is an actual product screenshot.',

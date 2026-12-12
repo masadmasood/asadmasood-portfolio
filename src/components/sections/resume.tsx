@@ -27,7 +27,7 @@ export default function Resume() {
   const { labels } = resume
 
   return (
-    <div className="glass-clear bg-canvas pb-24 pt-28 md:pb-32 md:pt-36">
+    <div className="bg-canvas pb-24 pt-28 md:pb-32 md:pt-36">
       <div className="shell">
         <div className="mx-auto max-w-[70rem]">
           <Link
@@ -39,7 +39,7 @@ export default function Resume() {
           </Link>
 
           <Reveal variant="soft" className="mt-8">
-            <article className="glass-panel overflow-hidden rounded-[2rem] bg-surface shadow-[0_0_0_1px_rgb(22_34_56/0.06),0_40px_90px_-50px_rgb(22_34_56/0.4)]">
+            <article className="overflow-hidden rounded-[2rem] bg-surface shadow-[0_0_0_1px_rgb(22_34_56/0.06),0_40px_90px_-50px_rgb(22_34_56/0.4)]">
               <header className="border-b border-line px-6 pb-9 pt-10 sm:px-10 md:px-14 md:pb-11 md:pt-14">
                 <p className="t-eyebrow">{resume.eyebrow}</p>
                 <h1 className="mt-4 text-[clamp(2.5rem,5vw,4rem)] font-bold leading-[1.02] tracking-[-0.04em] text-navy">{site.name}</h1>

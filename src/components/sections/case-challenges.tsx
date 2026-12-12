@@ -6,7 +6,7 @@ import Reveal from '@/components/ui/reveal'
 export default function CaseChallenges({ project }: { project: Project }) {
   const { challenges, solution } = project.caseStudy
   return (
-    <section aria-labelledby="challenges-title" className="glass-clear bg-canvas py-24 md:py-32">
+    <section aria-labelledby="challenges-title" className="bg-canvas py-24 md:py-32">
       <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">

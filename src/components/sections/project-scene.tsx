@@ -3,6 +3,7 @@ import type { Project, ProjectNoteIcon } from '@/types/content'
 import { routes } from '@/lib/routes'
 import { cn } from '@/lib/cn'
 import ButtonLink from '@/components/ui/button-link'
+import { mailto } from '@/data/site'
 import DeviceShowcase from '@/components/visuals/device-showcase'
 import Reveal from '@/components/ui/reveal'
 import SplitText from '@/components/ui/split-text'
@@ -97,7 +98,7 @@ export default function ProjectScene({ project, imageLeft }: Props) {
                 Visit Live Site
               </ButtonLink>
             ) : (
-              <ButtonLink href={routes.section('contact')} variant="outline">
+              <ButtonLink href={mailto.project} variant="outline">
                 Start a Similar Project
               </ButtonLink>
             )}
@@ -112,7 +113,7 @@ export default function ProjectScene({ project, imageLeft }: Props) {
             <DeviceShowcase project={project} mirrored={imageLeft} />
             <p
               className={cn(
-                'glass-chip glass-fill float-a absolute top-[3%] inline-flex items-center gap-2.5 rounded-full bg-white/90 px-4 py-2.5 text-[0.8125rem] font-medium text-navy shadow-[0_16px_36px_-16px_rgb(22_34_56/0.4)] backdrop-blur-md',
+                'float-a absolute top-[3%] inline-flex items-center gap-2.5 rounded-full bg-white/90 px-4 py-2.5 text-[0.8125rem] font-medium text-navy shadow-[0_16px_36px_-16px_rgb(22_34_56/0.4)] backdrop-blur-md',
                 imageLeft ? 'right-1 lg:right-6' : 'left-1 lg:left-6',
               )}
             >

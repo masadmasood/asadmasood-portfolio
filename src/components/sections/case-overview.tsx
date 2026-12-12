@@ -6,7 +6,7 @@ import Reveal from '@/components/ui/reveal'
 export default function CaseOverview({ project }: { project: Project }) {
   const { caseStudy } = project
   return (
-    <section aria-label="Overview" className="glass-clear bg-canvas py-24 md:py-32">
+    <section aria-label="Overview" className="bg-canvas py-24 md:py-32">
       <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <p className="cs-eyebrow">Overview</p>

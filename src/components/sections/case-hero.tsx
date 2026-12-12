@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Lock } from 'lucide-react'
 import type { Project } from '@/types/content'
 import { sectionCopy } from '@/data/sections'
+import { mailto } from '@/data/site'
 import { routes } from '@/lib/routes'
 import { cn } from '@/lib/cn'
 import ArrowRoll from '@/components/ui/arrow-roll'
@@ -110,7 +111,7 @@ export default function CaseHero({ project }: { project: Project }) {
                 Visit Live Site
               </ButtonLink>
             )}
-            <ButtonLink href={routes.section('contact')} variant={light ? 'outline' : 'outline-light'}>
+            <ButtonLink href={mailto.project} variant={light ? 'outline' : 'outline-light'}>
               Start a Similar Project
             </ButtonLink>
           </div>

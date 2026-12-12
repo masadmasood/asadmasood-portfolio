@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import type { SectionId } from '@/types/content'
 import { extraSectionLabels, mainNavigation, trackedSections } from '@/data/navigation'
-import { images, site } from '@/data/site'
+import { images, site, mailto } from '@/data/site'
 import { useScrollFrame } from '@/hooks/use-scroll-frame'
 import { useSectionNavigation } from '@/hooks/use-section-navigation'
 import { lockScroll } from '@/lib/smooth-scroll'
@@ -13,7 +13,6 @@ import { routes } from '@/lib/routes'
 import { cn } from '@/lib/cn'
 import ButtonLink from '@/components/ui/button-link'
 import RollLabel from '@/components/ui/roll-label'
-import ThemeToggle from '@/components/ui/theme-toggle'
 import MobileMenu from './mobile-menu'
 
 const EASE = 'ease-[cubic-bezier(0.19,1,0.22,1)]'
@@ -181,7 +180,7 @@ export default function SiteHeader() {
       <span
         aria-hidden
         className={cn(
-          'glass-bar absolute inset-0 bg-canvas transition-shadow duration-500 md:hidden',
+          'absolute inset-0 bg-canvas transition-shadow duration-500 md:hidden',
           scrolled && !open && 'shadow-[0_1px_0_rgb(22_34_56/0.06),0_14px_30px_-20px_rgb(22_34_56/0.35)]',
         )}
       >
@@ -238,7 +237,7 @@ export default function SiteHeader() {
             <span
               aria-hidden
               className={cn(
-                'glass-bar absolute inset-0 rounded-full bg-white/95 shadow-[0_22px_50px_-22px_rgb(22_34_56/0.45),0_4px_12px_-6px_rgb(22_34_56/0.12),0_0_0_1px_rgb(22_34_56/0.06)] transition-[opacity,transform,translate,scale,rotate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform]',
+                'absolute inset-0 rounded-full bg-white/95 shadow-[0_22px_50px_-22px_rgb(22_34_56/0.45),0_4px_12px_-6px_rgb(22_34_56/0.12),0_0_0_1px_rgb(22_34_56/0.06)] transition-[opacity,transform,translate,scale,rotate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform]',
                 scrolled ? 'scale-100 opacity-100' : 'scale-[0.96] opacity-0',
               )}
             />
@@ -247,7 +246,7 @@ export default function SiteHeader() {
                 <span
                   aria-hidden
                   className={cn(
-                    'glass-gloss pointer-events-none absolute bottom-1.5 top-1.5 rounded-full bg-navy shadow-[0_6px_14px_-6px_rgb(22_34_56/0.6)] ease-[cubic-bezier(0.65,0,0.35,1)]',
+                    'pointer-events-none absolute bottom-1.5 top-1.5 rounded-full bg-navy shadow-[0_6px_14px_-6px_rgb(22_34_56/0.6)] ease-[cubic-bezier(0.65,0,0.35,1)]',
                     activeId ? 'opacity-100' : 'opacity-0',
                   )}
                   style={{
@@ -286,23 +285,14 @@ export default function SiteHeader() {
                   </li>
                 )
               })}
-              <li aria-hidden className="mx-1.5 h-5 w-px bg-navy/12" />
-              <li className="pr-0.5">
-                <ThemeToggle size="sm" />
-              </li>
             </ul>
           </div>
         </div>
 
         <div className={cn('flex items-center gap-3 transition-[opacity,transform,translate,scale,rotate] duration-700', EASE, stepAside)}>
-          <ButtonLink
-            href={routes.section('contact')}
-            onClick={(event) => goTo(event, 'contact')}
-            className="header-cta hidden h-11 md:inline-flex"
-          >
+          <ButtonLink href={mailto.connect} className="header-cta hidden h-11 md:inline-flex">
             Let&apos;s Connect
           </ButtonLink>
-          <ThemeToggle className="md:hidden" />
           <MenuToggle open={open} onToggle={() => setOpen((value) => !value)} />
         </div>
       </nav>
@@ -320,7 +310,7 @@ function MenuToggle({ open, onToggle }: { open: boolean; onToggle: () => void })
       aria-expanded={open}
       aria-controls="mobile-menu"
       aria-label={open ? 'Close menu' : 'Open menu'}
-      className="glass-gloss group inline-flex h-11 items-center gap-3 rounded-full bg-navy pl-4 pr-3.5 text-[0.875rem] font-medium text-white shadow-[0_10px_24px_-12px_rgb(22_34_56/0.6)] transition-transform duration-150 active:scale-[0.96] md:hidden"
+      className="group inline-flex h-11 items-center gap-3 rounded-full bg-navy pl-4 pr-3.5 text-[0.875rem] font-medium text-white shadow-[0_10px_24px_-12px_rgb(22_34_56/0.6)] transition-transform duration-150 active:scale-[0.96] md:hidden"
     >
       <span className="relative block h-[1.3em] overflow-hidden leading-[1.3]">
         <span className={cn('block transition-transform duration-500', EASE, open && '-translate-y-full')}>Menu</span>

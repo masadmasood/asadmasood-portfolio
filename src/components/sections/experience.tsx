@@ -17,8 +17,8 @@ const TABS: Array<{ id: Tab; label: string; icon: LucideIcon }> = [
   { id: 'education', label: 'Education', icon: GraduationCap },
 ]
 const DOT_CENTER = 22 // size-11 checkpoint → 44px / 2
-const ACTIVE_DOT = 'glass-gloss border-navy bg-navy text-white shadow-[0_0_0_6px_rgb(22_34_56/0.09),0_10px_22px_-8px_rgb(22_34_56/0.55)]'
-const IDLE_DOT = 'glass-chip border-line bg-surface text-muted shadow-[0_6px_14px_-8px_rgb(22_34_56/0.25)]'
+const ACTIVE_DOT = 'border-navy bg-navy text-white shadow-[0_0_0_6px_rgb(22_34_56/0.09),0_10px_22px_-8px_rgb(22_34_56/0.55)]'
+const IDLE_DOT = 'border-line bg-surface text-muted shadow-[0_6px_14px_-8px_rgb(22_34_56/0.25)]'
 const EASE = 'ease-[cubic-bezier(0.19,1,0.22,1)]'
 
 type TimelineEntry = { key: string; period: string; status?: string; title: string; subtitle: string; place?: string; body: string }
@@ -84,7 +84,7 @@ export default function Experience() {
   }
 
   return (
-    <section id="experience" aria-labelledby="experience-title" className="glass-clear relative z-10 bg-canvas py-24 md:py-36">
+    <section id="experience" aria-labelledby="experience-title" className="relative z-10 bg-canvas py-24 md:py-36">
       <div className="shell grid gap-12 md:grid-cols-12 md:gap-0">
         <div className="md:col-span-5 md:pr-10">
           <div className="md:sticky md:top-28">
@@ -116,12 +116,12 @@ export default function Experience() {
                 role="tablist"
                 aria-label="Career background"
                 onKeyDown={onTabKeyDown}
-                className="glass-chip relative mt-8 inline-grid grid-cols-2 rounded-full bg-stone p-1"
+                className="relative mt-8 inline-grid grid-cols-2 rounded-full bg-stone p-1"
               >
                 {/* the pill drags across: its leading edge moves first, the trailing edge catches up */}
                 <span
                   aria-hidden
-                  className="glass-gloss pointer-events-none absolute inset-y-1 rounded-full bg-navy shadow-[0_6px_16px_-6px_rgb(22_34_56/0.5)] transition-[left,right] ease-[cubic-bezier(0.65,0,0.35,1)]"
+                  className="pointer-events-none absolute inset-y-1 rounded-full bg-navy shadow-[0_6px_16px_-6px_rgb(22_34_56/0.5)] transition-[left,right] ease-[cubic-bezier(0.65,0,0.35,1)]"
                   style={
                     tab === 'education'
                       ? { left: '50%', right: 4, transitionDuration: '520ms, 380ms', transitionDelay: '110ms, 0ms' }

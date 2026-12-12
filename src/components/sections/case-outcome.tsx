@@ -41,7 +41,7 @@ export default function CaseOutcome({ project, next }: { project: Project; next:
         </div>
       </section>
 
-      <nav aria-label="Next case study" className="glass-clear bg-canvas py-16 md:py-20">
+      <nav aria-label="Next case study" className="bg-canvas py-16 md:py-20">
         <div className="shell">
           <Link href={routes.project(next.slug)} className="group relative block overflow-hidden rounded-[2rem] text-white">
             <Image

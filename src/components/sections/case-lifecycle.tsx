@@ -42,7 +42,7 @@ export default function CaseLifecycle({ project }: { project: Project }) {
   }
 
   return (
-    <section aria-labelledby="lifecycle-title" className="glass-clear relative overflow-hidden bg-white py-24 md:py-32">
+    <section aria-labelledby="lifecycle-title" className="relative overflow-hidden bg-white py-24 md:py-32">
       <div aria-hidden className="cs-table-bg absolute inset-x-0 top-0 h-[60%] opacity-60" />
       <div className="shell relative">
         <div className="max-w-[40rem]">

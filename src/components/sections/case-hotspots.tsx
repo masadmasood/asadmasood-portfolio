@@ -31,7 +31,7 @@ export default function CaseHotspots({ project }: { project: Project }) {
   }
 
   return (
-    <section aria-labelledby="highlights-title" className="glass-clear bg-canvas py-24 md:py-32">
+    <section aria-labelledby="highlights-title" className="bg-canvas py-24 md:py-32">
       <div className="shell">
         <div className="max-w-[40rem]">
           <p className="cs-eyebrow">Interface Highlights</p>
@@ -87,7 +87,7 @@ export default function CaseHotspots({ project }: { project: Project }) {
                     className={cn(
                       'w-full rounded-2xl px-5 py-4 text-left transition-[background-color,box-shadow] duration-400',
                       current
-                        ? 'glass-panel bg-surface shadow-[0_0_0_1px_rgb(22_34_56/0.06),0_18px_40px_-26px_rgb(22_34_56/0.35)]'
+                        ? 'bg-surface shadow-[0_0_0_1px_rgb(22_34_56/0.06),0_18px_40px_-26px_rgb(22_34_56/0.35)]'
                         : 'hover:bg-stone/60',
                     )}
                   >

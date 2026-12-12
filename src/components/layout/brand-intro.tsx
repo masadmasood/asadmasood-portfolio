@@ -11,22 +11,22 @@ import { lockScroll } from '@/lib/smooth-scroll'
  * then the looping crossbar swash. Each reveals the original logo through a pen-width mask.
  */
 const STROKES = [
-  { d: 'M 82 334 C 80 290, 100 220, 120 155 S 164 40, 184 8', start: 0.2, duration: 0.48 },
-  { d: 'M 184 8 C 200 6, 222 18, 222 40 L 216 200 C 214 240, 228 262, 244 270', start: 0.68, duration: 0.44 },
+  { d: 'M 82 334 C 80 290, 100 220, 120 155 S 164 40, 184 8', start: 0.16, duration: 0.38 },
+  { d: 'M 184 8 C 200 6, 222 18, 222 40 L 216 200 C 214 240, 228 262, 244 270', start: 0.54, duration: 0.35 },
   {
     d: 'M 244 270 C 255 200, 270 110, 290 66 C 300 50, 325 60, 326 85 C 328 120, 300 170, 320 205 C 335 228, 355 236, 372 238',
-    start: 1.12,
-    duration: 0.62,
+    start: 0.89,
+    duration: 0.5,
   },
-  { d: 'M 57 258 C 35 247, 14 225, 15 196 C 16 162, 52 140, 98 128 C 135 120, 172 124, 196 139', start: 1.86, duration: 0.5 },
+  { d: 'M 57 258 C 35 247, 14 225, 15 196 C 16 162, 52 140, 98 128 C 135 120, 172 124, 196 139', start: 1.47, duration: 0.4 },
 ]
 
 /** The intro holds this long after it first paints: the signature is written, the dot lands, a short pause. */
-const MIN_VISIBLE_MS = 3100
+const MIN_VISIBLE_MS = 2500
 /** Never wait longer than this (after hydration) for fonts and images before handing over. */
 const MAX_WAIT_MS = 4000
 /** Duration of the flight into the navbar; matches `.brand-intro-mark` in globals.css. */
-const FLIGHT_MS = 1100
+const FLIGHT_MS = 1000
 /** The hero starts animating this long into the flight, while the curtain lifts. */
 const RELEASE_DELAY_MS = 260
 

@@ -21,7 +21,7 @@ export default function CaseArchitecture({ project }: { project: Project }) {
   }, [active, inView, pinned, layers.length])
 
   return (
-    <section aria-labelledby="architecture-title" className="glass-clear bg-[var(--cs-tint)] py-24 md:py-32">
+    <section aria-labelledby="architecture-title" className="bg-[var(--cs-tint)] py-24 md:py-32">
       <div className="shell">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
@@ -61,7 +61,7 @@ export default function CaseArchitecture({ project }: { project: Project }) {
                   }}
                   aria-pressed={isActive}
                   className={cn(
-                    'glass-panel relative overflow-hidden rounded-[1.5rem] p-7 text-left transition-[background-color,color,box-shadow,translate] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]',
+                    'relative overflow-hidden rounded-[1.5rem] p-7 text-left transition-[background-color,color,box-shadow,translate] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]',
                     isActive
                       ? '-translate-y-1 bg-[var(--cs-accent)] text-white shadow-[0_30px_60px_-30px_var(--cs-accent)]'
                       : 'bg-white text-navy shadow-[0_0_0_1px_rgb(22_34_56/0.06)]',

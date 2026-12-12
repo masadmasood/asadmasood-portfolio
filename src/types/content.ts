@@ -12,7 +12,7 @@ export type ExternalLink = {
   href: string
 }
 
-export type SectionId = 'top' | 'work' | 'process' | 'about' | 'experience' | 'faq' | 'contact'
+export type SectionId = 'top' | 'work' | 'process' | 'about' | 'experience' | 'faq'
 
 export type NavLink = {
   id: SectionId

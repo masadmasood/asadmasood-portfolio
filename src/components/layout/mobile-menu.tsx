@@ -4,7 +4,7 @@ import type { MouseEvent, ReactNode } from 'react'
 import { ArrowRight, FileUser } from 'lucide-react'
 import type { SectionId } from '@/types/content'
 import { mainNavigation } from '@/data/navigation'
-import { contact, site } from '@/data/site'
+import { contact, mailto, site } from '@/data/site'
 import { routes } from '@/lib/routes'
 import { cn } from '@/lib/cn'
 import GitHubIcon from '@/components/ui/icons/github-icon'
@@ -46,7 +46,7 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
       data-lenis-prevent
       aria-hidden={!open}
       className={cn(
-        'glass-overlay fixed inset-x-0 bottom-0 top-[4.5rem] flex flex-col overflow-y-auto bg-canvas transition-[opacity,visibility] duration-500 md:hidden',
+        'fixed inset-x-0 bottom-0 top-[4.5rem] flex flex-col overflow-y-auto bg-canvas transition-[opacity,visibility] duration-500 md:hidden',
         EASE,
         open ? 'visible opacity-100' : 'invisible opacity-0',
       )}
@@ -99,8 +99,7 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
       <div className={cn('shell mt-auto pb-8 pt-10', contactBlock.className)} style={contactBlock.style}>
         <p className="t-eyebrow">Get in Touch</p>
         <ButtonLink
-          href={routes.section('contact')}
-          onClick={(event) => onNavigate(event, 'contact')}
+          href={mailto.connect}
           tabIndex={tabIndex}
           className="mt-5 w-full justify-center"
         >
@@ -115,16 +114,16 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
                 {...(item.href.startsWith('/') ? {} : { target: '_blank', rel: 'noreferrer' })}
                 aria-label={item.label}
                 tabIndex={tabIndex}
-                className="glass-chip group relative grid size-11 place-items-center rounded-full bg-stone text-navy transition-[background-color,color,scale] duration-300 ease-out hover:bg-navy hover:text-white focus-visible:bg-navy focus-visible:text-white active:scale-[0.94] active:bg-navy active:text-white"
+                className="group relative grid size-11 place-items-center rounded-full bg-stone text-navy transition-[background-color,color,scale] duration-300 ease-out hover:bg-navy hover:text-white focus-visible:bg-navy focus-visible:text-white active:scale-[0.94] active:bg-navy active:text-white"
               >
                 {item.icon}
                 {/* light tooltip so it never merges with the navy hover fill */}
                 <span
                   aria-hidden
-                  className="glass-tooltip pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 translate-y-1.5 scale-95 whitespace-nowrap rounded-lg bg-surface px-3 py-2 text-[0.75rem] font-semibold leading-none text-navy opacity-0 shadow-[0_0_0_1px_rgb(22_34_56/0.1),0_12px_28px_-10px_rgb(22_34_56/0.45)] transition-[opacity,translate,scale] duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-hover:delay-75 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+                  className="pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 translate-y-1.5 scale-95 whitespace-nowrap rounded-lg bg-surface px-3 py-2 text-[0.75rem] font-semibold leading-none text-navy opacity-0 shadow-[0_0_0_1px_rgb(22_34_56/0.1),0_12px_28px_-10px_rgb(22_34_56/0.45)] transition-[opacity,translate,scale] duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-hover:delay-75 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100"
                 >
                   {item.label}
-                  <span className="absolute left-1/2 top-full size-2.5 -translate-x-1/2 -translate-y-[5px] rotate-45 rounded-[2px] bg-surface shadow-[1px_1px_0_rgb(22_34_56/0.1)] glass-tooltip" />
+                  <span className="absolute left-1/2 top-full size-2.5 -translate-x-1/2 -translate-y-[5px] rotate-45 rounded-[2px] bg-surface shadow-[1px_1px_0_rgb(22_34_56/0.1)] " />
                 </span>
               </a>
             ))}
