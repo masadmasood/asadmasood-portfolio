@@ -165,6 +165,8 @@ export default function SiteHeader() {
       navLock.current = { id, until: performance.now() + NAV_LOCK_MS }
       setSection(id)
     }
+    // release the menu's scroll lock before scrolling: unlocking later would reset Lenis mid-scroll
+    if (open) lockScroll(false)
     setOpen(false)
     navigateToSection(id)
   }

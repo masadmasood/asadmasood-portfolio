@@ -27,7 +27,12 @@ export default function CaseMigration({ project }: { project: Project }) {
   if (story.mode !== 'migration') return null
 
   return (
-    <section aria-labelledby="migration-title" id="story" data-chapter="Migration" className="cs-chapter relative overflow-hidden bg-[var(--cs-deep)] py-24 text-white md:py-32">
+    <section
+      aria-labelledby="migration-title"
+      id="story"
+      data-chapter="Migration"
+      className="cs-chapter relative overflow-hidden bg-[var(--cs-deep)] py-24 text-white md:py-32"
+    >
       <div aria-hidden className="cs-grid-bg absolute inset-0 opacity-[0.06]" />
       <div className="wrapper relative">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -95,17 +100,26 @@ export default function CaseMigration({ project }: { project: Project }) {
             <h3 className="text-[clamp(1.375rem,2.2vw,1.75rem)] font-bold tracking-[-0.02em]">{story.boardTitle}</h3>
             <p className="max-w-[30rem] text-[0.9375rem] leading-relaxed text-white/65">{story.boardNote}</p>
           </div>
-          <div className="-mx-4 mt-8 overflow-x-auto px-4 pb-2 [scrollbar-width:thin]">
-            <table className="w-full min-w-[46rem] border-separate border-spacing-0 text-left">
+          {/* phones show numbered columns, so the legend names each step */}
+          <p className="mt-6 text-[0.8125rem] leading-relaxed text-white/60 md:hidden">
+            {steps.map((step, index) => `${String(index + 1).padStart(2, '0')} ${step.title}`).join('  ·  ')}
+          </p>
+          <div className="-mx-4 mt-6 overflow-x-auto px-4 pb-2 [scrollbar-width:thin] md:mt-8">
+            <table className="w-full border-separate border-spacing-0 text-left md:min-w-[46rem]">
               <thead>
                 <tr className="align-bottom">
-                  <th scope="col" className="w-[11rem] pb-5 pr-4 text-[0.75rem] font-bold uppercase tracking-[0.12em] text-white/45">
+                  <th
+                    scope="col"
+                    className="w-[8.5rem] pb-5 pr-4 text-[0.75rem] font-bold uppercase tracking-[0.12em] text-white/45 md:w-[11rem]"
+                  >
                     Module
                   </th>
                   {steps.map((step, index) => (
-                    <th key={step.title} scope="col" className="pb-5 pr-4 align-bottom font-normal">
-                      <span className="block text-[0.75rem] font-bold tabular-nums text-[var(--cs-soft)]">{String(index + 1).padStart(2, '0')}</span>
-                      <span className="mt-1 block text-[0.9375rem] font-semibold text-white">{step.title}</span>
+                    <th key={step.title} scope="col" className="pb-5 pr-2 align-bottom font-normal md:pr-4">
+                      <span className="block text-[0.75rem] font-bold tabular-nums text-[var(--cs-soft)]">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span className="mt-1 hidden text-[0.9375rem] font-semibold text-white md:block">{step.title}</span>
                       <span className="mt-1 hidden text-[0.8125rem] leading-snug text-white/55 lg:block">{step.detail}</span>
                     </th>
                   ))}
@@ -116,7 +130,7 @@ export default function CaseMigration({ project }: { project: Project }) {
                   <tr key={module} className="group/row">
                     <th
                       scope="row"
-                      className="border-t border-white/10 py-3.5 pr-4 text-[0.9375rem] font-semibold text-white/80 transition-colors duration-300 group-hover/row:text-white"
+                      className="border-t border-white/10 py-3.5 pr-3 text-[0.875rem] font-semibold leading-snug text-white/80 md:pr-4 md:text-[0.9375rem] transition-colors duration-300 group-hover/row:text-white"
                     >
                       {module}
                     </th>
@@ -124,17 +138,26 @@ export default function CaseMigration({ project }: { project: Project }) {
                       const delay = { '--seg-delay': `${row * 170 + column * 130}ms` } as CSSProperties
                       const last = column === steps.length - 1
                       return (
-                        <td key={step.title} className="border-t border-white/10 py-3.5 transition-colors duration-300 group-hover/row:bg-white/[0.03]">
+                        <td
+                          key={step.title}
+                          className="border-t border-white/10 py-3.5 transition-colors duration-300 group-hover/row:bg-white/[0.03]"
+                        >
                           <span className="relative flex items-center">
-                            <span className="cs-node relative z-10 grid size-6 shrink-0 place-items-center rounded-full border" style={delay}>
+                            <span
+                              className="cs-node relative z-10 grid size-6 shrink-0 place-items-center rounded-full border"
+                              style={delay}
+                            >
                               <Check size={13} strokeWidth={3} aria-hidden className="text-[var(--cs-deep)]" />
                             </span>
                             {last ? (
-                              <span className="cs-live ml-2.5 rounded-full bg-[var(--cs-soft)]/20 px-2.5 py-0.5 text-[0.75rem] font-bold text-white" style={delay}>
+                              <span
+                                className="cs-live ml-2.5 hidden rounded-full md:inline bg-[var(--cs-soft)]/20 px-2.5 py-0.5 text-[0.75rem] font-bold text-white"
+                                style={delay}
+                              >
                                 Live
                               </span>
                             ) : (
-                              <span className="mx-2 h-px flex-1 overflow-hidden bg-white/10">
+                              <span className="mx-2 hidden h-px flex-1 overflow-hidden bg-white/10 md:block">
                                 <span className="cs-seg block h-full origin-left bg-[var(--cs-soft)]" style={delay} />
                               </span>
                             )}
