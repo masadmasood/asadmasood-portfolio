@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import Image from 'next/image'
 import { contact, images, site } from '@/data/site'
 import { sectionCopy } from '@/data/sections'
@@ -67,15 +68,13 @@ export default function About() {
                 <span className="mt-1 block text-[0.9375rem] text-muted">
                   {site.title}, {site.location.city}
                 </span>
-                <a
+                <Link
                   href={contact.resume}
-                  target="_blank"
-                  rel="noreferrer"
                   className="group -mb-2 mt-0.5 inline-flex items-center gap-1.5 py-2 text-[0.9375rem] font-medium leading-none text-navy"
                 >
                   <RollLabel>View Resume</RollLabel>
                   <ArrowRoll size={14} />
-                </a>
+                </Link>
               </span>
             </div>
           </Reveal>

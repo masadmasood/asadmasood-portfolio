@@ -132,8 +132,7 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
               <a
                 key={item.label}
                 href={item.href}
-                target="_blank"
-                rel="noreferrer"
+                {...(item.href.startsWith('/') ? {} : { target: '_blank', rel: 'noreferrer' })}
                 aria-label={item.label}
                 tabIndex={tabIndex}
                 className="group relative grid size-11 place-items-center rounded-full bg-stone text-navy transition-[background-color,color,scale] duration-300 ease-out hover:bg-navy hover:text-white focus-visible:bg-navy focus-visible:text-white active:scale-[0.94] active:bg-navy active:text-white"

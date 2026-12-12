@@ -6,7 +6,6 @@ import ArrowRoll from '@/components/ui/arrow-roll'
 import LiveClock from '@/components/ui/live-clock'
 import Reveal from '@/components/ui/reveal'
 import SectionHeading from '@/components/ui/section-heading'
-import InstagramIcon from '@/components/ui/icons/instagram-icon'
 import WhatsAppIcon from '@/components/ui/icons/whatsapp-icon'
 import ContactForm from './contact-form'
 
@@ -16,7 +15,6 @@ const METHODS: Method[] = [
   { label: 'Email', value: contact.email, href: `mailto:${contact.email}`, icon: <Mail size={18} strokeWidth={1.8} aria-hidden /> },
   { label: 'Phone', value: contact.phone, href: contact.phoneHref, icon: <Phone size={18} strokeWidth={1.8} aria-hidden /> },
   { label: 'WhatsApp', value: 'Chat on WhatsApp', href: contact.whatsapp, icon: <WhatsAppIcon size={18} />, external: true },
-  { label: 'Instagram', value: contact.instagramHandle, href: contact.instagram, icon: <InstagramIcon size={18} />, external: true },
 ]
 
 /** Get in Touch: direct channels on the left, a message form on the right. */

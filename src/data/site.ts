@@ -30,9 +30,8 @@ export const contact = {
   linkedin: 'https://www.linkedin.com/in/masadmasood/',
   github: 'https://github.com/masadmasood',
   whatsapp: 'https://wa.me/923304623227',
-  instagram: 'https://www.instagram.com/masadmasood/',
-  instagramHandle: '@masadmasood',
-  resume: 'https://asadmasood.com/resume',
+  /** Internal web resume, reachable only from the View Resume links (noindex, not in the sitemap). */
+  resume: '/resume/',
 } as const
 
 /** Ready-made mailto links, so subjects are written once. */
@@ -46,7 +45,6 @@ export const socialLinks: ExternalLink[] = [
   { label: 'LinkedIn', href: contact.linkedin },
   { label: 'GitHub', href: contact.github },
   { label: 'WhatsApp', href: contact.whatsapp },
-  { label: 'Instagram', href: contact.instagram },
 ]
 
 export const images = {

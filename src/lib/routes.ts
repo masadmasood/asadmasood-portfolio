@@ -3,4 +3,5 @@ export const routes = {
   home: '/',
   section: (id: string) => `/#${id}`,
   project: (slug: string) => `/work/${slug}/`,
+  resume: '/resume/',
 } as const
