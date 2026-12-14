@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { MoveRight } from 'lucide-react'
 import type { Project } from '@/types/content'
 import { routes } from '@/lib/routes'
+import { cn } from '@/lib/cn'
 import ButtonLink from '@/components/ui/button-link'
 import { mailto } from '@/data/site'
 import Reveal from '@/components/ui/reveal'
@@ -9,7 +10,8 @@ import Reveal from '@/components/ui/reveal'
 /** Closing notes and an inline preview of the next project. */
 export default function CaseOutcome({ project, next }: { project: Project; next: Project }) {
   const { result, outcome, reflection } = project.caseStudy
-  const { heroImage } = next.identity
+  const { heroImage, palette } = next.identity
+  const light = palette.tone === 'light'
   return (
     <>
       <section aria-labelledby="outcome-title" id="outcome" data-chapter="Outcome" className="cs-chapter cs-section bg-surface">
@@ -31,27 +33,43 @@ export default function CaseOutcome({ project, next }: { project: Project; next:
         </div>
       </section>
 
-      <nav aria-label="Next case study" className="border-t border-line bg-canvas">
-        <a href={routes.project(next.slug)} className="wrapper group flex items-center gap-3 py-10 text-navy md:gap-10 md:py-14">
-          <span className="aspect-square w-[clamp(4rem,16vw,14rem)] sm:aspect-[3/2] shrink-0 overflow-hidden rounded-xl">
-            <Image
-              src={heroImage.src}
-              alt=""
-              width={heroImage.width}
-              height={heroImage.height}
-              className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-          </span>
-          <span>
-            <span className="eyebrow-sm text-[var(--cs-accent)]">Next Case Study</span>
-            <span className="mt-2 block text-[clamp(1.4rem,4.5vw,4rem)] font-bold leading-tight tracking-[-0.04em]">{next.name}</span>
-            <span className="mt-1 hidden text-base text-slate sm:block md:text-lg">{next.fullName}</span>
-          </span>
-          <MoveRight
-            strokeWidth={1.2}
-            className="ml-auto size-10 shrink-0 transition-transform duration-500 ease-out group-hover:translate-x-2 md:size-16"
-            aria-hidden
+      <nav aria-label="Next case study">
+        <a
+          href={routes.project(next.slug)}
+          className={cn(
+            'cs-cover group relative isolate block overflow-hidden',
+            light ? 'bg-stone text-navy' : 'bg-navy text-white [--shade:8_18_36]',
+          )}
+        >
+          <Image
+            src={heroImage.src}
+            alt=""
+            fill
+            sizes="100vw"
+            className={cn(
+              'absolute -z-20 object-cover transition-transform duration-700 ease-out group-hover:scale-105',
+              light && '-scale-x-100 group-hover:-scale-x-105',
+            )}
           />
+          <span
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-linear-to-r from-[rgb(var(--shade)/0.96)] via-[rgb(var(--shade)/0.72)] to-transparent"
+          />
+          <span className="wrapper flex items-center justify-between gap-4 py-16 md:py-24">
+            <span>
+              <span className="meta-label">Next case study</span>
+              <span className="mt-3 block text-[clamp(2.25rem,6.2vw,6rem)] font-bold leading-none tracking-[-0.05em]">{next.name}</span>
+              <span className="mt-4 block text-base font-medium md:text-xl">{next.identity.kicker}</span>
+            </span>
+            <span
+              className={cn(
+                'grid size-14 shrink-0 place-items-center rounded-full shadow-md transition-transform duration-500 group-hover:translate-x-2 md:size-24',
+                light ? 'bg-navy text-white' : 'bg-white text-navy',
+              )}
+            >
+              <MoveRight strokeWidth={1.4} className="size-7 md:size-12" aria-hidden />
+            </span>
+          </span>
         </a>
       </nav>
     </>

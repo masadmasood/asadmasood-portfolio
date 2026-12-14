@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import type { Project } from '@/types/content'
 import { routes } from '@/lib/routes'
 import { cn } from '@/lib/cn'
@@ -34,7 +34,7 @@ export default function CaseHero({ project }: { project: Project }) {
         sizes="100vw"
         className={cn(
           'cs-hero-image -z-20 object-cover',
-          light && '-scale-x-100 object-[22%_center] sm:object-[34%_center]',
+          light && '-scale-x-100 object-[39%_center] sm:object-[34%_center]',
           civic && 'object-[70%_center]',
         )}
       />
@@ -47,7 +47,7 @@ export default function CaseHero({ project }: { project: Project }) {
         >
           <ArrowRoll direction="left" size={16} /> Selected work
         </Link>
-        <div className="my-[clamp(3.5rem,6vw,6rem)]">
+        <div className="my-[clamp(3.5rem,6.5vw,7rem)]">
           <p
             className={cn(
               'rise flex items-center gap-2 text-[0.625rem] font-bold tracking-[0.105em] sm:gap-3 sm:tracking-[0.15em] uppercase sm:text-xs',
@@ -70,6 +70,32 @@ export default function CaseHero({ project }: { project: Project }) {
           <p className="rise mt-5 max-w-[36rem] sm:max-lg:max-w-[60%] text-[clamp(1.125rem,1.6vw,1.45rem)] leading-[1.48] font-medium text-pretty [animation-delay:200ms]">
             {caseStudy.deck}
           </p>
+          <div className="rise mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 [animation-delay:250ms]">
+            <a
+              href="#story"
+              className={cn(
+                'group inline-flex min-h-12 items-center gap-3 rounded-full px-5 text-[0.9375rem] font-bold transition-colors',
+                light ? 'bg-[var(--cs-accent)] text-white hover:bg-navy' : 'bg-white text-navy hover:bg-stone',
+              )}
+            >
+              {identity.story.actionLabel}
+              <ArrowDownRight
+                size={18}
+                aria-hidden
+                className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+              />
+            </a>
+            {liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-bold underline-offset-4 hover:underline"
+              >
+                Visit live site <ArrowUpRight size={17} aria-hidden />
+              </a>
+            )}
+          </div>
         </div>
         <div
           className={cn(
@@ -85,25 +111,12 @@ export default function CaseHero({ project }: { project: Project }) {
               </div>
             ))}
           </dl>
-          <div className="flex items-center gap-6 ml-auto max-sm:w-full max-sm:justify-between">
-            {liveUrl && (
-              <a
-                href={liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-bold underline-offset-4 hover:underline"
-              >
-                Visit live site <ArrowUpRight size={17} />
-              </a>
-            )}
-            <a
-              href="#overview"
-              aria-label="Read the case study"
-              className="group ml-auto grid size-12 place-items-center rounded-full border border-current/50 transition-colors hover:border-current"
-            >
-              <ArrowDown size={21} className="transition-transform group-hover:translate-y-1" />
-            </a>
-          </div>
+          <a href="#overview" className="group hidden items-center gap-3 text-sm font-semibold lg:inline-flex">
+            Read the story
+            <span className="grid size-11 place-items-center rounded-full border border-current/50 transition-colors group-hover:border-current">
+              <ArrowDown size={20} className="transition-transform group-hover:translate-y-1" aria-hidden />
+            </span>
+          </a>
         </div>
       </div>
     </section>

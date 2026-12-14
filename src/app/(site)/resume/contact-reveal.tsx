@@ -23,7 +23,7 @@ export default function ContactReveal({ kind, masked }: Props) {
   const text = contact?.text ?? masked
   const domainStart = text.indexOf('@') + 1
   const display = isPhone ? (
-    text.replace(/(\d{2})(\d{5})$/, '$1 $2').replaceAll(' ', ' · ')
+    text.replace(/(\d{2})(\d{5})$/, '$1 $2')
   ) : (
     <>
       {text.slice(0, domainStart)}
@@ -50,17 +50,14 @@ export default function ContactReveal({ kind, masked }: Props) {
 
   return (
     <li>
-      <div className="relative flex min-h-12 items-center gap-2.5 py-1.5 pr-8">
-        <Icon size={32} strokeWidth={1.5} className="shrink-0 text-accent" aria-hidden />
+      <div className="relative flex min-h-8 items-center gap-1.5 pr-7 text-[0.6875rem] leading-snug sheet:min-h-6 print:pr-0">
+        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#ececec] text-[#444]">
+          <Icon size={12} aria-hidden />
+        </span>
         <div className="min-w-0">
-          <span className="block text-xs font-bold text-muted">{isPhone ? 'Phone' : 'Email'}</span>
-          <span
-            id={valueId}
-            className={cn('block leading-snug text-navy [overflow-wrap:anywhere]', isPhone ? 'text-[0.8125rem] tracking-tight' : 'text-sm')}
-            aria-live="polite"
-          >
+          <span id={valueId} className="block text-[#555] [overflow-wrap:anywhere]" aria-live="polite">
             {contact ? (
-              <a href={contact.href} className="rounded-sm underline decoration-detail/60 underline-offset-4 hover:text-accent">
+              <a href={contact.href} className="underline-offset-2 hover:underline">
                 {display}
               </a>
             ) : (
@@ -75,13 +72,10 @@ export default function ContactReveal({ kind, masked }: Props) {
           aria-controls={valueId}
           aria-expanded={Boolean(contact)}
           aria-disabled={loading || undefined}
-          className={cn(
-            'group absolute inset-y-0 right-0 flex items-center justify-end rounded-xl',
-            contact ? 'w-8' : 'left-0',
-          )}
+          className={cn('group absolute inset-y-0 right-0 flex items-center justify-end rounded-xl', contact ? 'w-6' : 'left-0')}
         >
-          <span className="grid size-8 place-items-center rounded-full text-accent transition-colors group-hover:bg-stone">
-            <VisibilityIcon size={16} strokeWidth={1.75} aria-hidden />
+          <span className="grid size-6 place-items-center rounded-full text-[#555] transition-colors group-hover:bg-[#ececec]">
+            <VisibilityIcon size={14} strokeWidth={1.75} aria-hidden />
           </span>
         </button>
       </div>

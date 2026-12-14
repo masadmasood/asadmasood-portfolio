@@ -7,14 +7,12 @@ export const resume = {
   title: 'Product Engineer',
   portrait: { src: '/images/resume-portrait.avif', width: 500, height: 481, alt: 'Portrait of Muhammad Asad Masood' } satisfies ImageAsset,
   links: [
-    { kind: 'website', platform: 'Portfolio', label: 'Asad', href: site.url },
-    { kind: 'linkedin', platform: 'LinkedIn', label: 'masadmasood', href: contact.linkedin },
-    { kind: 'github', platform: 'GitHub', label: 'masadmasood', href: contact.github },
+    { kind: 'website', label: 'asadmasood.com', href: site.url },
+    { kind: 'linkedin', label: 'linkedin.com/in/masadmasood', href: contact.linkedin },
+    { kind: 'github', label: 'github.com/masadmasood', href: contact.github },
   ],
-  about: [
-    'I build web products from design handoff to production, working across React and Next.js interfaces, backend APIs, and data models. My work includes a public workforce portal for New York City and a role-based ERP for timesheet submissions, approvals, and reporting.',
-    'I independently designed, built, and launched VCCS, an AI career counselling platform. I fine-tuned Phi-4 on O*NET occupational data to turn student assessment results into ranked degree recommendations.',
-  ],
+  about:
+    'Product Engineer with 2+ years of production experience building full-stack JavaScript applications: React.js and Next.js frontends, Node.js and Express.js REST APIs, and MongoDB/MySQL data layers. Shipped a live NYC government workforce platform, a SaaS timesheet ERP and an AI product, deployed on Vercel.',
   contact: {
     phone: contact.phone.replace(/\d{7}$/, 'XX XXXXX'),
     email: 'contact@xxxxxx',
@@ -23,12 +21,28 @@ export const resume = {
   education,
   experience,
   skills: [
-    { label: 'Frontend', items: ['React', 'Next.js App Router', 'Tailwind CSS', 'HTML', 'CSS'] },
-    { label: 'Backend & APIs', items: ['Node.js', 'Express', 'FastAPI', 'REST APIs', 'NextAuth'] },
-    { label: 'Data & AI', items: ['MongoDB', 'MySQL', 'Schema design', 'Phi-4 fine-tuning', 'O*NET'] },
-    { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Java'] },
-    { label: 'Forms, Tables & Access', items: ['React Hook Form', 'TanStack Table', 'Table virtualisation', 'Role-based access control'] },
-    { label: 'Delivery & Quality', items: ['Git', 'GitHub', 'Vercel', 'Regression testing', 'Technical SEO'] },
+    { kind: 'languages', label: 'Languages', items: ['JavaScript (ES6+)', 'TypeScript', 'Java', 'HTML5', 'CSS3'] },
+    {
+      kind: 'frontend',
+      label: 'Frontend',
+      items: ['React.js', 'Next.js', 'App Router', 'SSR/SSG/ISR', 'Astro', 'Tailwind CSS', 'shadcn/ui'],
+    },
+    {
+      kind: 'state',
+      label: 'State & Data',
+      items: ['Zustand', 'Redux Toolkit', 'TanStack Query', 'TanStack Table', 'React Hook Form', 'Zod'],
+    },
+    {
+      kind: 'backend',
+      label: 'Backend & APIs',
+      items: ['Node.js', 'Express.js', 'Fastify', 'FastAPI', 'REST APIs', 'API Routes', 'Server Actions'],
+    },
+    {
+      kind: 'databases',
+      label: 'Storage & Access',
+      items: ['MongoDB', 'Mongoose', 'MySQL', 'Schema design', 'Query optimization', 'JWT', 'NextAuth', 'RBAC'],
+    },
+    { kind: 'devops', label: 'DevOps & Testing', items: ['Git', 'GitHub', 'CI/CD', 'Vercel', 'Docker', 'Jest', 'Vitest'] },
   ],
   headings: {
     about: 'About Me',
@@ -36,5 +50,7 @@ export const resume = {
     education: 'Education',
     experience: 'Experience',
     skills: 'Technical Skills',
+    print: 'Print',
+    back: 'Back',
   },
 } as const

@@ -19,7 +19,7 @@ export type NavLink = {
 
 type StoryStep = { title: string; detail: string }
 
-type Story = { title: string; lead: string; steps: StoryStep[] }
+type Story = { title: string; lead: string; steps: StoryStep[]; actionLabel: string }
 export type CaseStory = Story &
   (
     | { mode: 'journey'; report: StoryStep; architecture: string; layers: Array<{ name: string; items: string[]; role: string }> }
@@ -29,7 +29,14 @@ export type CaseStory = Story &
         actions: Array<{ label: string; from: number; to: number; log: string }>
         performance: StoryStep[]
       }
-    | { mode: 'migration'; checks: StoryStep[]; legacyLabel: string; modernLabel: string; boardTitle: string; boardNote: string }
+    | {
+        mode: 'migration'
+        checks: Array<StoryStep & { example: string }>
+        legacyLabel: string
+        modernLabel: string
+        boardTitle: string
+        boardNote: string
+      }
   )
 
 type CaseIdentity = {

@@ -1,3 +1,4 @@
+import CaseMatches from './case-matches'
 import { exampleMatches } from '@/data/projects'
 import type { CaseStory } from '@/types/content'
 
@@ -12,22 +13,7 @@ export default function CaseReport({ report }: Pick<Extract<CaseStory, { mode: '
           </h2>
           <p className="cs-copy mt-5">{report.detail}</p>
         </div>
-        <figure>
-          <figcaption className="meta-label text-muted">Illustrative degree matches</figcaption>
-          <ol className="mt-5 space-y-5 text-navy">
-            {exampleMatches.map(({ name, score }) => (
-              <li key={name}>
-                <div className="flex items-baseline justify-between gap-4 font-bold">
-                  {name}
-                  <span className="text-2xl tracking-tight tabular-nums">{score}%</span>
-                </div>
-                <div className="mt-1.5 h-2 bg-navy/10">
-                  <div className="h-full bg-navy" style={{ width: `${score}%` }} />
-                </div>
-              </li>
-            ))}
-          </ol>
-        </figure>
+        <CaseMatches matches={exampleMatches} />
       </div>
     </section>
   )

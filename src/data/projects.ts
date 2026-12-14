@@ -1,9 +1,24 @@
 import type { Project } from '@/types/content'
 
 export const exampleMatches = [
-  { name: 'Software Engineering', score: 94 },
-  { name: 'Data Science', score: 89 },
-  { name: 'Computer Science', score: 87 },
+  {
+    name: 'Software Engineering',
+    score: 94,
+    interest: 'Building apps',
+    question: 'How often would I work with a team to design, build and test a real app?',
+  },
+  {
+    name: 'Data Science',
+    score: 89,
+    interest: 'Finding patterns',
+    question: 'How much time would I spend writing code compared with studying statistics?',
+  },
+  {
+    name: 'Computer Science',
+    score: 87,
+    interest: 'Solving logic problems',
+    question: 'Could I explore algorithms and still choose courses in app development?',
+  },
 ]
 
 export const projects: Project[] = [
@@ -46,6 +61,7 @@ export const projects: Project[] = [
       kicker: 'AI career guidance',
       story: {
         mode: 'journey',
+        actionLabel: 'Explore the student journey',
         title: 'From a first visit to a shortlist',
         lead: 'Explore the five decisions a student makes along the way. The screens use a fictional student profile.',
         steps: [
@@ -73,9 +89,9 @@ export const projects: Project[] = [
           },
         ],
         report: {
-          title: 'A shortlist, not a verdict',
+          title: 'What does a 94% match mean?',
           detail:
-            'In this example, Ayesha enjoys building apps and finding patterns in data. Software Engineering comes first, but Data Science is close behind. Seeing both gives her a specific question for her counsellor: how much time would she spend writing code in each programme?',
+            'The score reflects how closely a degree fits Ayesha’s answers. It doesn’t predict her chances of success. Her top two matches are only five points apart, so the report keeps both in view for her conversation with a counsellor.',
         },
         architecture: 'How an answer becomes a recommendation',
         layers: [
@@ -99,7 +115,7 @@ export const projects: Project[] = [
     },
     caseStudy: {
       deck: 'I built the Virtual Career Counselling System to help students compare degree options and understand why each one might fit.',
-      headline: 'How do you choose a degree when you’re still discovering your interests?',
+      headline: 'What if you don’t know what to study yet?',
       problem:
         'For students finishing college, deciding what to study can come before they know which careers exist. The first version of VCCS added to that uncertainty by asking them to make too many choices before they could start.',
       overview:
@@ -148,6 +164,7 @@ export const projects: Project[] = [
       kicker: 'Workforce operations',
       story: {
         mode: 'lifecycle',
+        actionLabel: 'Try the approval workflow',
         title: 'Follow one week of work',
         lead: 'Submit Emma’s hours, then take the reviewer’s seat. Request a correction or approve the week and watch the same record change for both roles.',
         roles: [
@@ -244,14 +261,27 @@ export const projects: Project[] = [
       kicker: 'Public service migration',
       story: {
         mode: 'migration',
+        actionLabel: 'Compare both versions',
         title: 'The same case, before and after',
         lead: 'Drag the divider to compare a case search. The layout changes, but the case IDs, names and statuses must agree.',
         legacyLabel: 'Legacy Java',
         modernLabel: 'React rebuild',
         checks: [
-          { title: 'Records', detail: 'Does the same search return the same case IDs, names and statuses?' },
-          { title: 'Permissions', detail: 'Can a coordinator see and change only the cases their role allows?' },
-          { title: 'Edge cases', detail: 'Can the user tell an empty search result from a failed request?' },
+          {
+            title: 'Records',
+            detail: 'Does the same search return the same case IDs, names and statuses?',
+            example: 'Search for 10418. Both screens should show Priya N., the Training programme and a status of Review.',
+          },
+          {
+            title: 'Permissions',
+            detail: 'Can a coordinator change only the records their role allows?',
+            example: 'Open a read-only case as a coordinator. If the Java screen only allows viewing, the React screen must not offer Edit.',
+          },
+          {
+            title: 'Edge cases',
+            detail: 'Can the user tell an empty search result from a failed request?',
+            example: 'Search for an unknown ID, then repeat with the service unavailable. Only the first result should say “No cases found”.',
+          },
         ],
         boardTitle: 'A release plan for one module at a time',
         boardNote:
