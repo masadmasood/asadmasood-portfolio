@@ -1,150 +1,111 @@
-import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Lock } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import type { Project } from '@/types/content'
-import { sectionCopy } from '@/data/sections'
-import { mailto } from '@/data/site'
 import { routes } from '@/lib/routes'
 import { cn } from '@/lib/cn'
 import ArrowRoll from '@/components/ui/arrow-roll'
-import ButtonLink from '@/components/ui/button-link'
-import ScrollParallax from '@/components/ui/scroll-parallax'
 import SplitText from '@/components/ui/split-text'
-import DesktopFrame from '@/components/visuals/desktop-frame'
-import PhoneFrame from '@/components/visuals/phone-frame'
-import ScaledScreen from '@/components/visuals/scaled-screen'
-import { projectScreens } from '@/components/visuals/screens'
-import { SCREEN_SIZE } from '@/components/visuals/screens/screen-size'
 
 export default function CaseHero({ project }: { project: Project }) {
-  const { identity } = project
+  const { identity, name, role, client, period, index, liveUrl, caseStudy } = project
   const light = identity.palette.tone === 'light'
-  const screens = projectScreens[project.slug]
+  const civic = identity.story.mode === 'migration'
   const meta = [
-    { label: 'Role', value: project.role },
-    { label: 'Timeline', value: project.period },
-    { label: 'Duration', value: project.duration },
-    { label: 'Client', value: project.client },
+    ['Role', role],
+    [project.isOwnProduct ? 'Ownership' : 'Client', client],
+    ['Timeline', period],
   ]
-
   return (
-    <>
-      <section
+    <section
+      id="introduction"
+      data-chapter="Introduction"
+      aria-label={project.fullName}
+      className={cn(
+        'cs-cover cs-chapter relative isolate overflow-hidden',
+        light ? 'bg-surface text-navy' : 'cs-hero-dark bg-[var(--cs-deep)] text-white',
+      )}
+    >
+      <Image
+        src={identity.heroImage.src}
+        alt=""
+        fill
+        preload
+        sizes="100vw"
         className={cn(
-          'relative isolate overflow-hidden pb-[clamp(10rem,26vw,24rem)] pt-28 md:pt-36',
-          light ? 'text-[#111]' : 'cs-hero-dark text-white',
+          'cs-hero-image -z-20 object-cover',
+          light && '-scale-x-100 object-[22%_center] sm:object-[34%_center]',
+          civic && 'object-[70%_center]',
         )}
-      >
-        <Image
-          src={identity.heroImage.src}
-          alt=""
-          fill
-          preload
-          sizes="100vw"
-          className={cn('cs-hero-image -z-20 object-cover', light && '-scale-x-100')}
-        />
-        <div
-          aria-hidden
-          className={cn(
-            'absolute inset-0 -z-10 max-md:after:absolute max-md:after:inset-0',
-            light ? 'max-md:after:bg-white/55' : 'max-md:after:bg-[var(--cs-deep)]/50',
-          )}
-          style={{
-            background: light
-              ? 'linear-gradient(90deg, rgb(255 255 255 / 0.96) 0%, rgb(255 255 255 / 0.86) 42%, rgb(255 255 255 / 0.25) 100%), linear-gradient(180deg, transparent 60%, #fff 100%)'
-              : `linear-gradient(90deg, ${identity.palette.deep} 0%, ${identity.palette.deep}e6 38%, ${identity.palette.deep}59 100%), linear-gradient(180deg, transparent 55%, ${identity.palette.deep} 100%)`,
-          }}
-        />
-        <div className="wrapper">
-          <Link
-            href={routes.section('work')}
-            prefetch={false}
+      />
+      <div className="cs-cover-shade absolute inset-0 -z-10" aria-hidden />
+      <div className="wrapper pt-26 pb-7 md:pt-32 md:pb-9">
+        <Link
+          href={routes.section('work')}
+          prefetch={false}
+          className="group inline-flex items-center gap-2 py-2 text-sm font-semibold opacity-85 transition-opacity hover:opacity-100"
+        >
+          <ArrowRoll direction="left" size={16} /> Selected work
+        </Link>
+        <div className="my-[clamp(3.5rem,6vw,6rem)]">
+          <p
             className={cn(
-              'group -my-2 inline-flex items-center gap-2 py-2 text-sm font-medium transition-colors duration-200',
-              light ? 'text-[#555] hover:text-[#111]' : 'text-white/70 hover:text-white',
+              'rise flex items-center gap-2 text-[0.625rem] font-bold tracking-[0.105em] sm:gap-3 sm:tracking-[0.15em] uppercase sm:text-xs',
+              light ? 'text-[var(--cs-accent)]' : 'text-white/90',
             )}
           >
-            <ArrowRoll direction="left" size={16} strokeWidth={1.85} />
-            <span>Back to Selected Work</span>
-          </Link>
-          <p
-            className="rise mt-10 flex items-center gap-3 text-[0.8125rem] font-bold uppercase tracking-[0.16em] [animation-delay:120ms]"
-            style={{ color: light ? identity.palette.accent : identity.palette.tint }}
-          >
-            <span aria-hidden className="h-px w-8 bg-current" />
-            Case Study {project.index} · {identity.kicker}
+            <span className="shrink-0">Case study {index}</span> <span className="h-px w-4 shrink-0 bg-current opacity-60 sm:w-8" />{' '}
+            {identity.kicker}
           </p>
           <SplitText
             as="h1"
-            text={project.name}
+            text={name}
             onMount
-            delay={160}
-            className="mt-5 text-[clamp(3.25rem,9vw,8rem)] font-bold leading-[0.95] tracking-[-0.045em]"
+            delay={80}
+            className={cn(
+              'mt-5 font-bold leading-[1.02] tracking-[-0.055em]',
+              civic ? 'text-[clamp(3rem,7.6vw,7.25rem)]' : 'text-[clamp(3.6rem,9vw,8.5rem)]',
+            )}
           />
-          <p className={cn('rise mt-4 text-xl font-medium md:text-2xl [animation-delay:380ms]', light ? 'text-[#555]' : 'text-white/75')}>
-            {project.fullName}
+          <p className="rise mt-5 max-w-[36rem] sm:max-lg:max-w-[60%] text-[clamp(1.125rem,1.6vw,1.45rem)] leading-[1.48] font-medium text-pretty [animation-delay:200ms]">
+            {caseStudy.deck}
           </p>
-          <p
-            className={cn(
-              'rise mt-6 max-w-[40rem] text-lg leading-relaxed md:text-xl [animation-delay:480ms]',
-              light ? 'text-[#222]' : 'text-white/90',
-            )}
-          >
-            {project.statement}
-          </p>
-          <dl
-            className={cn(
-              'rise mt-9 grid max-w-[50rem] grid-cols-2 gap-x-6 gap-y-5 border-t pt-6 sm:grid-cols-4 [animation-delay:600ms]',
-              light ? 'border-black/20' : 'border-white/30',
-            )}
-          >
-            {meta.map((item) => (
-              <div key={item.label}>
-                <dt className={cn('text-[0.75rem] font-bold uppercase tracking-[0.12em]', light ? 'text-[#555]' : 'text-white/80')}>
-                  {item.label}
-                </dt>
-                <dd className="mt-1.5 text-[0.9375rem] font-semibold leading-snug">{item.value}</dd>
+        </div>
+        <div
+          className={cn(
+            'rise flex flex-wrap items-center justify-between gap-6 border-t pt-6 [animation-delay:300ms]',
+            light ? 'border-navy/25' : 'border-white/30',
+          )}
+        >
+          <dl className="grid w-full grid-cols-[1fr_auto] gap-x-4 gap-y-5 sm:flex sm:w-auto sm:gap-[clamp(1.25rem,3vw,4rem)]">
+            {meta.map(([label, value], i) => (
+              <div key={label} className={i === 0 ? 'col-span-2' : ''}>
+                <dt className="text-[0.6875rem] font-bold tracking-[0.14em] uppercase opacity-75">{label}</dt>
+                <dd className="mt-1.5 text-sm font-semibold lg:text-base">{value}</dd>
               </div>
             ))}
           </dl>
-          <div className="rise mt-8 flex flex-wrap gap-3 [animation-delay:700ms]">
-            {project.liveUrl && (
-              <ButtonLink href={project.liveUrl} external variant={light ? 'primary' : 'light'}>
-                Visit Live Site
-              </ButtonLink>
+          <div className="flex items-center gap-6 ml-auto max-sm:w-full max-sm:justify-between">
+            {liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-bold underline-offset-4 hover:underline"
+              >
+                Visit live site <ArrowUpRight size={17} />
+              </a>
             )}
-            <ButtonLink href={mailto.project} variant={light ? 'outline' : 'outline-light'}>
-              Start a Similar Project
-            </ButtonLink>
+            <a
+              href="#overview"
+              aria-label="Read the case study"
+              className="group ml-auto grid size-12 place-items-center rounded-full border border-current/50 transition-colors hover:border-current"
+            >
+              <ArrowDown size={21} className="transition-transform group-hover:translate-y-1" />
+            </a>
           </div>
         </div>
-      </section>
-
-      {screens && (
-        <div className="relative z-10 -mt-[clamp(8rem,22vw,21rem)]" style={{ '--cs-accent': identity.palette.accent } as CSSProperties}>
-          <div className="wrapper">
-            <ScrollParallax speed={-0.06} className="relative mx-auto max-w-[66rem] pb-[5%]">
-              <DesktopFrame className="cs-device-rise mx-auto w-[84%]">
-                <ScaledScreen {...SCREEN_SIZE.desktop} label={project.visuals.desktop}>
-                  <screens.Desktop />
-                </ScaledScreen>
-              </DesktopFrame>
-              <div className="cs-device-rise absolute bottom-0 right-0 w-[19%] [animation-delay:260ms]">
-                <PhoneFrame>
-                  <ScaledScreen {...SCREEN_SIZE.mobile} label={project.visuals.mobile}>
-                    <screens.Mobile />
-                  </ScaledScreen>
-                </PhoneFrame>
-              </div>
-            </ScrollParallax>
-            <p className="mx-auto mt-6 flex w-fit max-w-[40rem] items-start gap-2.5 text-[0.8125rem] leading-relaxed text-muted">
-              <Lock size={14} strokeWidth={2} aria-hidden className="mt-[0.2rem] shrink-0" style={{ color: identity.palette.accent }} />
-              {sectionCopy.caseStudy.disclaimer}
-            </p>
-          </div>
-        </div>
-      )}
-    </>
+      </div>
+    </section>
   )
 }

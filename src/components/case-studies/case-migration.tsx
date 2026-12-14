@@ -1,180 +1,147 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { Check, ChevronsLeftRight } from 'lucide-react'
-import type { CaseStory, Project } from '@/types/content'
-import { useInViewOnce } from '@/hooks/use-in-view-once'
+import { useState } from 'react'
+import { ChevronsLeftRight, Search } from 'lucide-react'
+import type { CaseStory } from '@/types/content'
 import { cn } from '@/lib/cn'
-import ScaledScreen from '@/components/visuals/scaled-screen'
-import { SCREEN_SIZE } from '@/components/visuals/screens/screen-size'
-import WorkerConnectDesktop from '@/components/visuals/screens/worker-connect-desktop'
-import WorkerConnectLegacy from '@/components/visuals/screens/worker-connect-legacy'
 
-type Props = {
-  story: Extract<CaseStory, { mode: 'migration' }>
-  steps: Project['caseStudy']['flow']['steps']
-}
+// Both illustrative views must have the same records in the same order.
+const records = [
+  ['10421', 'Jordan S.', 'Employment', 'Active'],
+  ['10418', 'Priya N.', 'Training', 'Review'],
+  ['10415', 'Marcus B.', 'Employment', 'Assigned'],
+  ['10402', 'Samuel O.', 'Training', 'Active'],
+]
 
-export default function CaseMigration({ story, steps }: Props) {
-  const [ref, inView] = useInViewOnce<HTMLDivElement>({ threshold: 0.3 })
-  const [tracksRef, tracksInView] = useInViewOnce<HTMLDivElement>({ threshold: 0.2 })
-  const [position, setPosition] = useState(88)
-  const [dragging, setDragging] = useState(false)
-  const interacted = useRef(false)
-
-  useEffect(() => {
-    if (inView && !interacted.current) setPosition(52)
-  }, [inView])
-
+export default function CaseMigration(
+  story: Pick<Extract<CaseStory, { mode: 'migration' }>, 'title' | 'lead' | 'legacyLabel' | 'modernLabel'>,
+) {
+  const [position, setPosition] = useState(50)
   return (
     <section
-      aria-labelledby="migration-title"
       id="story"
-      data-chapter="Migration"
-      className="cs-chapter relative overflow-hidden bg-[var(--cs-deep)] py-24 text-white md:py-32"
+      data-chapter="Comparison"
+      aria-labelledby="migration-title"
+      className="cs-chapter cs-section relative isolate bg-[var(--cs-deep)] text-white"
     >
-      <div aria-hidden className="cs-grid-bg absolute inset-0 opacity-[0.06]" />
-      <div className="wrapper relative">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="cs-eyebrow cs-chapter-eyebrow text-white/60">Before &amp; After</p>
-            <h2 id="migration-title" className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em]">
+      <div aria-hidden className="cs-grid-bg absolute inset-0 -z-10 opacity-[0.055]" />
+      <div className="wrapper">
+        <div className="grid gap-5 md:grid-cols-2 md:items-end md:gap-12">
+          <div>
+            <p className="cs-eyebrow cs-chapter-eyebrow text-white/70">Before &amp; after</p>
+            <h2 id="migration-title" className="section-title mt-5 text-white">
               {story.title}
             </h2>
           </div>
-          <p className="text-lead text-white/70 lg:col-span-5">{story.lead}</p>
+          <p className="cs-copy text-white/80">{story.lead}</p>
         </div>
-
-        <div
-          ref={ref}
-          className="relative mt-12 overflow-hidden rounded-[1.25rem] shadow-[0_0_0_1px_rgb(255_255_255/0.12),0_40px_90px_-40px_rgb(0_0_0/0.7)]"
-        >
-          <ScaledScreen {...SCREEN_SIZE.desktop} label="Illustrative rebuilt Worker Connect portal">
-            <WorkerConnectDesktop />
-          </ScaledScreen>
-          <div
-            aria-hidden
-            className={cn('absolute inset-0', !dragging && 'transition-[clip-path] duration-[1400ms] ease-[cubic-bezier(0.65,0,0.35,1)]')}
-            style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
-          >
-            <ScaledScreen {...SCREEN_SIZE.desktop} label="">
-              <WorkerConnectLegacy />
-            </ScaledScreen>
+        <figure className="mt-8 md:mt-12">
+          <div className="flex items-center justify-between gap-3 pb-4 text-sm font-semibold">
+            {[
+              [story.legacyLabel, 100],
+              ['Split', 50],
+              [story.modernLabel, 0],
+            ].map(([label, value]) => (
+              <button
+                key={label}
+                type="button"
+                className="min-h-11 min-w-11 underline-offset-4 hover:underline aria-pressed:underline"
+                aria-pressed={position === value}
+                onClick={() => setPosition(Number(value))}
+              >
+                {label}
+              </button>
+            ))}
           </div>
-          <span className="absolute left-4 top-4 rounded-full bg-black/80 px-3 py-1.5 text-[0.75rem] font-semibold text-white">
-            {story.legacyLabel}
-          </span>
-          <span className="absolute right-4 top-4 rounded-full bg-[var(--cs-soft)] px-3 py-1.5 text-[0.75rem] font-semibold text-white">
-            {story.modernLabel}
-          </span>
-          <span
-            aria-hidden
-            className={cn(
-              'pointer-events-none absolute inset-y-0 w-[2px] -translate-x-1/2 bg-white',
-              !dragging && 'transition-[left] duration-[1400ms] ease-[cubic-bezier(0.65,0,0.35,1)]',
-            )}
-            style={{ left: `${position}%` }}
-          >
-            <span className="absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-[var(--cs-accent)] shadow-[0_10px_30px_-8px_rgb(0_0_0/0.6)]">
-              <ChevronsLeftRight size={22} strokeWidth={2.2} />
-            </span>
-          </span>
-          <input
-            type="range"
-            min={0}
-            max={100}
-            value={position}
-            aria-label="Compare the legacy page with the React rebuild"
-            onChange={(event) => {
-              interacted.current = true
-              setPosition(Number(event.target.value))
-            }}
-            onPointerDown={() => {
-              interacted.current = true
-              setDragging(true)
-            }}
-            onPointerUp={() => setDragging(false)}
-            onPointerCancel={() => setDragging(false)}
-            onBlur={() => setDragging(false)}
-            className="cs-compare-input absolute inset-0 size-full cursor-ew-resize opacity-0"
-          />
-        </div>
-
-        <div ref={tracksRef} className={cn('mt-20 md:mt-24', tracksInView && 'is-tracking')}>
-          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-            <h3 className="text-[clamp(1.375rem,2.2vw,1.75rem)] font-bold tracking-[-0.02em]">{story.boardTitle}</h3>
-            <p className="max-w-[30rem] text-[0.9375rem] leading-relaxed text-white/65">{story.boardNote}</p>
-          </div>
-          <p className="mt-6 text-[0.8125rem] leading-relaxed text-white/60 md:hidden">
-            {steps.map((step, index) => `${String(index + 1).padStart(2, '0')} ${step.title}`).join('  ·  ')}
-          </p>
-          <div className="-mx-4 mt-6 overflow-x-auto px-4 pb-2 [scrollbar-width:thin] md:mt-8">
-            <table className="w-full border-separate border-spacing-0 text-left md:min-w-[46rem]">
-              <thead>
-                <tr className="align-bottom">
-                  <th
-                    scope="col"
-                    className="w-[8.5rem] pb-5 pr-4 text-[0.75rem] font-bold uppercase tracking-[0.12em] text-white/45 md:w-[11rem]"
+          <div className="relative isolate rounded-lg focus-within:ring-2 focus-within:ring-white focus-within:ring-offset-4 focus-within:ring-offset-navy">
+            {[false, true].map((legacy) => (
+              <div
+                key={String(legacy)}
+                aria-hidden
+                className={cn('overflow-hidden rounded-lg text-navy', legacy ? 'absolute inset-0 bg-[#e6e5df] font-mono' : 'bg-white')}
+                style={legacy ? { clipPath: `inset(0 ${100 - position}% 0 0)` } : undefined}
+              >
+                <div
+                  className={cn(
+                    'flex h-14 items-center justify-between gap-2 px-4 text-sm font-bold text-white sm:px-9 sm:text-lg',
+                    legacy ? 'bg-[#44546c]' : 'bg-[#005ea2]',
+                  )}
+                >
+                  <span>{legacy ? 'WC / SEARCH' : 'Worker Connect'}</span>
+                  <span className="text-xs font-medium sm:text-sm">Coordinator</span>
+                </div>
+                <div className="px-3 pt-5 pb-7 sm:px-9 sm:pt-8">
+                  <div
+                    className={cn(
+                      'flex h-11 items-center gap-3 bg-white px-3 text-sm text-slate',
+                      legacy ? 'border-2 border-[#999] shadow-inner' : 'rounded-md border border-line',
+                    )}
                   >
-                    Module
-                  </th>
-                  {steps.map((step, index) => (
-                    <th key={step.title} scope="col" className="pb-5 pr-2 align-bottom font-normal md:pr-4">
-                      <span className="block text-[0.75rem] font-bold tabular-nums text-[var(--cs-soft)]">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <span className="mt-1 hidden text-[0.9375rem] font-semibold text-white md:block">{step.title}</span>
-                      <span className="mt-1 hidden text-[0.8125rem] leading-snug text-white/55 lg:block">{step.detail}</span>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {story.modules.map((module, row) => (
-                  <tr key={module} className="group/row">
-                    <th
-                      scope="row"
-                      className="border-t border-white/10 py-3.5 pr-3 text-[0.875rem] font-semibold leading-snug text-white/80 md:pr-4 md:text-[0.9375rem] transition-colors duration-300 group-hover/row:text-white"
-                    >
-                      {module}
-                    </th>
-                    {steps.map((step, column) => {
-                      const delay = { '--seg-delay': `${row * 170 + column * 130}ms` } as CSSProperties
-                      const last = column === steps.length - 1
-                      return (
-                        <td
-                          key={step.title}
-                          className="border-t border-white/10 py-3.5 transition-colors duration-300 group-hover/row:bg-white/[0.03]"
-                        >
-                          <span className="relative flex items-center">
-                            <span
-                              className="cs-node relative z-10 grid size-6 shrink-0 place-items-center rounded-full border"
-                              style={delay}
-                            >
-                              <Check size={13} strokeWidth={3} aria-hidden className="text-[var(--cs-deep)]" />
+                    {legacy ? 'FIND:' : <Search size={17} />} <span>Case ID</span>
+                  </div>
+                  <div
+                    className={cn(
+                      'mt-6 text-[0.72rem] sm:text-base',
+                      legacy && 'border-x border-t border-[#aaa] bg-white uppercase sm:text-sm',
+                    )}
+                  >
+                    {[['ID', 'Name', 'Programme', 'Status'], ...records].map(([id, name, programme, status], i) => (
+                      <div
+                        key={id}
+                        className={cn(
+                          'grid grid-cols-[20%_1fr_38%] items-center border-b sm:grid-cols-[17%_33%_30%_20%]',
+                          i ? 'h-14' : 'h-9 text-xs font-bold',
+                          legacy
+                            ? 'border-[#aaa] *:flex *:h-full *:items-center *:border-r *:border-[#aaa] *:px-1 sm:*:px-4'
+                            : 'border-line',
+                          legacy && i === 0 && 'bg-[#d6d6d2]',
+                        )}
+                      >
+                        <span>{id}</span>
+                        <span className={cn(!legacy && i > 0 && 'font-bold text-[#005ea2] underline')}>{name}</span>
+                        <span className="max-sm:hidden! sm:pl-4">{programme}</span>
+                        <span>
+                          {!legacy && i ? (
+                            <span className="rounded-md bg-[var(--cs-tint)] px-1.5 py-1 text-[0.7rem] font-semibold sm:px-3 sm:text-sm">
+                              {status}
                             </span>
-                            {last ? (
-                              <span
-                                className="cs-live ml-2.5 hidden rounded-full md:inline bg-[var(--cs-soft)]/20 px-2.5 py-0.5 text-[0.75rem] font-bold text-white"
-                                style={delay}
-                              >
-                                Live
-                              </span>
-                            ) : (
-                              <span className="mx-2 hidden h-px flex-1 overflow-hidden bg-white/10 md:block">
-                                <span className="cs-seg block h-full origin-left bg-[var(--cs-soft)]" style={delay} />
-                              </span>
-                            )}
-                          </span>
-                        </td>
-                      )
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                          ) : (
+                            status
+                          )}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+            <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg">
+              <div
+                className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-navy shadow-[0_0_0_1px_white]"
+                style={{ left: `${position}%` }}
+              />
+              <span
+                style={{ left: `clamp(1.375rem, ${position}%, 100% - 1.375rem)` }}
+                className="absolute top-[6.125rem] grid size-11 sm:top-[6.875rem] -translate-1/2 place-items-center rounded-full bg-navy text-white shadow-lg ring-2 ring-white"
+              >
+                <ChevronsLeftRight size={20} />
+              </span>
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={position}
+              aria-label="Compare legacy and React case search"
+              aria-valuetext={`${position}% legacy, ${100 - position}% React`}
+              onChange={(e) => setPosition(Number(e.target.value))}
+              className="cs-compare-input absolute inset-0 size-full cursor-ew-resize opacity-0"
+            />
           </div>
-        </div>
+          <figcaption className="mt-4 text-sm leading-relaxed text-white/70">
+            Illustrative reconstruction with fictional data. The original government screens and code are confidential.
+          </figcaption>
+        </figure>
       </div>
     </section>
   )

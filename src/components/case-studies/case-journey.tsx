@@ -1,125 +1,87 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import type { CaseStory, Project } from '@/types/content'
-import { useInView } from '@/hooks/use-in-view'
+import { useState } from 'react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import type { CaseStory } from '@/types/content'
 import { cn } from '@/lib/cn'
 import PhoneFrame from '@/components/visuals/phone-frame'
 import ScaledScreen from '@/components/visuals/scaled-screen'
 import { SCREEN_SIZE } from '@/components/visuals/screens/screen-size'
 import VccsJourneyScreen from '@/components/visuals/screens/vccs-journey-screen'
 
-const STEP_MS = 4200
-
-type Props = {
-  story: Extract<CaseStory, { mode: 'journey' }>
-  steps: Project['caseStudy']['flow']['steps']
-}
-
-export default function CaseJourney({ story, steps }: Props) {
-  const [ref, inView] = useInView<HTMLDivElement>()
+export default function CaseJourney(story: Pick<Extract<CaseStory, { mode: 'journey' }>, 'title' | 'lead' | 'steps'>) {
   const [active, setActive] = useState(0)
-  const [auto, setAuto] = useState(true)
-
-  useEffect(() => {
-    if (!inView || !auto || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const timer = window.setTimeout(() => setActive((value) => (value + 1) % steps.length), STEP_MS)
-    return () => window.clearTimeout(timer)
-  }, [active, auto, inView, steps.length])
-
+  const { steps } = story
+  const step = steps[active]!
+  const control =
+    'grid size-11 place-items-center rounded-full border border-white/40 transition-colors enabled:hover:bg-white enabled:hover:text-navy disabled:opacity-30'
   return (
     <section
-      aria-labelledby="journey-title"
       id="story"
+      aria-labelledby="journey-title"
       data-chapter="Journey"
-      className="cs-chapter relative overflow-hidden bg-[var(--cs-deep)] py-24 text-white md:py-32"
+      className="cs-chapter cs-section overflow-hidden bg-[var(--cs-deep)] text-white"
     >
-      <div aria-hidden className="cs-grid-bg absolute inset-0 opacity-[0.07]" />
-      <div ref={ref} className="wrapper relative grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-6">
-          <p className="cs-eyebrow cs-chapter-eyebrow text-white/60">The Journey</p>
-          <h2 id="journey-title" className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em]">
+      <div className="wrapper grid items-center gap-9 md:grid-cols-[1.15fr_1fr] md:gap-12">
+        <div className="relative z-10 max-w-[35rem]">
+          <p className="cs-eyebrow cs-chapter-eyebrow text-white/70">Student journey</p>
+          <h2 id="journey-title" className="section-title mt-5 text-white">
             {story.title}
           </h2>
-          <p className="text-lead mt-5 max-w-[34rem] text-white/70">{story.lead}</p>
-          <ol className="mt-10 space-y-1.5">
-            {steps.map((step, index) => {
-              const current = index === active
-              return (
-                <li key={step.title}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActive(index)
-                      setAuto(false)
-                    }}
-                    aria-current={current ? 'step' : undefined}
-                    className={cn(
-                      'group relative w-full overflow-hidden rounded-2xl px-5 py-4 text-left transition-[background-color] duration-500',
-                      current ? 'bg-white/[0.08]' : 'hover:bg-white/[0.04]',
-                    )}
-                  >
-                    <span className="flex items-baseline gap-4">
-                      <span
-                        className={cn(
-                          'text-[0.8125rem] font-bold tabular-nums transition-colors duration-300',
-                          current ? 'text-white' : 'text-white/40',
-                        )}
-                      >
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <span className="flex-1">
-                        <span
-                          className={cn(
-                            'block text-xl font-bold tracking-[-0.02em] transition-colors duration-300',
-                            current ? 'text-white' : 'text-white/55 group-hover:text-white/80',
-                          )}
-                        >
-                          {step.title}
-                        </span>
-                        <span
-                          className={cn(
-                            'grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]',
-                            current ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
-                          )}
-                        >
-                          <span className="overflow-hidden">
-                            <span className="block pt-1.5 text-[0.9375rem] leading-relaxed text-white/70">{step.detail}</span>
-                          </span>
-                        </span>
-                      </span>
-                    </span>
-                    <span aria-hidden className="absolute inset-x-5 bottom-0 h-px bg-white/10">
-                      {current && (
-                        <span
-                          key={`${active}-${auto}`}
-                          className={cn('block h-full origin-left bg-white/70', auto && inView ? 'cs-step-progress' : 'scale-x-100')}
-                          style={{ animationDuration: `${STEP_MS}ms` }}
-                        />
-                      )}
-                    </span>
-                  </button>
-                </li>
-              )
-            })}
+          <p className="mt-5 text-lg leading-relaxed text-white/75">{story.lead}</p>
+          <ol className="mt-7 flex gap-2 sm:gap-3 md:mt-10">
+            {steps.map((item, i) => (
+              <li key={item.title} className="flex-1">
+                <button
+                  type="button"
+                  className={cn(
+                    'w-full border-b-2 py-3 text-left text-sm font-bold tabular-nums transition-colors hover:text-white',
+                    active === i ? 'border-white text-white' : 'border-white/20 text-white/60',
+                  )}
+                  aria-current={active === i ? 'step' : undefined}
+                  aria-label={`Step ${i + 1}: ${item.title}`}
+                  onClick={() => setActive(i)}
+                >
+                  0{i + 1}
+                </button>
+              </li>
+            ))}
           </ol>
+          <div className="mt-5 flex items-center justify-between gap-3">
+            <h3 className="text-2xl font-bold tracking-tight">{step.title}</h3>
+            <div className="flex gap-2">
+              <button className={control} type="button" aria-label="Previous step" disabled={!active} onClick={() => setActive(active - 1)}>
+                <ArrowLeft size={19} />
+              </button>
+              <button
+                className={control}
+                type="button"
+                aria-label="Next step"
+                disabled={active === steps.length - 1}
+                onClick={() => setActive(active + 1)}
+              >
+                <ArrowRight size={19} />
+              </button>
+            </div>
+          </div>
+          <p className="mt-3 min-h-[5em] leading-relaxed text-white/80" aria-live="polite">
+            <span className="sr-only">{step.title}: </span>
+            {step.detail}
+          </p>
         </div>
-
-        <div className="relative lg:col-span-5 lg:col-start-8">
+        <figure className="relative isolate mx-auto w-[min(75%,16rem)]">
           <div
             aria-hidden
-            className="absolute left-1/2 top-1/2 size-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(148_163_184/0.22),transparent)]"
+            className="absolute top-1/2 left-1/2 -z-10 aspect-square w-[180%] -translate-1/2 rounded-full border border-white/15 bg-[radial-gradient(circle,#425370,transparent_72%)] shadow-[0_0_0_52px_#ffffff06,0_0_0_106px_#ffffff04]"
           />
-          <div className="relative mx-auto w-[min(78%,20rem)]">
-            <PhoneFrame>
-              <ScaledScreen {...SCREEN_SIZE.mobile} label={`Illustrative VCCS phone screen: ${steps[active]?.title ?? ''}`}>
-                <div key={active} className="cs-screen-swap h-full">
-                  <VccsJourneyScreen step={active} />
-                </div>
-              </ScaledScreen>
-            </PhoneFrame>
-          </div>
-        </div>
+          <PhoneFrame>
+            <ScaledScreen {...SCREEN_SIZE.mobile} label={`Illustrative VCCS screen: ${step.title}`}>
+              <div key={active} className="cs-screen-swap h-full">
+                <VccsJourneyScreen step={active} />
+              </div>
+            </ScaledScreen>
+          </PhoneFrame>
+        </figure>
       </div>
     </section>
   )

@@ -1,5 +1,11 @@
 import type { Project } from '@/types/content'
 
+export const exampleMatches = [
+  { name: 'Software Engineering', score: 94 },
+  { name: 'Data Science', score: 89 },
+  { name: 'Computer Science', score: 87 },
+]
+
 export const projects: Project[] = [
   {
     slug: 'vccs',
@@ -37,78 +43,72 @@ export const projects: Project[] = [
         height: 864,
         alt: 'A quiet university library atrium with tall concrete arches in soft slate light',
       },
-      kicker: 'From uncertainty to a confident degree choice',
+      kicker: 'AI career guidance',
       story: {
         mode: 'journey',
-        title: 'One Student, Five Moments',
-        lead: 'Follow a student through VCCS. Each step changes what the product shows, from first visit to a booked consultation.',
-      },
-      hotspots: [
-        { x: 60, y: 11, title: 'The answer first', body: 'Overall fit and the student’s context lead the report, before any detail.' },
-        { x: 36, y: 42, title: 'Explainable interests', body: 'Six RIASEC areas as simple bars, so students see why a field fits them.' },
-        { x: 78, y: 42, title: 'Ranked, not overwhelming', body: 'Five degrees, ordered by fit, each with its field and a single score.' },
-        { x: 56, y: 84, title: 'Progress that motivates', body: 'Practice results as a gentle area chart that shows readiness over time.' },
-      ],
-    },
-    caseStudy: {
-      overview:
-        'VCCS was independently built from scratch — owning frontend (Next.js App Router), backend (FastAPI), MongoDB persistence, AI model fine-tuning, testing, and documentation end to end. It launched as a live platform at vccs.com.pk.',
-      audience:
-        'Intermediate and college students navigating degree and career choices — many visiting a digital career guidance tool for the first time and needing a self-explanatory path.',
-      problem:
-        'Students lacked a clear path from first visit to personalized recommendations and consultation outcomes. Early flows introduced too many decision points up front, causing drop-off before students completed their assessment.',
-      scope: [
-        'Public discovery pages designed to build trust before sign-up',
-        'Student onboarding flow with academic profiling and goal definition',
-        'Aptitude assessment powered by a fine-tuned Phi-4 model',
-        'Ranked degree recommendations with reasons for each match',
-        'Consultation-oriented student dashboard with roadmap and report history',
-        'WCAG-compliant interface with NextAuth authentication',
-      ],
-      challenges: [
-        'Keeping multi-step guidance intuitive for first-time users unfamiliar with digital assessment tools',
-        'Clearly separating discovery, assessment, and report phases so users always know where they stand',
-        'Making profiling feel guided and conversational rather than like repetitive form-filling',
-      ],
-      solution:
-        'Structured the entire experience around a single progressive path: lightweight discovery pages that build trust before sign-up, concise profiling steps, an aptitude engine backed by a Phi-4 model fine-tuned on the O*NET occupational dataset, and a clear report dashboard highlighting the next concrete step.',
-      architecture:
-        'Next.js App Router frontend with Tailwind CSS and NextAuth authentication, FastAPI backend with MongoDB persistence, and a Phi-4 model fine-tuned on O*NET occupational data. Public and authenticated states share reusable layout primitives.',
-      outcome:
-        'Launched publicly at vccs.com.pk with a structured onboarding-to-report journey. Students reach actionable degree recommendations with fewer backtracks, and the modular architecture makes extending new career pathways straightforward.',
-      limitations:
-        'Career guidance platforms require ongoing refinement as regional university programs, labor market trends, and recommendation logic evolve.',
-      learnings: [
-        'Guidance products win on clarity of the next step, not feature density.',
-        'Clear transitions between onboarding, testing, and report phases keep first-time users confident.',
-        'Removing decisions that do not directly serve the student outcome improves completion rates.',
-      ],
-      flow: {
+        title: 'From a first visit to a shortlist',
+        lead: 'Explore the five decisions a student makes along the way. The screens use a fictional student profile.',
         steps: [
-          { title: 'Discover', detail: 'Public pages explain the method and build trust before sign-up.' },
-          { title: 'Profile', detail: 'Academic background and goals, captured in short guided steps.' },
-          { title: 'Assess', detail: 'An AI-assisted aptitude and interest assessment.' },
-          { title: 'Report', detail: 'Ranked degree matches with the reasoning behind each.' },
-          { title: 'Consult', detail: 'A roadmap and consultation to turn the report into action.' },
+          {
+            title: 'Discover',
+            detail:
+              'Before asking for an account, I explain what the assessment covers, how long it takes and what the student will get back.',
+          },
+          {
+            title: 'Profile',
+            detail: 'A short sequence captures the student’s academic background and goals. Each prompt gives context for the next.',
+          },
+          {
+            title: 'Assess',
+            detail: 'Interest questions describe familiar activities. A running count makes it clear how much of the assessment remains.',
+          },
+          {
+            title: 'Report',
+            detail: 'Students see their strongest degree matches first. They can then compare the interests behind each recommendation.',
+          },
+          {
+            title: 'Consult',
+            detail:
+              'The report stays in the dashboard. Students can bring it into a conversation with a counsellor and plan their next steps.',
+          },
+        ],
+        report: {
+          title: 'A shortlist, not a verdict',
+          detail:
+            'In this example, Ayesha enjoys building apps and finding patterns in data. Software Engineering comes first, but Data Science is close behind. Seeing both gives her a specific question for her counsellor: how much time would she spend writing code in each programme?',
+        },
+        architecture: 'How an answer becomes a recommendation',
+        layers: [
+          {
+            name: 'Interface',
+            items: ['Next.js App Router', 'Tailwind CSS', 'NextAuth'],
+            role: 'Public pages, guided onboarding and the signed-in dashboard, with sessions handled by NextAuth.',
+          },
+          {
+            name: 'Services',
+            items: ['FastAPI', 'REST endpoints', 'Assessment scoring'],
+            role: 'FastAPI scores each assessment and serves results to the interface over REST.',
+          },
+          {
+            name: 'Data & AI',
+            items: ['MongoDB', 'Phi-4 (fine-tuned)', 'O*NET dataset'],
+            role: 'MongoDB stores profiles and reports; a Phi-4 model fine-tuned on O*NET turns answers into ranked degree matches.',
+          },
         ],
       },
-      layers: [
-        {
-          name: 'Interface',
-          items: ['Next.js App Router', 'Tailwind CSS', 'NextAuth'],
-          role: 'Public pages, guided onboarding and the signed-in dashboard, with sessions handled by NextAuth.',
-        },
-        {
-          name: 'Services',
-          items: ['FastAPI', 'REST endpoints', 'Assessment scoring'],
-          role: 'FastAPI scores each assessment and serves results to the interface over REST.',
-        },
-        {
-          name: 'Data & AI',
-          items: ['MongoDB', 'Phi-4 (fine-tuned)', 'O*NET dataset'],
-          role: 'MongoDB stores profiles and reports; a Phi-4 model fine-tuned on O*NET turns answers into ranked degree matches.',
-        },
-      ],
+    },
+    caseStudy: {
+      deck: 'I built the Virtual Career Counselling System to help students compare degree options and understand why each one might fit.',
+      headline: 'How do you choose a degree when you’re still discovering your interests?',
+      problem:
+        'For students finishing college, deciding what to study can come before they know which careers exist. The first version of VCCS added to that uncertainty by asking them to make too many choices before they could start.',
+      overview:
+        'I designed a single route through the assessment. Students could preview the process, answer questions in stages and leave with a ranked list to discuss with a counsellor. I built the interface, trained the recommendation model and took the product live.',
+      result: 'A starting point for a real conversation',
+      outcome:
+        'VCCS launched publicly at vccs.com.pk. Students can now complete an assessment, revisit a report and book a consultation without having to piece together guidance from separate tools.',
+      reflection:
+        'A match score is only useful if a student can question it. My next priority would be to keep programme options current as universities change their offerings.',
     },
   },
   {
@@ -121,7 +121,7 @@ export const projects: Project[] = [
       'One source of truth for every approval status',
       'Shipped Express REST endpoints that unblocked sprints',
     ],
-    client: 'MindsTek AI',
+    client: 'Minds Tek AI',
     sector: 'Enterprise SaaS',
     start: 'Sep 2025',
     end: 'Jan 2026',
@@ -145,83 +145,66 @@ export const projects: Project[] = [
         height: 864,
         alt: 'A bright white desk with a red mug and the grid-like shadow of window blinds',
       },
-      kicker: 'Spreadsheet chaos, replaced by one approval queue',
+      kicker: 'Workforce operations',
       story: {
         mode: 'lifecycle',
-        title: 'Run the Approval Lifecycle',
-        lead: 'One status drives every screen. Push a timesheet through the real workflow and watch the queue, the row and the audit trail respond.',
+        title: 'Follow one week of work',
+        lead: 'Submit Emma’s hours, then take the reviewer’s seat. Request a correction or approve the week and watch the same record change for both roles.',
+        roles: [
+          {
+            role: 'Employee',
+            before: 'Send a sheet and wait for a reply.',
+            after: 'Check daily totals, submit once and see any revision notes alongside the entry.',
+          },
+          {
+            role: 'Reviewer',
+            before: 'Find the latest version in an email thread.',
+            after: 'Work through one queue of pending and resubmitted weeks, with changes attached.',
+          },
+          {
+            role: 'Manager',
+            before: 'Reconcile separate files before reporting.',
+            after: 'Filter approved hours by period and team without interrupting daily reviews.',
+          },
+        ],
         actions: [
           { label: 'Submit timesheet', from: 0, to: 1, log: 'Emma submitted 37.5 hours for review' },
           { label: 'Request changes', from: 1, to: 2, log: 'Hannah requested changes: Wednesday below policy' },
           { label: 'Resubmit', from: 2, to: 1, log: 'Emma added a note and resubmitted' },
           { label: 'Approve', from: 1, to: 3, log: 'Hannah approved the timesheet; it is now locked' },
         ],
-      },
-      hotspots: [
-        { x: 52, y: 27, title: 'Project-by-day grid', body: 'Hours entered like a spreadsheet, but validated as they are typed.' },
-        { x: 60, y: 55, title: 'Live daily totals', body: 'Short days turn red immediately, long before an approver sees them.' },
-        { x: 46, y: 70, title: 'Policy check', body: 'Rules are explained in plain language with the fix right next to them.' },
-        { x: 90, y: 94, title: 'One clear action', body: 'Save or submit; the status changes once and every role sees it.' },
-      ],
-    },
-    caseStudy: {
-      overview:
-        'Built as part of ERP-style delivery at Minds Tek AI Corporation, covering timesheet submissions, multi-step approvals, dashboards, contracts, and reporting across internal teams inside one operational platform.',
-      audience:
-        'Employees submitting weekly hours, reviewers clearing pending approval queues, and managers tracking utilization and operational reports.',
-      problem:
-        'Manual, spreadsheet-heavy timesheet tracking slowed approvals, hid pending items across emails and shared sheets, and left managers without reliable reporting across periods and teams.',
-      scope: [
-        'Employee draft and submission workflows with validation',
-        'Single structured reviewer queue for pending, revised, and approved timesheets',
-        'Role-based dashboards showing each user only what matters to their job',
-        'Virtualized, filterable manager reporting tables built for high row counts',
-        'Node.js and Express REST endpoints for timesheet workflows',
-        'MySQL fixes to keep approval status and reporting data consistent',
-      ],
-      challenges: [
-        'Representing draft, submitted, needs-revision, rejected, and approved states clearly without UI noise',
-        'Eliminating rendering bottlenecks on data-heavy ERP tables with thousands of rows',
-        'Supporting manager analytics without cluttering day-to-day operational screens',
-      ],
-      solution:
-        'Treated the approval lifecycle as a finite state machine so every UI action and badge derives from one authoritative status field rather than scattered boolean flags. Migrated the table layer to TanStack Table with virtualization and infinite scroll, standardized forms on React Hook Form, and shipped supporting Express/MySQL fixes to keep sprints moving.',
-      architecture:
-        'React and TypeScript workflow frontend with Tailwind CSS, TanStack Table (virtualized), and React Hook Form, paired with Node.js / Express REST APIs and MySQL data layers. Client repositories remain private under NDA.',
-      outcome:
-        'Replaced spreadsheet chasing with a unified reviewer queue, reduced approval round-trips, kept large operational tables fast at scale, and established reusable patterns carried over to sibling ERP modules.',
-      limitations:
-        'Approval chains mirror real business rules; complex edge cases like delegations, partial approvals, and retroactive edits require tight coordination with operations stakeholders.',
-      learnings: [
-        'Treating approval status as one authoritative state eliminates scattered UI edge-case bugs.',
-        'Reporting belongs inside the workflow from day one rather than bolted on afterward.',
-        'Strict role separation in the interface makes every user faster without sacrificing control.',
-      ],
-      flow: {
         steps: [
-          { title: 'Draft', detail: 'Employees log hours with inline validation.' },
-          { title: 'Submitted', detail: 'The timesheet enters a single reviewer queue.' },
-          { title: 'Needs Revision', detail: 'Returned with notes, corrected and resubmitted.' },
-          { title: 'Approved', detail: 'Locked, then flows straight into reporting.' },
+          { title: 'Draft', detail: 'Emma enters her hours for the week.' },
+          { title: 'In review', detail: 'Hannah can approve or return the entry.' },
+          { title: 'Revision', detail: 'Emma can explain the short day and resubmit.' },
+          { title: 'Approved', detail: 'The week is locked and included in reports.' },
+        ],
+        performance: [
+          {
+            title: 'Render only the visible rows',
+            detail:
+              'Manager reports could contain thousands of entries. I paired TanStack Table with virtualisation and infinite scroll so the browser only had to draw the rows around the viewport.',
+          },
+          {
+            title: 'Keep the queue and reports in sync',
+            detail:
+              'I validated entries with React Hook Form and enforced role permissions in Express. Both the reviewer queue and the reporting queries read the same status column in MySQL.',
+          },
         ],
       },
-      layers: [
-        {
-          name: 'Interface',
-          items: ['React + TypeScript', 'TanStack Table (virtualized)', 'React Hook Form'],
-          role: 'Typed React screens for each role, with virtualized tables and validated entry forms.',
-        },
-        {
-          name: 'Services',
-          items: ['Node.js', 'Express REST APIs', 'Role-based access'],
-          role: 'Express APIs enforce who can submit, review and approve, and move timesheets between states.',
-        },
-        {
-          name: 'Data',
-          items: ['MySQL', 'Single approval status', 'Reporting queries'],
-          role: 'One status column in MySQL drives every screen, so reports always match the approval queue.',
-        },
-      ],
+    },
+    caseStudy: {
+      deck: 'A weekly approval system that brings time entry, review and reporting into one shared record.',
+      headline: 'Three teams, three versions of the same week.',
+      problem:
+        'An employee could correct a spreadsheet while a reviewer still had the original open. Managers had to work out which file to trust before they could report on hours.',
+      overview:
+        'At Minds Tek AI, I mapped what each role needed to decide. I built the workflow as a state machine: one status determines who can act and what they can do next.',
+      result: 'One status across the ERP',
+      outcome:
+        'A shared queue replaced spreadsheet handoffs. Reviewers can follow corrections on the original entry, and managers can work with large reports without the lag of rendering every row.',
+      reflection:
+        'A returned week is not a rejected week. Making that distinction explicit helped me design reusable approval patterns for other ERP modules. Delegation and retroactive edits still need their own business rules.',
     },
   },
   {
@@ -258,83 +241,61 @@ export const projects: Project[] = [
         height: 864,
         alt: 'A civic plaza at blue hour in front of a columned public building and a city skyline',
       },
-      kicker: 'A public service rebuilt while residents kept using it',
+      kicker: 'Public service migration',
       story: {
         mode: 'migration',
-        title: 'Legacy In, React Out',
-        lead: 'Drag across the screen to compare a legacy Java page with its rebuilt React module. Every module went through the same careful path.',
+        title: 'The same case, before and after',
+        lead: 'Drag the divider to compare a case search. The layout changes, but the case IDs, names and statuses must agree.',
         legacyLabel: 'Legacy Java',
-        modernLabel: 'Rebuilt in React',
-        modules: ['Search & listings', 'Applications', 'Service directory', 'Profiles', 'Notifications', 'Reporting'],
-        boardTitle: 'Module by Module',
-        boardNote: 'Every module followed the same five steps, one ticket at a time, so live operations never paused.',
-      },
-      hotspots: [
-        { x: 24, y: 18, title: 'Familiar navigation', body: 'A government masthead and plain primary navigation residents already trust.' },
-        { x: 42, y: 30, title: 'Search first', body: 'What and where, side by side, with one obvious action.' },
-        { x: 11, y: 52, title: 'Plain filters', body: 'Large checkboxes and clear groups that work with a keyboard and screen reader.' },
-        { x: 55, y: 58, title: 'Accessible listings', body: 'Underlined titles, readable metadata and tags instead of dense cards.' },
-      ],
-    },
-    caseStudy: {
-      overview:
-        'Contributed as a contract Frontend Engineer with the NYC Office of Technology & Innovation (NYC OTI), helping migrate WorkerConnect — a live New York City government workforce platform — from legacy Java to React.',
-      audience:
-        'Municipal workforce coordinators, supervisors, and operations administrators who depend on screen stability and predictable workflows every day.',
-      problem:
-        'A live government platform relied on aging Java modules with accumulated technical debt. Modernization had to happen incrementally without disrupting active business rules or daily municipal operations.',
-      scope: [
-        'Mapping legacy Java workflows and the business rules behind them',
-        'Rebuilding assigned operational modules from Java into modern React.js',
-        'Integrating rebuilt screens cleanly with existing enterprise backend REST APIs',
-        'Debugging production issues and stabilizing inconsistent API response handling',
-        'Regression testing rebuilt modules against the original screens',
-        'Delivering ticket-scoped updates inside an active Agile release cycle',
-      ],
-      challenges: [
-        'Shipping production-ready modules from the very first sprint despite minimal onboarding',
-        'Reverse-engineering undocumented legacy enterprise rules and screen behaviors accurately',
-        'Improving API reliability and error states without breaking established operational workflows',
-      ],
-      solution:
-        'Independently mapped legacy module behavior and API contracts before rewriting each screen, kept every PR tightly scoped to approved tickets to control blast radius, and strengthened client-side data handling and state predictability.',
-      architecture:
-        'Production React.js frontend integrated with existing NYC government REST APIs, delivered under strict ticket-scoped regression testing. Source repositories remain private per government NDA.',
-      outcome:
-        'Delivered modernized React modules directly into live New York City operations from sprint one with zero downtime or workflow regressions.',
-      limitations:
-        'Mission-critical public-sector platforms demand disciplined regression testing and conservative release scoping, limiting sweeping architectural rewrites.',
-      learnings: [
-        'Product thinking is just as critical during migrations and maintenance as in greenfield builds.',
-        'Predictability and regression discipline build real trust on mission-critical teams.',
-        'Small workflow stability fixes create outsized daily value for operational users.',
-      ],
-      flow: {
+        modernLabel: 'React rebuild',
+        checks: [
+          { title: 'Records', detail: 'Does the same search return the same case IDs, names and statuses?' },
+          { title: 'Permissions', detail: 'Can a coordinator see and change only the cases their role allows?' },
+          { title: 'Edge cases', detail: 'Can the user tell an empty search result from a failed request?' },
+        ],
+        boardTitle: 'A release plan for one module at a time',
+        boardNote:
+          'I used the existing Java screen as a reference for every ticket. The same sequence kept each change small enough to review, test and release within a sprint.',
         steps: [
-          { title: 'Map', detail: 'Document legacy Java behaviour and business rules.' },
-          { title: 'Contract', detail: 'Confirm REST API contracts and edge cases.' },
-          { title: 'Rebuild', detail: 'Recreate the module in React, scoped to its ticket.' },
-          { title: 'Verify', detail: 'Regression-test against the legacy behaviour.' },
-          { title: 'Release', detail: 'Ship into live operations with zero downtime.' },
+          {
+            title: 'Trace the existing behaviour',
+            detail:
+              'I followed the Java flow for each user role and recorded the fields, permissions and business rules that weren’t documented.',
+          },
+          {
+            title: 'Check the API contract',
+            detail:
+              'I traced the responses behind each state, including empty results and unexpected data, before deciding what the React screen should render.',
+          },
+          {
+            title: 'Rebuild within the ticket',
+            detail:
+              'I translated the assigned behaviour into typed React components. Unrelated screens and the enterprise REST services stayed in place.',
+          },
+          {
+            title: 'Test for parity',
+            detail:
+              'I replayed the original steps against both versions and checked the resulting records, available actions and error handling.',
+          },
+          {
+            title: 'Release and repeat',
+            detail: 'Small pull requests let the team review a single change and release it alongside the modules still running on Java.',
+          },
         ],
       },
-      layers: [
-        {
-          name: 'Interface',
-          items: ['React modules', 'TypeScript', 'Role-based screens'],
-          role: 'Each legacy screen rebuilt as a React module that keeps the role-based flow residents already know.',
-        },
-        {
-          name: 'Integration',
-          items: ['Enterprise REST APIs', 'Response handling', 'Error states'],
-          role: 'The new modules talk to the existing enterprise APIs, with consistent response handling and clear error states.',
-        },
-        {
-          name: 'Delivery',
-          items: ['Ticket-scoped PRs', 'Regression testing', 'Agile releases'],
-          role: 'Small, ticket-scoped pull requests, regression-tested against legacy behaviour and released each sprint.',
-        },
-      ],
+    },
+    caseStudy: {
+      deck: 'Moving a live New York City workforce platform from Java to React without interrupting daily operations.',
+      headline: 'The service had to stay open.',
+      problem:
+        'Coordinators and supervisors relied on Worker Connect every day. Even a small change to a role permission or a search result could stop someone from completing a case.',
+      overview:
+        'I joined the NYC Office of Technology & Innovation on contract. My job was to rebuild assigned modules while preserving the business rules embedded in the old Java screens. With little onboarding, I had to learn those rules from the running product.',
+      result: 'In production from the first sprint',
+      outcome:
+        'The team released my React modules into live city operations without downtime or workflow regressions. Coordinators could continue their work while the migration progressed.',
+      reflection:
+        'The most valuable work was often invisible: handling an inconsistent response, retaining a familiar action or spotting a permission difference before release. Those checks mattered more than redesigning every screen.',
     },
   },
 ]

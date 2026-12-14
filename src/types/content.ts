@@ -17,48 +17,36 @@ export type NavLink = {
   label: string
 }
 
-type Hotspot = { x: number; y: number; title: string; body: string }
+type StoryStep = { title: string; detail: string }
 
-export type CaseStory =
-  | { mode: 'journey'; title: string; lead: string }
-  | {
-      mode: 'lifecycle'
-      title: string
-      lead: string
-      actions: Array<{ label: string; from: number; to: number; log: string }>
-    }
-  | {
-      mode: 'migration'
-      title: string
-      lead: string
-      legacyLabel: string
-      modernLabel: string
-      modules: string[]
-      boardTitle: string
-      boardNote: string
-    }
+type Story = { title: string; lead: string; steps: StoryStep[] }
+export type CaseStory = Story &
+  (
+    | { mode: 'journey'; report: StoryStep; architecture: string; layers: Array<{ name: string; items: string[]; role: string }> }
+    | {
+        mode: 'lifecycle'
+        roles: Array<{ role: string; before: string; after: string }>
+        actions: Array<{ label: string; from: number; to: number; log: string }>
+        performance: StoryStep[]
+      }
+    | { mode: 'migration'; checks: StoryStep[]; legacyLabel: string; modernLabel: string; boardTitle: string; boardNote: string }
+  )
 
 type CaseIdentity = {
   palette: { accent: string; soft: string; tint: string; deep: string; tone: 'dark' | 'light' }
   heroImage: ImageAsset
   kicker: string
   story: CaseStory
-  hotspots: Hotspot[]
 }
 
 type CaseStudy = {
-  overview: string
-  audience: string
+  deck: string
+  headline: string
   problem: string
-  scope: string[]
-  challenges: string[]
-  solution: string
-  architecture: string
+  overview: string
+  result: string
   outcome: string
-  limitations: string
-  learnings: string[]
-  flow: { steps: Array<{ title: string; detail: string }> }
-  layers: Array<{ name: string; items: string[]; role: string }>
+  reflection: string
 }
 
 type ProjectVisuals = {

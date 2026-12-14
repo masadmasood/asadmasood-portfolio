@@ -283,9 +283,9 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    font-size: 0.8125rem;
+    font-size: clamp(0.6875rem, 1.15vw, 0.8125rem);
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--cs-accent, var(--color-detail));
   }
@@ -311,13 +311,47 @@
     font-variant-numeric: tabular-nums;
     line-height: 1;
   }
-  .cs-scope-number {
-    display: block;
-    font-size: clamp(2rem, 3.4vw, 2.75rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    color: var(--cs-accent);
+  .cs-section {
+    padding-block: clamp(4rem, 7.25vw, 6.75rem);
+  }
+  .cs-copy {
+    font-size: clamp(1.0625rem, 1.36vw, 1.25rem);
+    line-height: 1.62;
+  }
+  .cs-cover {
+    --shade: 255 255 255;
+  }
+  .cs-hero-dark {
+    --shade: 8 18 36;
+  }
+  .cs-cover-shade {
+    background:
+      linear-gradient(90deg, rgb(var(--shade) / 0.87), rgb(var(--shade) / 0.53) 43%, transparent 76%),
+      linear-gradient(180deg, rgb(var(--shade) / 0.66), transparent 29% 64%, rgb(var(--shade) / 0.9));
+  }
+  .cs-article .text-white :focus-visible {
+    outline-color: white;
+  }
+  @media (max-width: 63.99rem) {
+    .cs-cover-shade {
+      background:
+        linear-gradient(90deg, rgb(var(--shade) / 0.8), rgb(var(--shade) / 0.24)),
+        linear-gradient(180deg, rgb(var(--shade) / 0.65), transparent 25%, rgb(var(--shade) / 0.35) 56%, rgb(var(--shade) / 0.94));
+    }
+  }
+  @media (max-width: 39.99rem) {
+    .cs-cover-shade {
+      background:
+        linear-gradient(90deg, rgb(var(--shade) / 0.84), rgb(var(--shade) / 0.25)),
+        linear-gradient(180deg, transparent 18%, rgb(var(--shade) / 0.3) 44%, rgb(var(--shade) / 0.95));
+    }
+  }
+  @media (min-width: 48rem) {
+    .cs-role-row {
+      grid-template-columns: 1.1fr 1.8fr 1.25rem 2.25fr;
+      align-items: center;
+      column-gap: clamp(1rem, 3vw, 3rem);
+    }
   }
   .cs-grid-bg {
     background-image:

@@ -1,48 +1,66 @@
+import { ArrowRight, BriefcaseBusiness, ClipboardCheck, ChartNoAxesCombined } from 'lucide-react'
 import type { Project } from '@/types/content'
-import LineReveal from '@/components/ui/line-reveal'
 import Reveal from '@/components/ui/reveal'
+import { cn } from '@/lib/cn'
+
+const roles = [BriefcaseBusiness, ClipboardCheck, ChartNoAxesCombined]
 
 export default function CaseOverview({ project }: { project: Project }) {
-  const { caseStudy } = project
+  const { headline, problem, overview } = project.caseStudy
+  const { story } = project.identity
+  const civic = story.mode === 'migration'
   return (
-    <section aria-label="Overview" id="overview" data-chapter="Overview" className="cs-chapter bg-canvas section-padding">
-      <div className="wrapper grid gap-14 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-7">
-          <p className="cs-eyebrow cs-chapter-eyebrow">Overview</p>
-          <LineReveal
-            as="p"
-            text={caseStudy.overview}
-            stagger={70}
-            className="mt-6 text-[clamp(1.5rem,2.6vw,2.25rem)] font-medium leading-[1.3] tracking-[-0.02em] text-navy"
-          />
-        </div>
-        <div className="space-y-9 lg:col-span-4 lg:col-start-9 lg:pt-12">
-          <Reveal>
-            <p className="cs-eyebrow">The Problem</p>
-            <p className="text-lead mt-3 text-slate">{caseStudy.problem}</p>
-          </Reveal>
-          <Reveal delay={120}>
-            <p className="cs-eyebrow">Who It Serves</p>
-            <p className="text-lead mt-3 text-slate">{caseStudy.audience}</p>
+    <section id="overview" data-chapter="Brief" aria-labelledby="brief-title" className="cs-chapter cs-section">
+      <div className="wrapper">
+        <div className={cn('grid gap-7 md:gap-12', civic ? 'md:grid-cols-[1fr_2fr]' : 'md:grid-cols-2')}>
+          <div>
+            <p className="cs-eyebrow cs-chapter-eyebrow">
+              {civic ? 'The constraint' : story.mode === 'journey' ? 'The question' : 'The handoff'}
+            </p>
+            <h2 id="brief-title" className="section-title mt-5 max-w-[21ch]">
+              {headline}
+            </h2>
+          </div>
+          <Reveal className={cn('cs-copy space-y-4', civic && 'lg:columns-2 lg:gap-10 lg:space-y-0 lg:[&>p]:break-inside-avoid')}>
+            <p>{problem}</p>
+            <p>{overview}</p>
           </Reveal>
         </div>
-      </div>
-
-      <div className="wrapper mt-20 md:mt-24">
-        <p className="cs-eyebrow">What I Delivered</p>
-        <ol className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-12">
-          {caseStudy.scope.map((item, index) => (
-            <li key={item}>
-              <Reveal delay={(index % 3) * 65}>
-                <span className="cs-scope-number">{String(index + 1).padStart(2, '0')}</span>
-                <span className="mt-4 block h-px w-full bg-line">
-                  <span className="cs-scope-bar block h-px w-full origin-left bg-[var(--cs-accent)]" />
-                </span>
-                <p className="mt-5 text-[1.0625rem] font-medium leading-snug text-navy">{item}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
+        {story.mode === 'lifecycle' && (
+          <section id="roles" data-chapter="Roles" aria-labelledby="roles-title" className="cs-chapter mt-12 md:mt-16">
+            <h3 id="roles-title" className="cs-eyebrow cs-chapter-eyebrow mb-5">
+              What changed for each role
+            </h3>
+            <div className="border-b border-line md:border-t">
+              <div className="cs-role-row hidden py-4 text-xs font-bold tracking-widest text-muted uppercase md:grid">
+                <span>Role</span>
+                <span>Spreadsheet</span>
+                <span />
+                <span className="text-[var(--cs-accent)]">Timesheet ERP</span>
+              </div>
+              {story.roles.map(({ role, before, after }, index) => {
+                const Icon = roles[index]!
+                return (
+                  <div key={role} className="cs-role-row grid gap-y-3 border-t border-line py-6 text-base leading-relaxed text-slate">
+                    <h4 className="flex items-center gap-3 text-lg font-bold text-navy">
+                      <Icon size={20} aria-hidden />
+                      {role}
+                    </h4>
+                    <p>
+                      <strong className="md:hidden">Before: </strong>
+                      {before}
+                    </p>
+                    <ArrowRight className="hidden text-[var(--cs-accent)] md:block" size={19} aria-hidden />
+                    <p className="font-medium text-navy">
+                      <strong className="md:hidden">After: </strong>
+                      {after}
+                    </p>
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        )}
       </div>
     </section>
   )

@@ -1,4 +1,5 @@
 import { CalendarDays, Check, ChevronLeft } from 'lucide-react'
+import { exampleMatches } from '@/data/projects'
 import { cn } from '@/lib/cn'
 import PhoneStatusBar from './phone-status-bar'
 import { VCCS_FONT } from './vccs-chart'
@@ -130,14 +131,10 @@ export default function VccsJourneyScreen({ step }: { step: number }) {
             </div>
           </div>
           <ul className="mx-5 mt-8 space-y-3">
-            {[
-              ['Software Engineering', 94],
-              ['Data Science', 89],
-              ['Computer Science', 87],
-            ].map(([name, value]) => (
+            {exampleMatches.map(({ name, score }) => (
               <li key={name} className="flex items-center justify-between rounded-xl bg-[#f1f5f9] px-4 py-3 text-[14px]">
                 <span className="font-medium">{name}</span>
-                <span className="font-bold">{value}%</span>
+                <span className="font-bold">{score}%</span>
               </li>
             ))}
           </ul>
