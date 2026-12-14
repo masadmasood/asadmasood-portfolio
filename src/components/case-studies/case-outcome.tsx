@@ -15,15 +15,15 @@ export default function CaseOutcome({ project, next }: { project: Project; next:
   return (
     <>
       <section aria-labelledby="outcome-title" id="outcome" data-chapter="Outcome" className="cs-chapter cs-section bg-surface">
-        <div className="wrapper grid gap-9 md:grid-cols-[1.25fr_1fr] md:gap-16 lg:gap-28">
+        <div className="wrapper grid justify-center gap-8 grid-cols-[minmax(0,48rem)]">
           <div>
             <p className="cs-eyebrow cs-chapter-eyebrow">Outcome</p>
-            <h2 id="outcome-title" className="section-title mt-5 max-w-[21ch]">
+            <h2 id="outcome-title" className="section-title mt-5">
               {result}
             </h2>
             <p className="cs-copy mt-5">{outcome}</p>
           </div>
-          <Reveal className="self-center border-t border-line pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-10">
+          <Reveal className="border-t border-line pt-7">
             <h3 className="card-title">What I took away</h3>
             <p className="mt-3 text-base leading-relaxed text-slate">{reflection}</p>
             <ButtonLink className="mt-6" variant="outline" href={mailto.project}>

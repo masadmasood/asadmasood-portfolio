@@ -26,7 +26,7 @@ export default function CaseMigration(
     >
       <div aria-hidden className="cs-grid-bg absolute inset-0 -z-10 opacity-[0.055]" />
       <div className="wrapper">
-        <div className="grid gap-5 md:grid-cols-2 md:items-end md:gap-12">
+        <div className="grid max-w-3xl gap-5">
           <div>
             <p className="cs-eyebrow cs-chapter-eyebrow text-white/70">Before &amp; after</p>
             <h2 id="migration-title" className="section-title mt-5 text-white">

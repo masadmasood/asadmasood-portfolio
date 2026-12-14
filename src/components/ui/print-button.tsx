@@ -10,11 +10,11 @@ export default function PrintButton({ label, className }: { label: string; class
       type="button"
       onClick={() => window.print()}
       className={cn(
-        'inline-flex items-center gap-2 rounded-full bg-[#1c1c1c] px-4 py-2 text-[0.75rem] font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-black active:scale-[0.97]',
+        'inline-flex min-h-11 items-center gap-2 rounded-full border border-[#1c1c1c] bg-transparent px-5 text-[0.8125rem] font-semibold text-[#1c1c1c] transition-colors hover:bg-white',
         className,
       )}
     >
-      <Printer size={14} strokeWidth={2} aria-hidden />
+      <Printer size={16} strokeWidth={2} aria-hidden />
       {label}
     </button>
   )

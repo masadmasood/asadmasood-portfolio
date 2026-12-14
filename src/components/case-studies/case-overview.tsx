@@ -1,7 +1,6 @@
 import { ArrowRight, BriefcaseBusiness, ClipboardCheck, ChartNoAxesCombined } from 'lucide-react'
 import type { Project } from '@/types/content'
 import Reveal from '@/components/ui/reveal'
-import { cn } from '@/lib/cn'
 
 const roles = [BriefcaseBusiness, ClipboardCheck, ChartNoAxesCombined]
 
@@ -12,16 +11,16 @@ export default function CaseOverview({ project }: { project: Project }) {
   return (
     <section id="overview" data-chapter="Brief" aria-labelledby="brief-title" className="cs-chapter cs-section">
       <div className="wrapper">
-        <div className={cn('grid gap-7 md:gap-12', civic ? 'md:grid-cols-[1fr_2fr]' : 'md:grid-cols-2')}>
+        <div className="mx-auto grid max-w-3xl gap-6">
           <div>
             <p className="cs-eyebrow cs-chapter-eyebrow">
               {civic ? 'The constraint' : story.mode === 'journey' ? 'The question' : 'The handoff'}
             </p>
-            <h2 id="brief-title" className="section-title mt-5 max-w-[21ch]">
+            <h2 id="brief-title" className="section-title mt-5">
               {headline}
             </h2>
           </div>
-          <Reveal className={cn('cs-copy space-y-4', civic && 'lg:columns-2 lg:gap-10 lg:space-y-0 lg:[&>p]:break-inside-avoid')}>
+          <Reveal className="cs-copy space-y-4">
             <p>{problem}</p>
             <p>{overview}</p>
           </Reveal>

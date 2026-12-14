@@ -16,7 +16,7 @@ const BODY = 'text-[0.8125rem] leading-[1.5] text-[#2b2b2b] sheet:text-[0.75rem]
 const CARD = 'rounded-[1.4rem] bg-white px-[1.1rem] pb-[0.95rem] pt-[0.875rem]'
 const PILL = 'shrink-0 rounded-full bg-[#ececec] px-2.5 py-[0.15rem] text-[0.6875rem] font-semibold text-[#1c1c1c]'
 /* left column of the A4 sheet: portrait and the Contact / Education cards share this width */
-const COLUMNS = 'sheet:grid-cols-[12.25rem_minmax(0,1fr)] sheet:gap-[0.875rem]'
+const COLUMNS = 'grid gap-[inherit] sheet:grid-cols-[12.25rem_minmax(0,1fr)]'
 
 const SKILL_ICONS: Record<string, LucideIcon> = {
   languages: Code2,
@@ -44,22 +44,22 @@ export default function Resume() {
   const { headings } = resume
 
   return (
-    <main className="resume-page text-[#1c1c1c] min-h-svh bg-[#efefef] py-6 font-[family-name:var(--font-poppins)]">
+    <main className="resume-page min-h-svh bg-[#efefef] pt-10 pb-6 font-[family-name:var(--font-poppins)] text-[#1c1c1c] sheet:pt-14">
       <div className="resume-frame mx-auto w-full px-4 sheet:w-[794px] sheet:px-0">
-        <div className="resume-toolbar mb-5 flex items-center justify-between sheet:mb-0 sheet:px-6">
+        <div className="resume-toolbar mb-8 flex items-center justify-between sheet:px-6">
           <a
             href={routes.section('about')}
-            className="group inline-flex items-center gap-2 rounded-full border border-[#1c1c1c]/40 px-4 py-2 text-[0.75rem] font-semibold text-[#1c1c1c] transition-colors hover:border-black hover:bg-white"
+            className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-[#1c1c1c] bg-[#1c1c1c] px-5 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-black"
           >
-            <ArrowLeft size={14} aria-hidden className="transition-transform group-hover:-translate-x-0.5" />
+            <ArrowLeft size={16} aria-hidden className="transition-transform group-hover:-translate-x-0.5" />
             {headings.back}
           </a>
           <PrintButton label={headings.print} />
         </div>
 
-        <article className="resume-sheet sheet:min-h-[1123px] sheet:px-6 sheet:py-[1.375rem]">
+        <article className="resume-sheet grid content-start gap-[1.09375rem] sheet:min-h-[1123px] sheet:px-6 sheet:pb-[1.375rem]">
           {/* header: portrait beside name, title, links and the About Me summary */}
-          <div className={cn('grid gap-5', COLUMNS)}>
+          <div className={COLUMNS}>
             <Reveal variant="soft">
               <Image
                 src={resume.portrait.src}
@@ -98,8 +98,8 @@ export default function Resume() {
           </div>
 
           {/* body: on phones the left column dissolves so Experience can follow Contact */}
-          <div className={cn('mt-[0.875rem] grid gap-[0.875rem]', COLUMNS)}>
-            <div className="contents sheet:flex sheet:flex-col sheet:gap-[0.875rem]">
+          <div className={COLUMNS}>
+            <div className="contents sheet:flex sheet:flex-col sheet:gap-[inherit]">
               <Reveal className={cn(CARD, 'order-1')}>
                 <Heading>{headings.contact}</Heading>
                 <ul className="mt-3.5 space-y-2.5">
@@ -169,7 +169,7 @@ export default function Resume() {
             </Reveal>
           </div>
 
-          <Reveal className={cn(CARD, 'mt-[0.875rem] px-5')}>
+          <Reveal className={cn(CARD, 'px-5')}>
             <Heading>{headings.skills}</Heading>
             <dl className="mt-3 grid gap-x-5 gap-y-3 sheet:grid-cols-3">
               {resume.skills.map((group) => {

@@ -8,7 +8,7 @@ export default function CaseDelivery({ story }: { story: Extract<CaseStory, { mo
   return (
     <>
       <section id="parity" data-chapter="Parity tests" aria-labelledby="parity-title" className="cs-chapter cs-section bg-surface">
-        <div className="wrapper grid items-start gap-9 md:grid-cols-[2fr_3fr] md:gap-16 lg:gap-24">
+        <div className="wrapper grid grid-cols-[minmax(0,48rem)] justify-center gap-9">
           <div>
             <p className="cs-eyebrow cs-chapter-eyebrow">Checks before release</p>
             <h2 id="parity-title" className="section-title mt-5">
@@ -46,8 +46,8 @@ export default function CaseDelivery({ story }: { story: Extract<CaseStory, { mo
         aria-labelledby="delivery-title"
         className="cs-chapter cs-section bg-[var(--cs-tint)]"
       >
-        <div className="wrapper grid items-start gap-10 md:grid-cols-[2fr_3fr] md:gap-16 lg:gap-24">
-          <div className="md:sticky md:top-28">
+        <div className="wrapper grid grid-cols-[minmax(0,48rem)] justify-center gap-10">
+          <div>
             <p className="cs-eyebrow cs-chapter-eyebrow">Migration process</p>
             <h2 id="delivery-title" className="section-title mt-5">
               {story.boardTitle}
