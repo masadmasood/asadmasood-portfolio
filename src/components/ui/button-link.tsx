@@ -34,7 +34,7 @@ export default function ButtonLink({
   tabIndex,
   onClick,
 }: Props) {
-  const classes = cn(VARIANT_CLASS[variant], 'group', className)
+  const classes = cn(VARIANT_CLASS[variant], 'group', arrow === 'left' && 'flex-row-reverse', className)
   const content = (
     <>
       <RollLabel>{children}</RollLabel>

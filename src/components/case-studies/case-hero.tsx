@@ -46,7 +46,10 @@ export default function CaseHero({ project }: { project: Project }) {
         />
         <div
           aria-hidden
-          className="absolute inset-0 -z-10"
+          className={cn(
+            'absolute inset-0 -z-10 max-md:after:absolute max-md:after:inset-0',
+            light ? 'max-md:after:bg-white/55' : 'max-md:after:bg-[var(--cs-deep)]/50',
+          )}
           style={{
             background: light
               ? 'linear-gradient(90deg, rgb(255 255 255 / 0.96) 0%, rgb(255 255 255 / 0.86) 42%, rgb(255 255 255 / 0.25) 100%), linear-gradient(180deg, transparent 60%, #fff 100%)'
@@ -92,13 +95,13 @@ export default function CaseHero({ project }: { project: Project }) {
           </p>
           <dl
             className={cn(
-              'rise mt-10 grid max-w-[52rem] grid-cols-2 gap-x-6 gap-y-5 rounded-[1.25rem] px-6 py-5 backdrop-blur-md sm:grid-cols-4 [animation-delay:600ms]',
-              light ? 'bg-white/70 shadow-[0_0_0_1px_rgb(0_0_0/0.06)]' : 'bg-white/[0.07] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)]',
+              'rise mt-9 grid max-w-[50rem] grid-cols-2 gap-x-6 gap-y-5 border-t pt-6 sm:grid-cols-4 [animation-delay:600ms]',
+              light ? 'border-black/20' : 'border-white/30',
             )}
           >
             {meta.map((item) => (
               <div key={item.label}>
-                <dt className={cn('text-[0.75rem] font-bold uppercase tracking-[0.12em]', light ? 'text-[#888]' : 'text-white/55')}>
+                <dt className={cn('text-[0.75rem] font-bold uppercase tracking-[0.12em]', light ? 'text-[#555]' : 'text-white/80')}>
                   {item.label}
                 </dt>
                 <dd className="mt-1.5 text-[0.9375rem] font-semibold leading-snug">{item.value}</dd>

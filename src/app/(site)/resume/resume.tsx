@@ -1,4 +1,5 @@
-﻿import Image from 'next/image'
+﻿import PrintButton from '@/components/ui/print-button'
+import Image from 'next/image'
 import Link from 'next/link'
 import { BriefcaseBusiness, CodeXml, ContactRound, Globe, GraduationCap, MapPin, type LucideIcon } from 'lucide-react'
 import { resume } from '@/data/resume'
@@ -28,12 +29,15 @@ export default function Resume() {
   const { headings } = resume
 
   return (
-    <main className="min-h-svh bg-canvas py-7 sm:py-10">
+    <main className="resume-page min-h-svh bg-canvas py-7 sm:py-10">
       <div className="wrapper max-w-[76rem]">
-        <Link href={routes.section('about')} prefetch={false} className="btn-outline group hover:border-navy hover:bg-transparent hover:text-navy">
+        <div className="flex items-center justify-between print:hidden">
+          <Link href={routes.section('about')} prefetch={false} className="btn-outline group hover:border-navy hover:bg-transparent hover:text-navy">
           <ArrowRoll direction="left" size={16} strokeWidth={1.85} />
           <RollLabel>Back</RollLabel>
-        </Link>
+          </Link>
+          <PrintButton label="Print" />
+        </div>
 
         <div className="mt-6 grid items-start gap-5 md:grid-cols-[16rem_minmax(0,1fr)] md:grid-rows-[auto_1fr] lg:mt-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-x-8">
           <Reveal className="min-w-0 md:col-start-2 md:row-start-1 lg:pt-2">
@@ -140,14 +144,14 @@ export default function Resume() {
         <Reveal className="mt-5 lg:mt-6">
           <section aria-labelledby="resume-skills" className={cn(PANEL, 'bg-surface')}>
             <SectionTitle id="resume-skills" label={headings.skills} icon={CodeXml} />
-            <dl className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+            <dl className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-3">
               {resume.skills.map((skill) => (
                 <div key={skill.label} className="min-w-0">
                   <dt className="text-sm font-bold text-muted">{skill.label}</dt>
                   <dd className="mt-1.5">
-                    <ul className="flex flex-wrap gap-1.5">
+                    <ul className="flex flex-wrap gap-x-2 gap-y-1">
                       {skill.items.map((item) => (
-                        <li key={item} className="rounded-lg bg-accent/[0.08] px-2.5 py-1.5 text-[0.8125rem] font-medium leading-snug text-navy">
+                        <li key={item} className="before:mr-1 before:text-accent before:content-['·'] text-[0.8125rem] font-medium leading-snug text-navy">
                           {item}
                         </li>
                       ))}

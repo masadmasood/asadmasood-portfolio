@@ -1,4 +1,5 @@
 import Lenis from 'lenis'
+import { runLenisFrame, setLenisDriver } from './scroll-ticker'
 
 let lenis: Lenis | null = null
 
@@ -8,6 +9,8 @@ export function startSmoothScroll(): () => void {
   if (lenis || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {}
   const instance = new Lenis({ lerp: 0.12, smoothWheel: true, anchors: true })
   lenis = instance
+  const unsubscribe = instance.on('scroll', runLenisFrame)
+  setLenisDriver(true)
   let frame = 0
   const loop = (time: number) => {
     instance.raf(time)
@@ -16,6 +19,8 @@ export function startSmoothScroll(): () => void {
   frame = requestAnimationFrame(loop)
   return () => {
     cancelAnimationFrame(frame)
+    unsubscribe()
+    setLenisDriver(false)
     instance.destroy()
     lenis = null
   }
@@ -33,7 +38,8 @@ export function scrollToTarget(target: string | number, { immediate = false } = 
     lenis.scrollTo(top, { immediate, duration: SCROLL_DURATION, force: true })
     return
   }
-  window.scrollTo({ top, behavior: immediate || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top, behavior: immediate || reduce ? 'instant' : 'smooth' })
 }
 
 export function lockScroll(locked: boolean): void {

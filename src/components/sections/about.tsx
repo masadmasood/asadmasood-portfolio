@@ -1,3 +1,5 @@
+import Link from 'next/link'
+import { routes } from '@/lib/routes'
 import Image from 'next/image'
 import { images, site } from '@/data/site'
 import { sectionCopy } from '@/data/sections'
@@ -64,14 +66,12 @@ export default function About() {
                 <span className="mt-1 block text-[0.9375rem] text-muted">
                   {site.title}, {site.location.city}
                 </span>
-                <button
-                  type="button"
-                  disabled
-                  className="-mb-2 mt-0.5 inline-flex cursor-not-allowed items-center gap-1.5 py-2 text-[0.9375rem] font-medium leading-none text-muted"
+                <Link href={routes.resume} prefetch={false}
+                  className="-mb-2 mt-0.5 inline-flex group hover:underline items-center gap-1.5 py-2 text-[0.9375rem] font-medium leading-none text-muted"
                 >
                   View Resume
                   <ArrowRoll size={14} />
-                </button>
+                </Link>
               </span>
             </div>
           </Reveal>

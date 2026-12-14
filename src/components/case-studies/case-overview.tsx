@@ -30,10 +30,10 @@ export default function CaseOverview({ project }: { project: Project }) {
 
       <div className="wrapper mt-20 md:mt-24">
         <p className="cs-eyebrow">What I Delivered</p>
-        <ol className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-12">
           {caseStudy.scope.map((item, index) => (
             <li key={item}>
-              <Reveal delay={index * 90} className="cs-scope-item group">
+              <Reveal delay={(index % 3) * 65}>
                 <span className="cs-scope-number">{String(index + 1).padStart(2, '0')}</span>
                 <span className="mt-4 block h-px w-full bg-line">
                   <span className="cs-scope-bar block h-px w-full origin-left bg-[var(--cs-accent)]" />

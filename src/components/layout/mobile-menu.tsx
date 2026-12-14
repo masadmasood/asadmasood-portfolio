@@ -120,14 +120,12 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
                 </span>
               </a>
             ))}
-            <button
-              type="button"
-              disabled
+            <Link href={routes.resume} prefetch={false}
               aria-label="Resume"
-              className="grid size-11 cursor-not-allowed place-items-center rounded-full bg-stone text-muted"
+              className="grid size-11 hover:text-accent place-items-center rounded-full bg-stone text-muted"
             >
               <FileUser size={18} strokeWidth={1.75} aria-hidden />
-            </button>
+            </Link>
           </div>
           <p className="text-right text-[0.8125rem] leading-snug text-muted tabular-nums">
             {site.location.city}, {site.location.country}

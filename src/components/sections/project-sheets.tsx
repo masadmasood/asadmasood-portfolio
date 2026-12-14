@@ -33,9 +33,9 @@ export default function ProjectSheets({ children }: { children: ReactNode }) {
       const enter = index === 0 ? 1 : clamp((viewport - (tops[index] ?? 0)) / (viewport * 0.7))
       const nextTop = tops[index + 1]
       const covered = nextTop === undefined ? 0 : clamp((viewport - nextTop) / (viewport * 0.7))
-      setStyle(inner, 'transform', `translate3d(0px, ${Math.round((1 - enter) * 56 - covered * 28)}px, 0px)`)
-      setStyle(inner, 'opacity', ((0.45 + 0.55 * enter) * (1 - covered * 0.5)).toFixed(2))
-      setStyle(surface, 'backgroundColor', index === 0 ? '' : `rgba(255, 255, 255, ${(0.9 + 0.1 * enter).toFixed(2)})`)
+      setStyle(inner, 'transform', `translate3d(0px, ${(1 - enter) * 56 - covered * 28}px, 0px)`)
+      setStyle(inner, 'opacity', ((0.45 + 0.55 * enter) * (1 - covered * 0.5)).toFixed(4))
+      setStyle(surface, 'backgroundColor', index === 0 ? '' : `rgba(255, 255, 255, ${(0.9 + 0.1 * enter).toFixed(4)})`)
     })
   })
 

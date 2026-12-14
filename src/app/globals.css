@@ -411,3 +411,24 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+
+/* ======= Standalone resume print layout ======= */
+@media print {
+  @page resume { size: A4 portrait; margin: 8mm; }
+  .resume-page {
+    page: resume;
+    padding: 0;
+    min-height: 0;
+    print-color-adjust: exact;
+  }
+  .resume-page > .wrapper { width: 1060px; max-width: none; zoom: 0.68; }
+  .resume-page .reveal { opacity: 1; transform: none; transition: none; }
+  .resume-page button { display: none; }
+  .resume-page .wrapper > .grid {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    margin-top: 0;
+  }
+  .resume-page aside { grid-area: 1 / 1 / span 2; }
+  .resume-page aside img { width: 100%; height: auto; }
+}

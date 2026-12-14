@@ -61,7 +61,7 @@ export default function CaseMigration({ story, steps }: Props) {
               <WorkerConnectLegacy />
             </ScaledScreen>
           </div>
-          <span className="absolute left-4 top-4 rounded-full bg-black/70 px-3 py-1.5 text-[0.75rem] font-semibold text-white backdrop-blur">
+          <span className="absolute left-4 top-4 rounded-full bg-black/80 px-3 py-1.5 text-[0.75rem] font-semibold text-white">
             {story.legacyLabel}
           </span>
           <span className="absolute right-4 top-4 rounded-full bg-[var(--cs-soft)] px-3 py-1.5 text-[0.75rem] font-semibold text-white">

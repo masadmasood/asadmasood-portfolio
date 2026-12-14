@@ -242,11 +242,13 @@
   .cs-rail {
     position: fixed;
     top: 50%;
-    left: 1rem;
+    left: max(0.25rem, (100vw - 1320px) / 4);
     z-index: 40;
     display: none;
-    padding: 0.75rem 0.25rem;
-    border-radius: 1rem;
+    padding: 0.5rem 0.25rem;
+    border-radius: 1.5rem;
+    background: rgb(255 255 255 / 0.94);
+    visibility: hidden;
     opacity: 0;
     pointer-events: none;
     transform: translate3d(-0.5rem, -50%, 0);
@@ -262,6 +264,7 @@
     }
   }
   .cs-rail[data-shown='true'] {
+    visibility: visible;
     opacity: 1;
     pointer-events: auto;
     transform: translate3d(0, -50%, 0);
@@ -289,6 +292,7 @@
     opacity: 1;
   }
 
+  /* hero photograph settles from a slow push-in */
   .cs-hero-image {
     animation: cs-settle 2.4s var(--ease-expo) both;
   }
@@ -369,30 +373,13 @@
     opacity: 1;
     transform: none;
   }
-  .cs-packet {
-    top: 0;
-    left: 50%;
-    margin-left: -4px;
-    opacity: 0.35;
-    animation: cs-packet-y 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-    transition: opacity 0.4s ease;
+  .cs-flow-branch {
+    stroke-dasharray: 0.14 0.86;
+    animation: cs-flow-branch 1.5s ease-in-out infinite;
   }
-  .cs-packet-late {
-    animation-delay: 1.1s;
+  .cs-flow-down {
+    animation: cs-flow-down 1.5s ease-in-out infinite;
   }
-  .cs-packet-hot {
-    opacity: 1;
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cs-accent) 20%, transparent);
-  }
-  @media (min-width: 1024px) {
-    .cs-packet {
-      top: 50%;
-      left: 0;
-      margin: -4px 0 0;
-      animation-name: cs-packet-x;
-    }
-  }
-
   .rise {
     animation: rise 0.9s var(--ease-expo) both;
   }
@@ -504,33 +491,13 @@
     transform: translate3d(0, -8px, 0);
   }
 }
-@keyframes cs-packet-y {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  20%,
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(2.5rem);
-    opacity: 0;
-  }
+@keyframes cs-flow-branch {
+  from { stroke-dashoffset: 0.14; }
+  to { stroke-dashoffset: -0.86; }
 }
-@keyframes cs-packet-x {
-  0% {
-    transform: translateX(0);
-    opacity: 0;
-  }
-  20%,
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(4.5rem);
-    opacity: 0;
-  }
+@keyframes cs-flow-down {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
 }
 @keyframes am-write {
   to {

@@ -13,7 +13,7 @@ export default function ScrollHighlight({ text, className }: { text: string; cla
     <p ref={ref} className={className} aria-label={text}>
       {text.split(' ').map((word, index) => (
         <span key={`${word}-${index}`} aria-hidden>
-          <span data-word className="transition-opacity duration-200" style={{ opacity: DIM }}>
+          <span data-word style={{ opacity: DIM }}>
             {word}
           </span>{' '}
         </span>

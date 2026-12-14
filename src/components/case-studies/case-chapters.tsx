@@ -1,87 +1,96 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { BookOpen, CircleCheck, Layers, Monitor, Route, Wrench, type LucideIcon } from 'lucide-react'
 import { useScrollFrame } from '@/hooks/use-scroll-frame'
+import { scrollToTarget } from '@/lib/smooth-scroll'
 import { cn } from '@/lib/cn'
 
-type Chapter = { id: string; label: string }
+const icons: Record<string, LucideIcon> = {
+  overview: BookOpen,
+  story: Route,
+  architecture: Layers,
+  challenges: Wrench,
+  interface: Monitor,
+  outcome: CircleCheck,
+}
 
+/** Each connector spans precisely one chapter, independent of its height on the page. */
 export default function CaseChapters() {
-  const [chapters, setChapters] = useState<Chapter[]>([])
+  const [chapters, setChapters] = useState<HTMLElement[]>([])
   const [active, setActive] = useState(0)
   const railRef = useRef<HTMLElement>(null)
   const fillRef = useRef<HTMLSpanElement>(null)
-  const elements = useRef<HTMLElement[]>([])
 
   useEffect(() => {
-    const found = Array.from(document.querySelectorAll<HTMLElement>('[data-chapter]'))
-    elements.current = found
-    setChapters(found.map((element) => ({ id: element.id, label: element.dataset.chapter ?? '' })))
+    setChapters(Array.from(document.querySelectorAll<HTMLElement>('[data-chapter]')))
   }, [])
 
   useScrollFrame(() => {
-    const sections = elements.current
     const rail = railRef.current
-    const first = sections[0]
-    const last = sections[sections.length - 1]
-    if (!rail || !first || !last) return
-    const viewport = window.innerHeight
-    const line = viewport * 0.45
+    if (!rail || !rail.offsetWidth) return
+    const bounds = chapters.map((element) => element.getBoundingClientRect())
+    const first = bounds[0]
+    const last = bounds[bounds.length - 1]
+    if (!first || !last) return
+    const center = window.innerHeight / 2
+    const shown = first.top < center * 1.2 && last.bottom > Math.min(last.height / 2, center * 0.8)
+    if (rail.dataset.shown !== String(shown)) rail.dataset.shown = String(shown)
+    if (!shown) return
 
     let current = 0
-    sections.forEach((section, index) => {
-      if (section.getBoundingClientRect().top <= line) current = index
+    bounds.forEach((rect, index) => {
+      if (rect.top <= center) current = index
     })
-    setActive((previous) => (previous === current ? previous : current))
+    setActive(current)
+    const here = bounds[current]!
+    const next = bounds[current + 1]
+    const fraction = next ? Math.max(0, (center - here.top) / Math.max(1, next.top - here.top)) : 0
+    const progress = (current + fraction) / Math.max(1, chapters.length - 1)
+    if (fillRef.current) fillRef.current.style.transform = `scaleY(${progress.toFixed(4)})`
+  }, [chapters])
 
-    const shown = first.getBoundingClientRect().top < viewport * 0.6 && last.getBoundingClientRect().bottom > viewport * 0.4
-    rail.dataset.shown = String(shown)
-
-    const start = first.getBoundingClientRect().top + window.scrollY - line
-    const end = last.getBoundingClientRect().bottom + window.scrollY - viewport
-    const progress = Math.min(1, Math.max(0, (window.scrollY - start) / Math.max(1, end - start)))
-    if (fillRef.current) fillRef.current.style.transform = `scaleY(${progress.toFixed(3)})`
-  }, [chapters.length])
-
-  if (chapters.length === 0) return null
+  if (!chapters.length) return null
 
   return (
     <nav ref={railRef} aria-label="Case study chapters" data-shown="false" className="cs-rail">
-      <span aria-hidden className="absolute bottom-4 left-[1.15rem] top-4 w-px bg-[rgb(128_132_145/0.35)]">
-        <span ref={fillRef} className="block h-full w-px origin-top scale-y-0 bg-[var(--cs-accent)]" />
-      </span>
-      <ol className="relative space-y-1">
-        {chapters.map((chapter, index) => (
-          <li key={chapter.id}>
-            <a
-              href={`#${chapter.id}`}
-              aria-current={index === active ? 'step' : undefined}
-              className="group flex w-full items-center gap-3 rounded-lg py-1.5 pl-[0.8rem] pr-3 text-left"
-            >
-              <span
-                aria-hidden
-                className={cn(
-                  'relative size-[0.45rem] shrink-0 rounded-full transition-[background-color,scale,box-shadow] duration-300',
-                  index === active
-                    ? 'scale-125 bg-[var(--cs-accent)] shadow-[0_0_0_4px_rgb(255_255_255),0_0_0_5px_var(--cs-accent)]'
-                    : index < active
-                      ? 'bg-[var(--cs-accent)]'
-                      : 'bg-white ring-1 ring-[rgb(128_132_145/0.6)] group-hover:ring-[var(--cs-accent)]',
-                )}
-              />
-              <span
-                className={cn(
-                  'cs-rail-label text-[0.75rem] font-semibold tracking-[0.02em] transition-colors duration-300',
-                  index === active ? 'text-navy' : 'text-muted group-hover:text-navy',
-                )}
-              >
-                <span className="mr-1.5 tabular-nums opacity-60">{String(index + 1).padStart(2, '0')}</span>
-                {chapter.label}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ol>
+      <div className="relative">
+        <span aria-hidden className="absolute inset-y-5 left-5 w-0.5 -translate-x-1/2 bg-slate/25">
+          <span ref={fillRef} className="block size-full origin-top bg-[var(--cs-accent)]" />
+        </span>
+        <ol className="relative">
+          {chapters.map((chapter, index) => {
+            const Icon = icons[chapter.id] ?? BookOpen
+            const label = chapter.dataset.chapter
+            return (
+              <li key={chapter.id}>
+                <button
+                  type="button"
+                  onClick={() => scrollToTarget(chapter.id)}
+                  aria-label={label}
+                  aria-current={index === active ? 'step' : undefined}
+                  className="group flex h-10 w-full items-center rounded-lg text-left"
+                >
+                  <span aria-hidden className="grid size-10 shrink-0 place-items-center">
+                    <span className={cn(
+                      'grid size-6 place-items-center rounded-full border-[var(--cs-accent)] transition-[scale,background-color,color] duration-300',
+                      index === active ? 'bg-[var(--cs-accent)] text-white' : 'scale-[0.36] border-[3px] group-hover:scale-50',
+                      index < active ? 'bg-[var(--cs-accent)]' : index > active && 'bg-white',
+                    )}>
+                      {index === active && <Icon size={14} />}
+                    </span>
+                  </span>
+                  <span className="cs-rail-label">
+                    <span className={cn('flex items-center gap-2 pr-4 text-sm font-semibold group-hover:text-navy', index === active ? 'text-navy' : 'text-slate')}>
+                      <span className="text-xs tabular-nums text-muted">{String(index + 1).padStart(2, '0')}</span>{label}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
     </nav>
   )
 }
