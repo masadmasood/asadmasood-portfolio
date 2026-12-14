@@ -1,130 +1,110 @@
 'use client'
 
-import { Fragment, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Database, GitPullRequest, Monitor, Server } from 'lucide-react'
 import type { Project } from '@/types/content'
-import { useInViewOnce } from '@/hooks/use-in-view-once'
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
+import { useInView } from '@/hooks/use-in-view'
 import { cn } from '@/lib/cn'
 
-const CYCLE_MS = 2600
+const branches = [
+  'M0 54 H52 C82 54 70 18 100 18 H160',
+  'M0 54 H160',
+  'M0 54 H52 C82 54 70 90 100 90 H160',
+]
 
-type Props = Pick<Project['caseStudy'], 'layers' | 'architecture'>
-
-export default function CaseArchitecture({ layers, architecture }: Props) {
-  const [ref, inView] = useInViewOnce<HTMLDivElement>({ threshold: 0.3 })
+/** The spine joins the three layers; each branch terminates at one technology. */
+export default function CaseArchitecture({ layers, architecture, migration }: Pick<Project['caseStudy'], 'layers' | 'architecture'> & { migration: boolean }) {
+  const [ref, visible] = useInView<HTMLOListElement>()
+  const calm = usePrefersReducedMotion()
   const [active, setActive] = useState(0)
-  const [pinned, setPinned] = useState(false)
+  const [pinned, setPinned] = useState<number | null>(null)
+  const [preview, setPreview] = useState<number | null>(null)
+  const selected = preview ?? pinned ?? active
 
   useEffect(() => {
-    if (!inView || pinned || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const timer = window.setTimeout(() => setActive((value) => (value + 1) % layers.length), CYCLE_MS)
-    return () => window.clearTimeout(timer)
-  }, [active, inView, pinned, layers.length])
+    if (!visible || calm || pinned !== null || preview !== null) return
+    const timer = window.setInterval(() => setActive((value) => (value + 1) % layers.length), 3000)
+    return () => window.clearInterval(timer)
+  }, [visible, calm, pinned, preview, layers.length])
 
   return (
-    <section
-      aria-labelledby="architecture-title"
-      id="architecture"
-      data-chapter="Architecture"
-      className="cs-chapter bg-[var(--cs-tint)] section-padding"
-    >
+    <section aria-labelledby="architecture-title" id="architecture" data-chapter="Architecture" className="cs-chapter relative isolate bg-[var(--cs-tint)] section-padding">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(var(--cs-soft)_0.8px,transparent_0.8px)] bg-size-[22px_22px] opacity-15" />
       <div className="wrapper">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-6">
+        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+          <div>
             <p className="cs-eyebrow cs-chapter-eyebrow">Under the Hood</p>
-            <h2
-              id="architecture-title"
-              className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em] text-navy"
-            >
+            <h2 id="architecture-title" className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em] text-navy">
               System Architecture
             </h2>
           </div>
-          <p className="text-lead text-slate lg:col-span-6">{architecture}</p>
+          <p className="text-lead text-slate">{architecture}</p>
         </div>
 
-        <div
-          ref={ref}
-          onMouseLeave={() => setPinned(false)}
-          className="mt-14 grid gap-3 lg:grid-cols-[1fr_4.5rem_1fr_4.5rem_1fr] lg:items-stretch lg:gap-0"
-        >
+        <ol ref={ref} className="mt-10 text-[var(--cs-accent)] md:mt-14" onMouseLeave={() => setPreview(null)}>
           {layers.map((layer, index) => {
-            const isActive = index === active
+            const Icon = index === 0 ? Monitor : index === 1 ? Server : migration ? GitPullRequest : Database
+            const lit = selected === index
             return (
-              <Fragment key={layer.name}>
-                <button
-                  type="button"
-                  onMouseEnter={() => {
-                    setActive(index)
-                    setPinned(true)
-                  }}
-                  onFocus={() => {
-                    setActive(index)
-                    setPinned(true)
-                  }}
-                  onClick={() => {
-                    setActive(index)
-                    setPinned(true)
-                  }}
-                  aria-pressed={isActive}
-                  className={cn(
-                    'relative overflow-hidden rounded-[1.5rem] p-7 text-left transition-[background-color,color,box-shadow,translate] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]',
-                    isActive
-                      ? '-translate-y-1 bg-[var(--cs-accent)] text-white shadow-[0_30px_60px_-30px_var(--cs-accent)]'
-                      : 'bg-white text-navy shadow-[0_0_0_1px_rgb(22_34_56/0.06)]',
+              <li
+                key={layer.name}
+                className="relative grid grid-cols-[3rem_minmax(0,1fr)] items-start gap-y-4 py-6 md:grid-cols-[1fr_4.5rem_1fr] md:items-center md:py-8"
+                onMouseEnter={() => setPreview(index)}
+              >
+                <div className="col-start-2 row-start-1 pl-4 md:col-start-1 md:pl-0 md:pr-9 md:text-right">
+                  <h3 className="text-2xl font-bold tracking-tight text-navy">{layer.name}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-slate md:ml-auto md:max-w-[26rem]">{layer.role}</p>
+                </div>
+                <div className="relative col-start-1 row-start-1 flex justify-center self-stretch md:col-start-2 md:items-center">
+                  {index > 0 && <span aria-hidden className="absolute -top-6 bottom-full w-px bg-current/30 md:-top-8 md:bottom-1/2" />}
+                  {index < layers.length - 1 && (
+                    <span aria-hidden className="absolute -bottom-4 top-6 w-px overflow-hidden bg-current/30 md:-bottom-8 md:top-1/2">
+                      {visible && lit && !calm && <span className="cs-flow-down block size-full bg-current" />}
+                    </span>
                   )}
-                >
-                  <span
+                  {index === layers.length - 1 && <span aria-hidden className="absolute -bottom-4 top-0 w-px bg-current/30 md:hidden" />}
+                  <button
+                    type="button"
+                    aria-label={layer.name}
+                    aria-pressed={pinned === index}
+                    onClick={() => {
+                      setPreview(null)
+                      setActive(index)
+                      setPinned(pinned === index ? null : index)
+                    }}
                     className={cn(
-                      'text-[0.75rem] font-bold uppercase tracking-[0.14em] transition-colors duration-500',
-                      isActive ? 'text-white/65' : 'text-muted',
+                      'relative grid size-12 place-items-center rounded-full border-2 transition-[background-color,color,box-shadow] duration-500 md:size-[4.5rem]',
+                      lit ? 'border-[var(--cs-accent)] bg-[var(--cs-accent)] text-white shadow-[0_0_0_8px_var(--cs-tint),0_0_0_9px_var(--cs-soft)]' : 'border-current bg-white',
                     )}
                   >
-                    Layer {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className="mt-2 block text-2xl font-bold tracking-[-0.02em]">{layer.name}</span>
-                  <span
-                    className={cn(
-                      'mt-3 block text-[0.9375rem] leading-relaxed transition-colors duration-500',
-                      isActive ? 'text-white/80' : 'text-slate',
-                    )}
-                  >
-                    {layer.role}
-                  </span>
-                  <span className="mt-6 flex flex-wrap gap-2">
-                    {layer.items.map((item, itemIndex) => (
-                      <span
-                        key={item}
-                        className={cn(
-                          'rounded-full px-3.5 py-1.5 text-[0.875rem] font-medium transition-[background-color,color,translate,opacity] duration-500',
-                          isActive ? 'bg-white/15 text-white' : 'bg-[var(--cs-tint)] text-navy/80',
-                        )}
-                        style={{ transitionDelay: isActive ? `${itemIndex * 70}ms` : '0ms' }}
-                      >
-                        {item}
-                      </span>
+                    <Icon className="size-5 md:size-7" strokeWidth={1.7} aria-hidden />
+                  </button>
+                </div>
+                <div className="relative col-start-2 grid grid-cols-[20%_1fr] items-center md:col-start-3 md:row-start-1 md:grid-cols-[32%_1fr] lg:grid-cols-[42%_1fr]">
+                  <span aria-hidden className="absolute -left-6 top-1/2 h-px w-6 bg-current/30 md:hidden" />
+                  <span aria-hidden className={cn('absolute -left-6 top-0 w-px bg-current/30 md:hidden', index === layers.length - 1 ? 'bottom-1/2' : '-bottom-6')} />
+                  <svg aria-hidden viewBox="0 0 160 108" preserveAspectRatio="none" fill="none" stroke="currentColor" className="h-full w-full overflow-visible">
+                    {branches.map((path) => (
+                      <g key={path}>
+                        <path d={path} opacity={lit ? 0.55 : 0.24} vectorEffect="non-scaling-stroke" />
+                        {lit && visible && !calm && <path className="cs-flow-branch" pathLength={1} d={path} strokeWidth={2.5} strokeLinecap="round" />}
+                      </g>
                     ))}
-                  </span>
-                </button>
-                {index < layers.length - 1 && (
-                  <span aria-hidden className="relative mx-auto flex h-10 w-px items-center justify-center lg:h-auto lg:w-full">
-                    <span className="absolute inset-0 m-auto h-full w-px bg-[var(--cs-accent)]/20 lg:h-px lg:w-full" />
-                    <span
-                      className={cn(
-                        'cs-packet absolute size-2 rounded-full bg-[var(--cs-accent)]',
-                        (index === active || index + 1 === active) && 'cs-packet-hot',
-                      )}
-                    />
-                    <span
-                      className={cn(
-                        'cs-packet cs-packet-late absolute size-2 rounded-full bg-[var(--cs-accent)]',
-                        (index === active || index + 1 === active) && 'cs-packet-hot',
-                      )}
-                    />
-                  </span>
-                )}
-              </Fragment>
+                  </svg>
+                  <ul className="grid auto-rows-fr">
+                    {layer.items.map((item) => (
+                      <li key={item} className="relative flex min-h-9 items-center pl-4 text-sm font-semibold text-navy lg:text-base">
+                        <span aria-hidden className={cn('absolute -left-1 size-2 rounded-full border border-[var(--cs-accent)] transition-colors duration-500', lit ? 'bg-[var(--cs-accent)]' : 'bg-white')} />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
             )
           })}
-        </div>
+        </ol>
       </div>
     </section>
   )

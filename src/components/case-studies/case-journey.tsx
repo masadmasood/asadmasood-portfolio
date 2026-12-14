@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import type { CaseStory, Project } from '@/types/content'
-import { useInViewOnce } from '@/hooks/use-in-view-once'
+import { useInView } from '@/hooks/use-in-view'
 import { cn } from '@/lib/cn'
 import PhoneFrame from '@/components/visuals/phone-frame'
 import ScaledScreen from '@/components/visuals/scaled-screen'
@@ -17,7 +17,7 @@ type Props = {
 }
 
 export default function CaseJourney({ story, steps }: Props) {
-  const [ref, inView] = useInViewOnce<HTMLDivElement>({ threshold: 0.35 })
+  const [ref, inView] = useInView<HTMLDivElement>()
   const [active, setActive] = useState(0)
   const [auto, setAuto] = useState(true)
 

@@ -51,8 +51,8 @@ export default function HeroPortrait() {
       >
         <defs>
           <linearGradient id="archFill" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#ebe6de" />
-            <stop offset="100%" stopColor="#ddd6c9" />
+            <stop offset="0%" stopColor="#ebe6de" className="max-lg:[stop-color:#d6e3f3]" />
+            <stop offset="100%" stopColor="#ddd6c9" className="max-lg:[stop-color:#a6bdd9]" />
           </linearGradient>
           <radialGradient id="archGlow" cx="50%" cy="22%" r="55%">
             <stop offset="0%" stopColor="#fff" stopOpacity="0.75" />

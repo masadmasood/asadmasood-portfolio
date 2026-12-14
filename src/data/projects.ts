@@ -60,7 +60,8 @@ export const projects: Project[] = [
       scope: [
         'Public discovery pages designed to build trust before sign-up',
         'Student onboarding flow with academic profiling and goal definition',
-        'AI-assisted aptitude assessment and personalized degree recommendations',
+        'Aptitude assessment powered by a fine-tuned Phi-4 model',
+        'Ranked degree recommendations with reasons for each match',
         'Consultation-oriented student dashboard with roadmap and report history',
         'WCAG-compliant interface with NextAuth authentication',
       ],
@@ -175,7 +176,8 @@ export const projects: Project[] = [
         'Single structured reviewer queue for pending, revised, and approved timesheets',
         'Role-based dashboards showing each user only what matters to their job',
         'Virtualized, filterable manager reporting tables built for high row counts',
-        'Node.js / Express REST endpoints and MySQL data integrity fixes',
+        'Node.js and Express REST endpoints for timesheet workflows',
+        'MySQL fixes to keep approval status and reporting data consistent',
       ],
       challenges: [
         'Representing draft, submitted, needs-revision, rejected, and approved states clearly without UI noise',
@@ -282,9 +284,11 @@ export const projects: Project[] = [
       problem:
         'A live government platform relied on aging Java modules with accumulated technical debt. Modernization had to happen incrementally without disrupting active business rules or daily municipal operations.',
       scope: [
+        'Mapping legacy Java workflows and the business rules behind them',
         'Rebuilding assigned operational modules from Java into modern React.js',
         'Integrating rebuilt screens cleanly with existing enterprise backend REST APIs',
         'Debugging production issues and stabilizing inconsistent API response handling',
+        'Regression testing rebuilt modules against the original screens',
         'Delivering ticket-scoped updates inside an active Agile release cycle',
       ],
       challenges: [

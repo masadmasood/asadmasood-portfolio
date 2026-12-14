@@ -33,6 +33,7 @@ export default function Process() {
   const mobileTrackRef = useRef<SVGPathElement>(null)
   const desktopTipRef = useRef<SVGGElement>(null)
   const mobileTipRef = useRef<SVGGElement>(null)
+  const pathLengths = useRef(new WeakMap<SVGPathElement, number>())
   const [hovered, setHovered] = useState<number | null>(null)
 
   useScrollFrame(() => {
@@ -50,12 +51,17 @@ export default function Process() {
     const end = vh * 0.45 - rect.height / 2
     const progress = reduce ? 1 : Math.min(1, Math.max(0, (start - rect.top) / Math.max(start - end, 1)))
     const offset = (1 - progress).toFixed(4)
-    if (path.style.strokeDashoffset !== offset) path.style.strokeDashoffset = offset
+    if (Number(path.style.strokeDashoffset) === Number(offset) && path.style.strokeDashoffset) return
+    // glowing tip rides the leading end of the line while it draws
     if (tip && track) {
-      const point = track.getPointAtLength(track.getTotalLength() * progress)
+      // geometry comes from the unscaled track (the drawn path uses pathLength=1)
+      const length = pathLengths.current.get(track) ?? track.getTotalLength()
+      pathLengths.current.set(track, length)
+      const point = track.getPointAtLength(length * progress)
       tip.setAttribute('transform', `translate(${point.x.toFixed(1)} ${point.y.toFixed(1)})`)
       tip.style.opacity = progress > 0.005 && progress < 0.995 ? '1' : '0'
     }
+    path.style.strokeDashoffset = offset
   })
 
   const hoverHandlers = (index: number) => ({

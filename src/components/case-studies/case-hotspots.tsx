@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Project } from '@/types/content'
-import { useInViewOnce } from '@/hooks/use-in-view-once'
+import { useInView } from '@/hooks/use-in-view'
 import { cn } from '@/lib/cn'
 import LaptopFrame from '@/components/visuals/laptop-frame'
 import ScaledScreen from '@/components/visuals/scaled-screen'
@@ -18,7 +18,7 @@ type Props = {
 }
 
 export default function CaseHotspots({ hotspots, caption, screenLabel, screen }: Props) {
-  const [ref, inView] = useInViewOnce<HTMLDivElement>({ threshold: 0.35 })
+  const [ref, inView] = useInView<HTMLDivElement>()
   const [active, setActive] = useState(0)
   const [touched, setTouched] = useState(false)
 

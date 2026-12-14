@@ -110,7 +110,7 @@ export default function ProjectScene({ project, imageLeft }: Props) {
             <DeviceShowcase project={project} mirrored={imageLeft} />
             <p
               className={cn(
-                'float-a absolute top-[3%] inline-flex items-center gap-2.5 rounded-full bg-white/90 px-4 py-2.5 text-[0.8125rem] font-medium text-navy shadow-[0_16px_36px_-16px_rgb(22_34_56/0.4)] backdrop-blur-md',
+                'float-a absolute top-[3%] inline-flex items-center gap-2.5 rounded-full bg-white/95 px-4 py-2.5 text-[0.8125rem] font-medium text-navy shadow-[0_16px_36px_-16px_rgb(22_34_56/0.4)]',
                 imageLeft ? 'right-1 lg:right-6' : 'left-1 lg:left-6',
               )}
             >

@@ -18,7 +18,7 @@ export default function CaseStudy({ project }: { project: Project }) {
   const { palette, story, hotspots } = project.identity
   const { architecture, layers, flow } = project.caseStudy
   const Detail = projectScreens[project.slug]?.Detail
-  const architectureChapter = <CaseArchitecture layers={layers} architecture={architecture} />
+  const architectureChapter = <CaseArchitecture layers={layers} architecture={architecture} migration={story.mode === 'migration'} />
   const interfaceChapter = Detail && (
     <CaseHotspots hotspots={hotspots} caption={project.visuals.detailCaption} screenLabel={project.visuals.detail} screen={<Detail />} />
   )

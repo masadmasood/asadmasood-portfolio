@@ -1,10 +1,11 @@
 'use client'
 
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { BriefcaseBusiness, GraduationCap, type LucideIcon } from 'lucide-react'
 import { education, experience } from '@/data/career'
 import { sectionCopy } from '@/data/sections'
 import { useScrollFrame } from '@/hooks/use-scroll-frame'
+import { requestScrollFrame } from '@/lib/scroll-ticker'
 import { cn } from '@/lib/cn'
 import Reveal from '@/components/ui/reveal'
 import SplitText from '@/components/ui/split-text'
@@ -49,24 +50,35 @@ export default function Experience() {
   const [active, setActive] = useState(-1)
   const [railEnd, setRailEnd] = useState(0)
 
+  const checkpoints = useRef<number[]>([])
+
+  useEffect(() => {
+    const list = listRefs.current[tab]
+    if (!list) return
+    const items = Array.from(list.querySelectorAll<HTMLElement>(':scope > li'))
+    const measure = () => {
+      checkpoints.current = items.map((item) => item.offsetTop)
+      setRailEnd((checkpoints.current.at(-1) ?? 0) + DOT_CENTER)
+      requestScrollFrame()
+    }
+    const observer = new ResizeObserver(measure)
+    items.forEach((item) => observer.observe(item))
+    measure()
+    return () => observer.disconnect()
+  }, [tab])
+
   useScrollFrame(() => {
     const list = listRefs.current[tab]
     if (!list) return
-    const mark = window.innerHeight * 0.9
-    const rect = list.getBoundingClientRect()
-    const items = list.querySelectorAll<HTMLElement>(':scope > li')
-    const last = items[items.length - 1]
-    const end = last ? last.offsetTop + DOT_CENTER : rect.height
-    const length = Math.max(end - DOT_CENTER, 1)
-    setRailEnd(end)
-    const progress = Math.min(1, Math.max(0, (mark - rect.top - DOT_CENTER) / length))
-    if (fillRef.current) fillRef.current.style.height = `${Math.round(progress * length)}px`
+    const mark = window.innerHeight * 0.9 - list.getBoundingClientRect().top
+    const progress = Math.min(1, Math.max(0, (mark - DOT_CENTER) / Math.max(1, railEnd - DOT_CENTER)))
+    if (fillRef.current) fillRef.current.style.transform = `scaleY(${progress})`
     let reached = -1
-    list.querySelectorAll<HTMLElement>('[data-checkpoint]').forEach((dot, index) => {
-      if (dot.getBoundingClientRect().top < mark) reached = index
+    checkpoints.current.forEach((top, index) => {
+      if (top < mark) reached = index
     })
-    setActive(reached)
-  }, [tab])
+    if (active !== reached) setActive(reached)
+  }, [tab, railEnd])
 
   const onTabKeyDown = (event: KeyboardEvent) => {
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
@@ -167,7 +179,7 @@ export default function Experience() {
                     className="absolute left-[21.5px] w-px bg-line"
                     style={{ top: DOT_CENTER, height: Math.max(railEnd - DOT_CENTER, 0) }}
                   />
-                  <span ref={fillRef} aria-hidden className="absolute left-[21.5px] w-px bg-navy" style={{ top: DOT_CENTER, height: 0 }} />
+                  <span ref={fillRef} aria-hidden className="absolute left-[21.5px] w-px origin-top bg-navy" style={{ top: DOT_CENTER, height: Math.max(railEnd - DOT_CENTER, 0) }} />
                 </>
               )}
               {timelines[id].map((entry, index) => {

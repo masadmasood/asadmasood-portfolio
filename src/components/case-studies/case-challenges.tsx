@@ -1,7 +1,8 @@
 import type { Project } from '@/types/content'
 import LineReveal from '@/components/ui/line-reveal'
-import Reveal from '@/components/ui/reveal'
+import { CornerDownRight } from 'lucide-react'
 
+/** The solution follows the same editorial grid as the challenges. */
 export default function CaseChallenges({ project }: { project: Project }) {
   const { challenges, solution } = project.caseStudy
   return (
@@ -33,18 +34,12 @@ export default function CaseChallenges({ project }: { project: Project }) {
           ))}
         </ol>
       </div>
-      <div className="wrapper mt-16">
-        <Reveal variant="soft">
-          <div className="relative overflow-hidden rounded-[2rem] bg-[var(--cs-accent)] px-7 py-12 text-white md:px-14 md:py-16">
-            <div aria-hidden className="cs-grid-bg absolute inset-0 opacity-[0.08]" />
-            <p className="relative text-[0.8125rem] font-bold uppercase tracking-[0.16em] text-white/60">How I Solved It</p>
-            <LineReveal
-              text={solution}
-              stagger={60}
-              className="relative mt-5 max-w-[56rem] text-[clamp(1.375rem,2.4vw,2rem)] font-medium leading-[1.35] tracking-[-0.02em]"
-            />
-          </div>
-        </Reveal>
+      <div className="wrapper mt-10 grid gap-5 lg:grid-cols-12 lg:gap-10">
+        <h3 className="flex items-center gap-3 self-start text-xl font-bold text-[var(--cs-accent)] lg:col-span-4">
+          <CornerDownRight size={23} strokeWidth={1.75} aria-hidden />
+          How I Solved It
+        </h3>
+        <LineReveal text={solution} stagger={45} className="text-lg leading-relaxed text-slate lg:col-span-8 lg:text-xl" />
       </div>
     </section>
   )
