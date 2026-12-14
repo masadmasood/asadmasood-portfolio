@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { MoveRight } from 'lucide-react'
 import type { Project } from '@/types/content'
 import { routes } from '@/lib/routes'
@@ -33,7 +32,7 @@ export default function CaseOutcome({ project, next }: { project: Project; next:
       </section>
 
       <nav aria-label="Next case study" className="border-t border-line bg-canvas">
-        <Link href={routes.project(next.slug)} className="wrapper group flex items-center gap-3 py-10 text-navy md:gap-10 md:py-14">
+        <a href={routes.project(next.slug)} className="wrapper group flex items-center gap-3 py-10 text-navy md:gap-10 md:py-14">
           <span className="aspect-square w-[clamp(4rem,16vw,14rem)] sm:aspect-[3/2] shrink-0 overflow-hidden rounded-xl">
             <Image
               src={heroImage.src}
@@ -53,7 +52,7 @@ export default function CaseOutcome({ project, next }: { project: Project; next:
             className="ml-auto size-10 shrink-0 transition-transform duration-500 ease-out group-hover:translate-x-2 md:size-16"
             aria-hidden
           />
-        </Link>
+        </a>
       </nav>
     </>
   )

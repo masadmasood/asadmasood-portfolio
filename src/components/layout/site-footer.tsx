@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
-import Link from 'next/link'
 import { footerNavigation } from '@/data/navigation'
 import { projects } from '@/data/projects'
 import { sectionCopy } from '@/data/sections'
@@ -82,9 +81,9 @@ export default function SiteFooter() {
               <ul className="mt-5 space-y-3">
                 {projects.map((project) => (
                   <li key={project.slug}>
-                    <Link href={routes.project(project.slug)} prefetch={false} className={LINK}>
+                    <a href={routes.project(project.slug)} className={LINK}>
                       <RollLabel>{project.name}</RollLabel>
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>
