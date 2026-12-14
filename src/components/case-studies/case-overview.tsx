@@ -1,6 +1,5 @@
 import { ArrowRight, BriefcaseBusiness, ClipboardCheck, ChartNoAxesCombined } from 'lucide-react'
 import type { Project } from '@/types/content'
-import Reveal from '@/components/ui/reveal'
 
 const roles = [BriefcaseBusiness, ClipboardCheck, ChartNoAxesCombined]
 
@@ -20,10 +19,10 @@ export default function CaseOverview({ project }: { project: Project }) {
               {headline}
             </h2>
           </div>
-          <Reveal className="cs-copy space-y-4">
+          <div data-enter className="cs-copy space-y-4">
             <p>{problem}</p>
             <p>{overview}</p>
-          </Reveal>
+          </div>
         </div>
         {story.mode === 'lifecycle' && (
           <section id="roles" data-chapter="Roles" aria-labelledby="roles-title" className="cs-chapter mt-12 md:mt-16">

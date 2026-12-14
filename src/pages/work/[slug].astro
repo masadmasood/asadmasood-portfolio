@@ -1,0 +1,57 @@
+---
+import type { Project } from '@/types/content'
+import { getNextProject, projects } from '@/data/projects'
+import Portfolio from '@/layouts/portfolio.astro'
+import CaseArchitecture from '@/components/case-studies/case-architecture'
+import CaseChapters from '@/components/case-studies/case-chapters'
+import CaseDelivery from '@/components/case-studies/case-delivery'
+import CaseHero from '@/components/case-studies/case-hero'
+import CaseJourney from '@/components/case-studies/case-journey'
+import CaseLifecycle from '@/components/case-studies/case-lifecycle'
+import CaseMigration from '@/components/case-studies/case-migration'
+import CaseOutcome from '@/components/case-studies/case-outcome'
+import CaseOverview from '@/components/case-studies/case-overview'
+import CaseReport from '@/components/case-studies/case-report'
+import CasePerformance from '@/components/case-studies/case-performance'
+
+export function getStaticPaths() {
+  return projects.map(project => ({ params: { slug: project.slug }, props: { project } }))
+}
+interface Props { project: Project }
+const { project } = Astro.props
+  const { palette, story } = project.identity
+  const theme = {
+    '--cs-accent': palette.accent,
+    '--cs-soft': palette.soft,
+    '--cs-tint': palette.tint,
+    '--cs-deep': palette.deep,
+  }
+
+---
+<Portfolio title={`${project.name}: ${project.fullName}`} description={`${project.statement} Case study by Asad Masood.`} image={project.identity.heroImage.src}>
+    <article style={theme} class="cs-article bg-canvas">
+      <CaseChapters client:idle />
+      <CaseHero project={project} />
+      <CaseOverview project={project} />
+      {story.mode === 'journey' && (
+        <>
+          <CaseJourney client:visible={{rootMargin: '500px'}} title={story.title} lead={story.lead} steps={story.steps} />
+          <CaseReport client:visible={{rootMargin: '500px'}} report={story.report} />
+          <CaseArchitecture client:visible={{rootMargin: '500px'}} layers={story.layers} architecture={story.architecture} />
+        </>
+      )}
+      {story.mode === 'lifecycle' && (
+        <>
+          <CaseLifecycle client:visible={{rootMargin: '500px'}} title={story.title} lead={story.lead} steps={story.steps} actions={story.actions} />
+          <CasePerformance client:visible={{rootMargin: '500px'}} notes={story.performance} />
+        </>
+      )}
+      {story.mode === 'migration' && (
+        <>
+          <CaseMigration client:visible={{rootMargin: '500px'}} title={story.title} lead={story.lead} legacyLabel={story.legacyLabel} modernLabel={story.modernLabel} />
+          <CaseDelivery story={story} />
+        </>
+      )}
+      <CaseOutcome project={project} next={getNextProject(project.slug)} />
+    </article>
+</Portfolio>

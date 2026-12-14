@@ -1,5 +1,3 @@
-'use client'
-
 import { Download, Share2 } from 'lucide-react'
 import { areaPaths, VCCS_FONT } from './vccs-chart'
 import VccsSidebar from './vccs-sidebar'

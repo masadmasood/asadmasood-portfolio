@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { images } from '@/data/site'
 import { INTRO_RELEASE_EVENT } from '@/lib/brand-intro-state'

@@ -1,5 +1,3 @@
-'use client'
-
 import { Printer } from 'lucide-react'
 import { cn } from '@/lib/cn'
 

@@ -1,0 +1,61 @@
+---
+import 'lenis/dist/lenis.css'
+import '@/app/globals.css'
+import { images, site } from '@/data/site'
+import { absoluteUrl } from '@/lib/seo'
+
+interface Props {
+  title?: string
+  description?: string
+  noindex?: boolean
+  image?: string
+}
+const { title, description = site.description, noindex, image } = Astro.props
+const pageTitle = title ? `${title} | ${site.name}` : site.metadataTitle
+const url = absoluteUrl(Astro.url.pathname)
+const preview = images.socialPreview
+---
+<!doctype html>
+<html lang={site.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="application-name" content={site.name} />
+    <meta name="author" content={site.name} />
+    <meta name="creator" content={site.name} />
+    <meta name="robots" content={noindex || !site.indexable ? 'noindex, nofollow' : 'index, follow'} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={absoluteUrl(preview.src)} />
+    <meta property="og:image:alt" content={preview.alt} />
+    <meta property="og:image:width" content={String(preview.width)} />
+    <meta property="og:image:height" content={String(preview.height)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteUrl(preview.src)} />
+    <meta name="twitter:image:alt" content={preview.alt} />
+    <meta name="theme-color" content={site.themeColor} />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content={site.name} />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/icons/favicon.png" sizes="96x96" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    {[400, 500, 700].map(weight => <link rel="preload" href={`/fonts/satoshi-${weight}.woff2`} as="font" type="font/woff2" crossorigin="anonymous" />)}
+    {image && <link rel="preload" as="image" href={image} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

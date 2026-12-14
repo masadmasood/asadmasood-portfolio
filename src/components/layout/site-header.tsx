@@ -1,7 +1,3 @@
-'use client'
-
-import Image from 'next/image'
-import Link from 'next/link'
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import type { SectionId } from '@/types/content'
 import { extraSectionLabels, mainNavigation, trackedSections } from '@/data/navigation'
@@ -22,8 +18,8 @@ const SETTLE_MS = 450
 
 type Indicator = { left: number; right: number; direction: 1 | -1; mode: 'instant' | 'appear' | 'slide' }
 
-export default function SiteHeader() {
-  const { navigateToSection, onHome, pathname } = useSectionNavigation()
+export default function SiteHeader({ onHome }: { onHome: boolean }) {
+  const { navigateToSection } = useSectionNavigation()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [section, setSection] = useState<SectionId | null>(onHome ? 'top' : null)
@@ -98,8 +94,6 @@ export default function SiteHeader() {
     }
   }, [open])
 
-  useEffect(() => setOpen(false), [pathname])
-
   const placeIndicator = (motion: 'instant' | 'auto') => {
     const id = activeRef.current
     const link = id ? linkRefs.current[id] : null
@@ -168,9 +162,8 @@ export default function SiteHeader() {
       </span>
 
       <nav aria-label="Main" className="wrapper relative flex h-[4.5rem] items-center justify-between md:h-20">
-        <Link
+        <a
           href={routes.home}
-          prefetch={false}
           onClick={(event) => goTo(event, 'top')}
           aria-label={`${site.name}, home`}
           className={cn(
@@ -179,7 +172,7 @@ export default function SiteHeader() {
             stepAside,
           )}
         >
-          <Image
+          <img
             src={images.logo.src}
             alt=""
             width={images.logo.width}
@@ -202,7 +195,7 @@ export default function SiteHeader() {
               </span>
             </span>
           </span>
-        </Link>
+        </a>
 
         <div className="pointer-events-none absolute inset-x-0 top-0 hidden justify-center pt-4 md:flex">
           <div className="pointer-events-auto relative">
@@ -238,12 +231,11 @@ export default function SiteHeader() {
                 const active = activeId === link.id
                 return (
                   <li key={link.id}>
-                    <Link
+                    <a
                       ref={(element) => {
                         linkRefs.current[link.id] = element
                       }}
                       href={routes.section(link.id)}
-                      prefetch={false}
                       onClick={(event) => goTo(event, link.id)}
                       aria-current={active ? 'true' : undefined}
                       className={cn(
@@ -253,7 +245,7 @@ export default function SiteHeader() {
                       )}
                     >
                       <RollLabel>{link.label}</RollLabel>
-                    </Link>
+                    </a>
                   </li>
                 )
               })}

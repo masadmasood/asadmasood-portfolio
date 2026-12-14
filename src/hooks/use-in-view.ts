@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useRef, useState } from 'react'
 
 /** Unlike a one-time reveal, recurring animations should stop when scrolled away. */

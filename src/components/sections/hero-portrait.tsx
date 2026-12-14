@@ -1,6 +1,3 @@
-'use client'
-
-import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { images } from '@/data/site'
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
@@ -43,7 +40,7 @@ export default function HeroPortrait() {
   }, [calm])
 
   return (
-    <figure className="relative mx-auto aspect-[1/1.04] w-full max-w-[34rem] lg:max-w-[42rem]">
+    <figure className="hero-portrait relative mx-auto aspect-[1/1.04] w-full max-w-[34rem] lg:max-w-[42rem]">
       <svg
         viewBox="0 0 600 624"
         className="pointer-events-none absolute inset-0 size-full overflow-visible [clip-path:inset(-40%_-40%_0_-40%)]"
@@ -62,7 +59,7 @@ export default function HeroPortrait() {
             <feDropShadow dx="0" dy="30" stdDeviation="32" floodColor={NAVY} floodOpacity="0.12" />
           </filter>
         </defs>
-        <path d={archPath(OUTLINE_RADIUS)} fill="none" stroke={NAVY} strokeOpacity="0.16" strokeWidth="1.2" />
+        <path className="arch-trace" pathLength={1} d={archPath(OUTLINE_RADIUS)} fill="none" stroke={NAVY} strokeOpacity="0.16" strokeWidth="1.2" />
         <path d={`${archPath(ARCH.radius)} Z`} fill="url(#archFill)" filter="url(#archShadow)" />
         <path d={`${archPath(ARCH.radius)} Z`} fill="url(#archGlow)" />
       </svg>
@@ -104,14 +101,13 @@ export default function HeroPortrait() {
         ))}
       </svg>
 
-      <Image
+      <img
         src={images.portrait.src}
         alt={images.portrait.alt}
         width={images.portrait.width}
         height={images.portrait.height}
         loading="eager"
         fetchPriority="high"
-        sizes="(min-width: 1024px) 40vw, 90vw"
         className="absolute bottom-0 left-[6%] z-10 block h-auto w-[88%] drop-shadow-[0_30px_40px_rgb(22_34_56/0.14)]"
       />
     </figure>

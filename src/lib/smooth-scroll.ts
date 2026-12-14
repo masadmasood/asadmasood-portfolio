@@ -7,7 +7,7 @@ const SCROLL_DURATION = 1.2
 
 export function startSmoothScroll(): () => void {
   if (lenis || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {}
-  const instance = new Lenis({ lerp: 0.12, smoothWheel: true, anchors: true })
+  const instance = new Lenis({ lerp: 0.095, smoothWheel: true, anchors: { duration: 1.05 } })
   lenis = instance
   const unsubscribe = instance.on('scroll', runLenisFrame)
   setLenisDriver(true)

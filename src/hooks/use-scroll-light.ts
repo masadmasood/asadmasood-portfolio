@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useRef, type RefObject } from 'react'
 import { useScrollFrame } from '@/hooks/use-scroll-frame'
 

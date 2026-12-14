@@ -1,0 +1,18 @@
+---
+import Portfolio from '@/layouts/portfolio.astro'
+import { images } from '@/data/site'
+import About from '@/components/sections/about'
+import Experience from '@/components/sections/experience'
+import Faq from '@/components/sections/faq'
+import Hero from '@/components/sections/hero'
+import Process from '@/components/sections/process'
+import WorkShowcase from '@/components/sections/work-showcase'
+---
+<Portfolio image={images.portrait.src}>
+  <Hero client:load />
+  <WorkShowcase client:visible={{rootMargin: '600px'}} />
+  <Process client:visible={{rootMargin: '400px'}} />
+  <About client:visible={{rootMargin: '400px'}} />
+  <Experience client:visible={{rootMargin: '400px'}} />
+  <Faq client:visible={{rootMargin: '400px'}} />
+</Portfolio>

@@ -90,9 +90,7 @@ export default function ProjectScene({ project, imageLeft }: Props) {
 
         <Reveal delay={260}>
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <ButtonLink href={routes.project(project.slug)} reloadDocument>
-              View Case Study
-            </ButtonLink>
+            <ButtonLink href={routes.project(project.slug)}>View Case Study</ButtonLink>
             {project.liveUrl ? (
               <ButtonLink href={project.liveUrl} variant="outline" external>
                 Visit Live Site

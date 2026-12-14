@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useRef, useState } from 'react'
 import { site } from '@/data/site'
 import { useLocalTime } from '@/hooks/use-local-time'

@@ -3,6 +3,7 @@ dist/
 build/
 .cache/
 .env*
+.astro/
 .next/
 out/
 next-env.d.ts

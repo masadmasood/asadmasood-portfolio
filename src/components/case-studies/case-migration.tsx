@@ -1,5 +1,3 @@
-'use client'
-
 import { useState } from 'react'
 import { ChevronsLeftRight, Search } from 'lucide-react'
 import type { CaseStory } from '@/types/content'

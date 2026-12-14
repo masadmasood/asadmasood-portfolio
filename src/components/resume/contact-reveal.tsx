@@ -1,5 +1,3 @@
-'use client'
-
 import { useState } from 'react'
 import { Eye, EyeOff, Mail, Phone } from 'lucide-react'
 import { cn } from '@/lib/cn'

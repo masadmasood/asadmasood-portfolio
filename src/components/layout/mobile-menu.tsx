@@ -1,8 +1,5 @@
-'use client'
-
 import type { MouseEvent, ReactNode } from 'react'
 import { ArrowRight, FileUser } from 'lucide-react'
-import Link from 'next/link'
 import type { SectionId } from '@/types/content'
 import { mainNavigation } from '@/data/navigation'
 import { contact, mailto, site } from '@/data/site'
@@ -55,9 +52,8 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
           const { className, style } = enter(80 + index * 50)
           return (
             <li key={link.id} className={className} style={style}>
-              <Link
+              <a
                 href={routes.section(link.id)}
-                prefetch={false}
                 onClick={(event) => onNavigate(event, link.id)}
                 tabIndex={tabIndex}
                 aria-current={active ? 'true' : undefined}
@@ -87,7 +83,7 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
                     />
                   )}
                 </span>
-              </Link>
+              </a>
             </li>
           )
         })}
@@ -120,12 +116,12 @@ export default function MobileMenu({ open, activeId, onNavigate }: Props) {
                 </span>
               </a>
             ))}
-            <Link href={routes.resume} prefetch={false}
+            <a href={routes.resume}
               aria-label="Resume"
               className="grid size-11 hover:text-accent place-items-center rounded-full bg-stone text-muted"
             >
               <FileUser size={18} strokeWidth={1.75} aria-hidden />
-            </Link>
+            </a>
           </div>
           <p className="text-right text-[0.8125rem] leading-snug text-muted tabular-nums">
             {site.location.city}, {site.location.country}

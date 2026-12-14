@@ -1,5 +1,3 @@
-'use client'
-
 import { useRef, type ReactNode } from 'react'
 import { useScrollFrame } from '@/hooks/use-scroll-frame'
 import { cn } from '@/lib/cn'

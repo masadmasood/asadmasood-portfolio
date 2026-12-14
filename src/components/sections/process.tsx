@@ -1,5 +1,3 @@
-'use client'
-
 import { useRef, useState } from 'react'
 import { Code2, Compass, Layers, Rocket, type LucideIcon } from 'lucide-react'
 import { processSteps } from '@/data/process'

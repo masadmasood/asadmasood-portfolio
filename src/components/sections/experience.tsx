@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { BriefcaseBusiness, GraduationCap, type LucideIcon } from 'lucide-react'
 import { education, experience } from '@/data/career'

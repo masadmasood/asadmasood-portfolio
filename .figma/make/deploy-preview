@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+NODE_ENV=production npm run build
+[[ -f out/index.html ]] || {
+  echo "Expected an Astro static export at out/index.html" >&2
+  exit 1
+}
+figma make deploy-preview --build-dir out

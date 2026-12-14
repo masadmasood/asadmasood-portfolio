@@ -1,33 +1,8 @@
-import type { Metadata } from 'next'
 import { contact, images, site } from '@/data/site'
 import { education } from '@/data/career'
 
-export const siteOpenGraph = {
-  type: 'website',
-  siteName: site.name,
-  locale: 'en_US',
-  images: [{ url: images.socialPreview.src, width: images.socialPreview.width, height: images.socialPreview.height, alt: images.socialPreview.alt }],
-} satisfies Metadata['openGraph']
-
-export const siteTwitter = {
-  card: 'summary_large_image',
-  images: [{ url: images.socialPreview.src, alt: images.socialPreview.alt }],
-} satisfies Metadata['twitter']
-
 export function absoluteUrl(path = '/'): string {
   return new URL(path, site.url).toString()
-}
-
-export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {
-  const fullTitle = `${title} | ${site.name}`
-  const url = absoluteUrl(path)
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: { ...siteOpenGraph, title: fullTitle, description, url },
-    twitter: { ...siteTwitter, title: fullTitle, description },
-  }
 }
 
 export function structuredData() {

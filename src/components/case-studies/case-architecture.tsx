@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useState } from 'react'
 import { Database, Monitor, Server } from 'lucide-react'
 import type { CaseStory } from '@/types/content'

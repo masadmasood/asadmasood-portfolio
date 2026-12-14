@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import type { MouseEventHandler } from 'react'
 import { cn } from '@/lib/cn'
 import ArrowRoll, { type ArrowDirection } from './arrow-roll'
@@ -19,7 +18,6 @@ type Props = {
   variant?: ButtonVariant
   arrow?: ArrowDirection | false
   external?: boolean
-  reloadDocument?: boolean
   className?: string
   tabIndex?: number
   onClick?: MouseEventHandler<HTMLAnchorElement>
@@ -31,7 +29,6 @@ export default function ButtonLink({
   variant = 'primary',
   arrow = 'up-right',
   external = false,
-  reloadDocument = false,
   className,
   tabIndex,
   onClick,
@@ -44,13 +41,6 @@ export default function ButtonLink({
     </>
   )
 
-  if (href.startsWith('/') && !external && !reloadDocument) {
-    return (
-      <Link href={href} prefetch={false} className={classes} tabIndex={tabIndex} onClick={onClick}>
-        {content}
-      </Link>
-    )
-  }
   return (
     <a href={href} className={classes} tabIndex={tabIndex} onClick={onClick} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
       {content}

@@ -1,0 +1,30 @@
+---
+import Document from './document.astro'
+import { images } from '@/data/site'
+import { routes } from '@/lib/routes'
+import { INTRO_BOOT_SCRIPT } from '@/lib/brand-intro-state'
+import { structuredData } from '@/lib/seo'
+import BrandIntro from '@/components/layout/brand-intro'
+import SiteFooter from '@/components/layout/site-footer'
+import SiteHeader from '@/components/layout/site-header'
+import SkipLink from '@/components/layout/skip-link'
+
+interface Props { title?: string; description?: string; image: string }
+---
+<Document {...Astro.props}>
+  <Fragment slot="head">
+    <link rel="preload" as="image" href={images.logo.src} />
+    <script is:inline set:html={INTRO_BOOT_SCRIPT} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData()).replace(/</g, '\\u003c')} />
+  </Fragment>
+  <SkipLink />
+  <SiteHeader client:load onHome={Astro.url.pathname === routes.home} />
+  <BrandIntro client:load />
+  <main id="main" tabindex="-1" class="relative z-10 bg-canvas shadow-[0_60px_120px_-40px_rgb(10_17_31/0.5)] outline-none">
+    <slot />
+  </main>
+  <SiteFooter client:idle />
+  <script>
+    import '@/animations/portfolio'
+  </script>
+</Document>

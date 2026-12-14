@@ -1,5 +1,3 @@
-'use client'
-
 import { useRef } from 'react'
 import { useScrollLight } from '@/hooks/use-scroll-light'
 

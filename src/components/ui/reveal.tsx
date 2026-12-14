@@ -1,5 +1,3 @@
-'use client'
-
 import type { CSSProperties, ReactNode } from 'react'
 import { useInViewOnce } from '@/hooks/use-in-view-once'
 import { cn } from '@/lib/cn'

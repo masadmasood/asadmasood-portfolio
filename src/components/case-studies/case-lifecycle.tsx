@@ -1,5 +1,3 @@
-'use client'
-
 import { useState } from 'react'
 import { ArrowRight, Check, Clock3, RotateCcw } from 'lucide-react'
 import type { CaseStory } from '@/types/content'

@@ -1,11 +1,9 @@
-import Image from 'next/image'
 import { MoveRight } from 'lucide-react'
 import type { Project } from '@/types/content'
 import { routes } from '@/lib/routes'
 import { cn } from '@/lib/cn'
 import ButtonLink from '@/components/ui/button-link'
 import { mailto } from '@/data/site'
-import Reveal from '@/components/ui/reveal'
 
 /** Closing notes and an inline preview of the next project. */
 export default function CaseOutcome({ project, next }: { project: Project; next: Project }) {
@@ -23,13 +21,13 @@ export default function CaseOutcome({ project, next }: { project: Project; next:
             </h2>
             <p className="cs-copy mt-5">{outcome}</p>
           </div>
-          <Reveal className="border-t border-line pt-7">
+          <div data-enter className="border-t border-line pt-7">
             <h3 className="card-title">What I took away</h3>
             <p className="mt-3 text-base leading-relaxed text-slate">{reflection}</p>
             <ButtonLink className="mt-6" variant="outline" href={mailto.project}>
               Start a Similar Project
             </ButtonLink>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -41,13 +39,13 @@ export default function CaseOutcome({ project, next }: { project: Project; next:
             light ? 'bg-stone text-navy' : 'bg-navy text-white [--shade:8_18_36]',
           )}
         >
-          <Image
+          <img
             src={heroImage.src}
             alt=""
-            fill
-            sizes="100vw"
+            loading="lazy"
+            style={{ viewTransitionName: `cover-${next.slug}` }}
             className={cn(
-              'absolute -z-20 object-cover transition-transform duration-700 ease-out group-hover:scale-105',
+              'absolute inset-0 size-full -z-20 object-cover transition-transform duration-700 ease-out group-hover:scale-105',
               light && '-scale-x-100 group-hover:-scale-x-105',
             )}
           />

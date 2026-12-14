@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useRef, type DependencyList } from 'react'
 import { requestScrollFrame, subscribeToScroll } from '@/lib/scroll-ticker'
 

@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import { footerNavigation } from '@/data/navigation'
 import { projects } from '@/data/projects'
@@ -33,7 +32,8 @@ export default function SiteFooter() {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
             <SectionLink section="top" aria-label={`${site.name}, home`} className="group inline-block">
-              <Image
+              <img
+                loading="lazy"
                 src={images.logoLight.src}
                 alt=""
                 width={images.logoLight.width}

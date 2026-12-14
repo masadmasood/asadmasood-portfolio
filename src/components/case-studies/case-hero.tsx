@@ -1,11 +1,8 @@
-import Image from 'next/image'
-import Link from 'next/link'
 import { ArrowDown, ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import type { Project } from '@/types/content'
 import { routes } from '@/lib/routes'
 import { cn } from '@/lib/cn'
 import ArrowRoll from '@/components/ui/arrow-roll'
-import SplitText from '@/components/ui/split-text'
 
 export default function CaseHero({ project }: { project: Project }) {
   const { identity, name, role, client, period, index, liveUrl, caseStudy } = project
@@ -26,27 +23,25 @@ export default function CaseHero({ project }: { project: Project }) {
         light ? 'bg-surface text-navy' : 'cs-hero-dark bg-[var(--cs-deep)] text-white',
       )}
     >
-      <Image
+      <img
+        style={{ viewTransitionName: `cover-${project.slug}` }}
         src={identity.heroImage.src}
         alt=""
-        fill
-        preload
-        sizes="100vw"
+        fetchPriority="high"
         className={cn(
-          'cs-hero-image -z-20 object-cover',
+          'cs-hero-image absolute inset-0 size-full -z-20 object-cover',
           light && '-scale-x-100 object-[39%_center] sm:object-[34%_center]',
           civic && 'object-[70%_center]',
         )}
       />
       <div className="cs-cover-shade absolute inset-0 -z-10" aria-hidden />
       <div className="wrapper pt-26 pb-7 md:pt-32 md:pb-9">
-        <Link
+        <a
           href={routes.section('work')}
-          prefetch={false}
           className="group inline-flex items-center gap-2 py-2 text-sm font-semibold opacity-85 transition-opacity hover:opacity-100"
         >
           <ArrowRoll direction="left" size={16} /> Selected work
-        </Link>
+        </a>
         <div className="my-[clamp(3.5rem,6.5vw,7rem)]">
           <p
             className={cn(
@@ -57,16 +52,14 @@ export default function CaseHero({ project }: { project: Project }) {
             <span className="shrink-0">Case study {index}</span> <span className="h-px w-4 shrink-0 bg-current opacity-60 sm:w-8" />{' '}
             {identity.kicker}
           </p>
-          <SplitText
-            as="h1"
-            text={name}
-            onMount
-            delay={80}
+          <h1
             className={cn(
-              'mt-5 font-bold leading-[1.02] tracking-[-0.055em]',
+              'case-title mt-5 font-bold leading-[1.02] tracking-[-0.055em]',
               civic ? 'text-[clamp(3rem,7.6vw,7.25rem)]' : 'text-[clamp(3.6rem,9vw,8.5rem)]',
             )}
-          />
+          >
+            {name}
+          </h1>
           <p className="rise mt-5 max-w-[36rem] sm:max-lg:max-w-[60%] text-[clamp(1.125rem,1.6vw,1.45rem)] leading-[1.48] font-medium text-pretty [animation-delay:200ms]">
             {caseStudy.deck}
           </p>

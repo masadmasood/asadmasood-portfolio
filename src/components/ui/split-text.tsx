@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useState } from 'react'
 import { useInViewOnce } from '@/hooks/use-in-view-once'
 import { whenIntroReleased } from '@/lib/brand-intro-state'

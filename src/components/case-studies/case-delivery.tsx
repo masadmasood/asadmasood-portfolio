@@ -1,5 +1,4 @@
 import type { CaseStory } from '@/types/content'
-import Reveal from '@/components/ui/reveal'
 import { FileSearch, Cable, CodeXml, ClipboardCheck, GitMerge, Plus } from 'lucide-react'
 
 const icons = [FileSearch, Cable, CodeXml, ClipboardCheck, GitMerge]
@@ -65,10 +64,10 @@ export default function CaseDelivery({ story }: { story: Extract<CaseStory, { mo
                   <span className="absolute top-0 left-0 grid size-10 place-items-center rounded-full bg-[var(--cs-accent)] text-white ring-4 ring-[var(--cs-tint)]">
                     <Icon size={19} aria-hidden />
                   </span>
-                  <Reveal>
+                  <div data-enter>
                     <h3 className="pt-1 text-xl leading-snug font-bold tracking-tight text-navy sm:text-2xl">{step.title}</h3>
                     <p className="mt-2 leading-relaxed text-slate">{step.detail}</p>
-                  </Reveal>
+                  </div>
                 </li>
               )
             })}

@@ -1,6 +1,4 @@
-import Link from 'next/link'
 import { routes } from '@/lib/routes'
-import Image from 'next/image'
 import { images, site } from '@/data/site'
 import { sectionCopy } from '@/data/sections'
 import ArrowRoll from '@/components/ui/arrow-roll'
@@ -26,12 +24,12 @@ export default function About() {
             />
             <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-[linear-gradient(180deg,#f3f1ec_0%,#e3ddd1_100%)] ">
               <div aria-hidden className="absolute left-1/2 top-[14%] size-[60%] -translate-x-1/2 rounded-full bg-white/70 blur-3xl" />
-              <Image
+              <img
+                loading="lazy"
                 src={images.portrait.src}
                 alt={images.portrait.alt}
                 width={images.portrait.width}
                 height={images.portrait.height}
-                sizes="(min-width: 768px) 28rem, 90vw"
                 className="relative z-10 mx-auto block h-full w-[98%] object-contain object-bottom transition-transform duration-[1200ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.03]"
               />
             </div>
@@ -53,7 +51,8 @@ export default function About() {
 
           <Reveal delay={240}>
             <div className="name-trigger mt-11 flex w-fit items-center gap-6">
-              <Image
+              <img
+                loading="lazy"
                 src={images.logo.src}
                 alt=""
                 width={images.logo.width}
@@ -66,12 +65,13 @@ export default function About() {
                 <span className="mt-1 block text-[0.9375rem] text-muted">
                   {site.title}, {site.location.city}
                 </span>
-                <Link href={routes.resume} prefetch={false}
+                <a
+                  href={routes.resume}
                   className="-mb-2 mt-0.5 inline-flex group hover:underline items-center gap-1.5 py-2 text-[0.9375rem] font-medium leading-none text-muted"
                 >
                   View Resume
                   <ArrowRoll size={14} />
-                </Link>
+                </a>
               </span>
             </div>
           </Reveal>

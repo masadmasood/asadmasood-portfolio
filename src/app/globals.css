@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import './animation.css';
+@import '../animations/animation.css';
 
 /* resume sheet layout: tablet and up on screen, and always when printing */
 @custom-variant sheet {

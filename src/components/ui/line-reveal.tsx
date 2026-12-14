@@ -1,5 +1,3 @@
-'use client'
-
 import { Fragment, useLayoutEffect, useRef, type CSSProperties, type ElementType } from 'react'
 import { useInViewOnce } from '@/hooks/use-in-view-once'
 import { cn } from '@/lib/cn'

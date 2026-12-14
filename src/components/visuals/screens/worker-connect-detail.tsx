@@ -1,5 +1,3 @@
-'use client'
-
 import { Bookmark, Check, ChevronRight, MapPin, Search } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import WorkerConnectHeader, { WC_FONT } from './worker-connect-header'

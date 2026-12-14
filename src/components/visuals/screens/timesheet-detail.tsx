@@ -1,5 +1,3 @@
-'use client'
-
 import { ChevronLeft, ChevronRight, Info, Plus, Send } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import TimesheetSidebar from './timesheet-sidebar'
